@@ -17,7 +17,7 @@ The engine (A) implements this; `RealRepository` (C) calls it; screens (B) see i
 ```
 → `{"token": "c_ab12.1767225600.9f…", "me": Me}`
 
-`Me` = `{"id": "c_ab12", "name": "Sunita Sharma", "mobile": "+919876543210", "lang": "hi", "check_channel": "ring", "share_call_status": true, "listen_calls": true, "sms_fallback": true}`
+`Me` = `{"id": "c_ab12", "name": "Sunita Sharma", "mobile": "+919876543210", "lang": "hi", "check_channel": "ring", "share_call_status": true, "listen_calls": true, "sms_fallback": true, "server_check": true}`
 
 409 if the number already has an account; 429 if too many sign-ups from this phone.
 
@@ -25,7 +25,9 @@ The engine (A) implements this; `RealRepository` (C) calls it; screens (B) see i
 `{"customer_id": "sunita", "public_key": "…", "device": "Team phone"}` → same as sign-up.
 
 ### `POST /api/m/prefs`
-Any of `{"lang": "en"|"hi", "check_channel": "ring"|"notify", "share_call_status": bool, "listen_calls": bool, "sms_fallback": bool}` → `Me`
+Any of `{"lang": "en"|"hi", "check_channel": "ring"|"notify", "share_call_status": bool, "listen_calls": bool, "sms_fallback": bool, "server_check": bool}` → `Me`
+
+`server_check` (default on): every call from an unknown number also goes to the server's check (`/ws/listen`), not only calls the phone already finds suspicious. Off: only at `warn`, as before.
 
 ## Home
 
@@ -116,7 +118,7 @@ The phone listens to its own calls (an accessibility service records the mic; on
 **Levels:** `none` < `watch` (keep quiet) < `warn` (amber card) < `scam` (red card, family alarmed, pay guard on). Two judges read what was said, both on the phone: the **conversation check** (with the model pack: `Conversation.kt`, `assets/conv.json`; the model's p for the call so far, averaged over the last two segments) and the **cue rules** (`scam_patterns.json` through `fusion.json`; without the pack, with our small classifier: basic mode). The cue rules include what a *victim* says (`victim_says`: "OTP bata doon?", "kaunsa app download karun") and `digits_read_out`, so the phone can judge a call from its owner's side alone, when it can't hear the caller.
 - `watch` / `warn`: the higher of the two judges. A failed caller check or a remote-control app reaches `warn` on its own. The voice-clone check (`synthetic_voice`) lifts `watch` to `warn`, never makes `scam`. A known contact or verified caller gets stricter thresholds.
 - `scam` needs **two independent sources** that agree: a judge at `scam` (the conversation model above the red threshold on two segments in a row, or the cue rules' own `scam` rule) plus another source at `warn` or above (the other judge, the smarter check, or a strong context signal); or the call at `warn` plus the smarter check saying scam; or the call at `warn` from what was said plus a strong context signal (`remote_app_opened`, `caller_check_failed`, `screen_share_started`, `unknown_video_long`, `video_call_unknown`, `international_number`). A context signal counts once: it never also counts as a cue towards that `warn`. Or the user pressing "Alert family" (`user`), or the server's stronger check.
-- **The smarter check** (source `llm`; optional download, pack part `llm`, flagships only): an on-phone language model (Gemma 4 E2B, LiteRT-LM) reads the last ~1,500 characters and the signal list once the call is at `warn`, about every 15 s. It answers `scam`, `unsure` or `ok` with a type and one plain reason in English and Hindi (`Risk.reason`, shown on the card). `scam` counts as a source as above; `ok` and `unsure` never lower the level. Prompt: `assets/llm_prompt.txt`, shared with `ml/eval/llm_confirm.py`.
+- **The smarter check** (source `llm`): on unknown-number calls, the server's judge (fine-tuned Qwen3 8B on the laptop; `/ws/listen` below). Optional on the phone too (pack part `llm`, flagships only): an on-phone language model (Gemma 4 E2B, LiteRT-LM) reads the last ~1,500 characters and the signal list once the call is at `warn`, about every 15 s. It answers `scam`, `unsure` or `ok` with a type and one plain reason in English and Hindi (`Risk.reason`, shown on the card). `scam` counts as a source as above; `ok` and `unsure` never lower the level. Prompt: `assets/llm_prompt.txt`, shared with `ml/eval/llm_confirm.py`.
 - `cues` are the moves the caller made and the cue categories that fired (same ids as the cue categories, so the app's words don't change).
 
 **Everything runs on the phone** (`data/listen/`): speech-to-text (sherpa-onnx), the conversation model and the move matcher (`ConversationModels.kt`, ONNX from the model pack, our `E5Tokenizer`), the accumulator (`Conversation.kt`), the voice-clone model (ONNX), and `Analyzer.kt`, which puts them together for a live call and for "Check a recording or message". Basic mode: `ScamScorer.kt` (cues), `ScamClassifier.kt`, `Fusion.kt`. Python twins (`engine/listener/`, `ml/listener_clf.py`) give the same answers on shared test vectors, so `python -m ml.eval.kit` reproduces the phone's verdicts on a laptop.
@@ -153,14 +155,16 @@ Sent once when a call first reaches `scam` (or the user presses "Alert family").
 - A later `scam-alert` for the same `call_id` alarms nobody.
 
 ### `WS /ws/listen?call_id=<id>&lang=en|hi` (the server's stronger check; device token in the `X-Device-Token` header)
-**Hybrid:** the phone always checks the call itself first. Only once its own level reaches `warn` does it open this
-socket, so only calls the phone already finds suspicious are ever heard by a server (today a team laptop, later the
-bank's own servers). Never after "Not a scam".
+**When the phone opens it:** the phone always checks the call itself too. With `server_check` on (`Me.serverCheck`), it
+opens this socket as soon as a call from an **unknown number** is answered (not family, not a saved contact, not a
+verified caller). Any other call, or with `server_check` off, only once the phone's own level reaches `warn`. Never
+after "Not a scam". The server is today the team's RTX laptop, later the bank's own servers.
 - Phone → server, binary: 16 kHz mono 16-bit little-endian PCM, 100 ms per message.
 - Phone → server, text: `{"type": "context", "signals": ["unknown_number"], "caller_check": "not_them"}`.
 - Server → phone, text, on change and every 5 s:
-  `{"type": "listen_verdict", "level": "scam", "scam_type": "digital_arrest", "p_scam": 0.99, "cues": ["authority", "threat"], "voice": 0.25, "at": 1761300150.0}`
+  `{"type": "listen_verdict", "level": "scam", "scam_type": "digital_arrest", "p_scam": 0.99, "cues": ["authority", "threat"], "voice": 0.25, "sources": ["conv", "llm"], "llm": {"verdict": "scam", "type": "digital_arrest", "reason_en": "The caller says he is police and asks you to stay on a video call.", "reason_hi": "कॉल करने वाला खुद को पुलिस बताकर वीडियो कॉल पर रहने को कह रहा है।"}, "at": 1761300150.0}`
 - The server runs a larger speech-to-text (Omnilingual 1B), the same conversation check (basic mode if its models are missing) and the full 24-layer voice model (S1). Its level can raise the phone's, never lower it (source `server`).
+- **The server's judge** (`llm`, optional in the message): Qwen3 8B, fine-tuned on scam and genuine calls (QLoRA), served by Ollama on the laptop's GPU. It reads the last ~1,500 characters with the context signals, using the phone's prompt (`assets/llm_prompt.txt`) and parser (`engine/listener/llm.py`), once the call has ~25 words and then about every 15 s. Its verdict is one source in the same two-source rule as on the phone: `scam` alone gives `warn`; `scam` plus another source at `warn` or above gives `scam`; `ok` and `unsure` never lower a level. The phone shows `reason_en` / `reason_hi` as `Risk.reason`. Without Ollama running, the message has no `llm` and everything else works as before.
 - **What the server keeps** (Round 1 plan): audio in memory only, in a rolling 20 s buffer, dropped when the socket closes. If the call reaches `scam`, a fraud case opens with the tier, scam type and cue ids, and that last 20 s is kept as an AES-256 encrypted clip, deleted after 30 days or when the case closes. Transcripts are never stored.
 
 ### `POST /api/m/family-alarm/ack`

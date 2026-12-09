@@ -88,6 +88,9 @@ interface Repository {
 
     suspend fun setListening(listenCalls: Boolean? = null, smsFallback: Boolean? = null): Me = error("Not built yet.")
 
+    /** [Me.serverCheck]: send every unknown-number call to the server's check (`server_check` in `POST /api/m/prefs`). */
+    suspend fun setServerCheck(on: Boolean): Me = error("Not built yet.")
+
     /** "Alert family" on the call card: treat this call as a scam now and alarm the family. */
     suspend fun alertFamily() {}
 

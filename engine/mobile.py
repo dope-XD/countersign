@@ -98,6 +98,7 @@ class Prefs(BaseModel):
     share_call_status: bool | None = None
     listen_calls: bool | None = None
     sms_fallback: bool | None = None
+    server_check: bool | None = None
 
 
 class Join(BaseModel):
@@ -193,6 +194,7 @@ def _me_json(cust: Customer) -> dict:
         "share_call_status": cust.share_call_status,
         "listen_calls": cust.listen_calls,
         "sms_fallback": cust.sms_fallback,
+        "server_check": cust.server_check,
     }
 
 
@@ -252,7 +254,7 @@ async def prefs(body: Prefs, request: Request) -> dict:
         cust.language = f"{body.lang}-IN"
     if body.check_channel is not None:
         cust.check_channel = body.check_channel
-    for k in ("share_call_status", "listen_calls", "sms_fallback"):
+    for k in ("share_call_status", "listen_calls", "sms_fallback", "server_check"):
         if getattr(body, k) is not None:
             setattr(cust, k, getattr(body, k))
     world.save(cust)
