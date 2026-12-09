@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">CS Bank</string>
+    <string name="app_name" translatable="false">Countersign</string>
+    <string name="brand_name" translatable="false">Countersign</string>
 
     <!-- Language: each name is written in its own language, the same in every locale -->
     <string name="language_title">Choose your language</string>
@@ -187,6 +188,7 @@
     <string name="alarm_investment">It sounds like an investment scam.</string>
     <string name="alarm_reward">It sounds like a fake prize.</string>
     <string name="alarm_impersonation">The caller is pretending to be family.</string>
+    <string name="alarm_ai_voice">The caller is using an AI-made or copied voice.</string>
     <string name="alarm_unknown">The call has signs of a scam.</string>
     <string name="time_just_now">Just now</string>
 
@@ -280,11 +282,18 @@
     <string name="circle_work">Work</string>
     <string name="circle_work_why">A boss or colleague who might ask you to make a payment. We check it\'s really them.</string>
     <string name="home_work">Your work circle</string>
+    <string name="circle_you">You</string>
+    <string name="home_check_sub">Paste a message, or pick a call recording</string>
+    <string name="home_circle_empty">Add the people you\'d call first if a call felt wrong.</string>
+    <string name="home_listening_online">Watching your calls for scams · %1$d of %2$d online</string>
+    <string name="brand_tagline">Before money moves, your family checks.</string>
     <string name="scam_boss_payment">This sounds like a fake boss asking for a payment.</string>
     <string name="scam_boss_payment_advice">Call your boss on their own number before you pay.</string>
     <string name="alarm_boss_payment">Someone is pretending to be the boss and asking for a payment.</string>
     <string name="why_boss_pretext">says they are your boss, busy in a meeting</string>
     <string name="why_payment_redirect">a new account or urgent transfer</string>
+    <string name="settings_auto_alert_why">Alert my family automatically when a call is red (a likely scam). Off: only when I tap Alert family.</string>
+    <string name="settings_auto_alert_warn_why">Also on yellow cards. More alarms, and some will be genuine calls.</string>
     <string name="why_direct_ask">asks you for it directly</string>
     <string name="step_who">Who they claim to be</string>
     <string name="step_trouble">The trouble</string>
@@ -294,4 +303,24 @@
     <string name="why_digits_read_out">you read out a code</string>
     <string name="why_bank_claim_not_1600">says police or bank, from an unknown number</string>
     <string name="prompt_doing_server_done">Checked again on our secure server: it agrees.</string>
+    <!-- Reporting a scam call (after it ends, and on the red card) -->
+    <string name="action_report_1930">After you hang up: report it on 1930</string>
+    <string name="report_title">That call looked like a scam. Report it now</string>
+    <string name="report_body">If you sent money or shared an OTP, call 1930 right away: the first hour can stop the money. You can also report the number on Chakshu (Sanchar Saathi) or file a complaint on cybercrime.gov.in.</string>
+    <string name="report_call_1930">Call 1930</string>
+    <string name="report_chakshu">Report number</string>
+    <string name="report_cybercrime">Complaint</string>
+    <string name="lab_title">Laptop check</string>
+    <string name="lab_why">A laptop on your Wi-Fi runs a much bigger model. It listens to every call for AI-made and copied (cloned) voices.</string>
+    <string name="lab_scan">Scan the laptop\'s code</string>
+    <string name="lab_type">Type the link instead</string>
+    <string name="lab_bad_code">That isn\'t a Countersign laptop code.</string>
+    <string name="lab_checking">Checking the laptop…</string>
+    <string name="lab_connected">Connected: %1$s on the laptop\'s %2$s. Every call is checked for AI voices.</string>
+    <string name="lab_unreachable">Paired, but the laptop isn\'t answering. Is it on, and on the same Wi-Fi?</string>
+    <string name="lab_check_again">Check again</string>
+    <string name="lab_unpair">Unpair</string>
+    <string name="prompt_doing_lab">Your laptop is checking this voice for AI.</string>
+    <string name="scam_ai_voice">This caller\'s voice sounds AI-made.</string>
+    <string name="scam_ai_voice_advice">Voices can be copied now. If they say they\'re family or the bank, hang up and call back on the number you know.</string>
 </resources>

@@ -1,5 +1,16 @@
 package app.countersign.bank.ui
 
+import app.countersign.bank.Lab
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -70,6 +81,8 @@ fun SettingsScreen(repo: Repository, onBack: () -> Unit) {
     val home by repo.home.collectAsState()
     val permissions by repo.permissions.collectAsState()
     val model by repo.modelState.collectAsState()
+    val autoAlert by repo.autoAlert.collectAsState()
+    val autoAlertWarn by repo.autoAlertWarn.collectAsState()
     val context = LocalContext.current
     val me = home?.me ?: return
     SettingsContent(
@@ -78,6 +91,10 @@ fun SettingsScreen(repo: Repository, onBack: () -> Unit) {
         model = model,
         onListen = { on -> saving.launch { runCatching { repo.setListening(listenCalls = on) } } },
         onSms = { on -> saving.launch { runCatching { repo.setListening(smsFallback = on) } } },
+        autoAlert = autoAlert,
+        onAutoAlert = repo::setAutoAlert,
+        autoAlertWarn = autoAlertWarn,
+        onAutoAlertWarn = repo::setAutoAlertWarn,
         onDownload = { saving.launch { runCatching { repo.downloadModels() } } },
         onLang = { lang -> saving.launch { runCatching { repo.setPrefs(lang = lang) } } },
         onChannel = { c -> saving.launch { runCatching { repo.setPrefs(channel = c) } } },
@@ -95,6 +112,10 @@ internal fun SettingsContent(
     model: ModelState = ModelState(ModelStatus.READY, 1f, 0),
     onListen: (Boolean) -> Unit = {},
     onSms: (Boolean) -> Unit = {},
+    autoAlert: Boolean = true,
+    onAutoAlert: (Boolean) -> Unit = {},
+    autoAlertWarn: Boolean = false,
+    onAutoAlertWarn: (Boolean) -> Unit = {},
     onDownload: () -> Unit = {},
     onLang: (Lang) -> Unit,
     onChannel: (CheckChannel) -> Unit,
@@ -132,9 +153,13 @@ internal fun SettingsContent(
     // the call listener (#47): on/off, texting family, and the one model pack it runs on
     Group(stringResource(R.string.settings_listen)) {
         Toggle(stringResource(R.string.settings_listen_why), me.listenCalls, onListen)
+        Toggle(stringResource(R.string.settings_auto_alert_why), autoAlert, onAutoAlert)
+        if (autoAlert) Toggle(stringResource(R.string.settings_auto_alert_warn_why), autoAlertWarn, onAutoAlertWarn)
         Toggle(stringResource(R.string.settings_sms_why), me.smsFallback, onSms)
         ModelRow(model, onDownload)
     }
+
+    LabGroup()
 
     Group(stringResource(R.string.settings_permissions)) {
         val missing = permissions.missing
@@ -171,6 +196,86 @@ internal fun SettingsContent(
                 TextButton({ confirmSignOut = false }, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_cancel), style = MaterialTheme.typography.labelLarge) }
             },
         )
+    }
+}
+
+/**
+ * The laptop check (app.countersign.bank.Lab): pair by scanning the code the laptop shows, or by typing its link;
+ * then it says whether the laptop answers and what it runs. Unpair stops sending calls to it.
+ */
+@Composable
+private fun LabGroup() {
+    val context = LocalContext.current
+    var paired by remember { mutableStateOf(Lab.paired) }
+    var health by remember { mutableStateOf<org.json.JSONObject?>(null) }
+    var checking by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    var typing by rememberSaveable { mutableStateOf(false) }
+    var link by rememberSaveable { mutableStateOf("") }
+    var bad by remember { mutableStateOf(false) }
+    LaunchedEffect(paired, attempt) {
+        health = null
+        if (paired) {
+            checking = true
+            health = Lab.health()
+            checking = false
+        }
+    }
+    fun take(text: String) {
+        val p = Lab.parse(text)
+        bad = p == null
+        if (p != null) {
+            Lab.pair(p)
+            typing = false
+            paired = true
+        }
+    }
+    Group(stringResource(R.string.lab_title)) {
+        Text(stringResource(R.string.lab_why), color = Muted, style = MaterialTheme.typography.bodyMedium)
+        if (paired) {
+            val h = health
+            val (dot, words) = when {
+                checking -> Grey to stringResource(R.string.lab_checking)
+                h != null -> Green to stringResource(
+                    R.string.lab_connected,
+                    h.optString("model").substringBefore("+").replace("df-arena-1b-v1", "DF-Arena 1B"),
+                    if (h.optString("device") == "cuda") "GPU" else "CPU",
+                )
+                else -> Amber to stringResource(R.string.lab_unreachable)
+            }
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.animateContentSize()) {
+                Box(Modifier.padding(top = 9.dp).size(10.dp).background(dot, CircleShape))
+                Text(words, color = Ink, style = MaterialTheme.typography.bodyMedium)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                BigButton(stringResource(R.string.lab_check_again), { attempt++ }, Modifier.weight(1f), kind = ButtonKind.Quiet, enabled = !checking)
+                BigButton(stringResource(R.string.lab_unpair), { Lab.unpair(); paired = false }, Modifier.weight(1f), kind = ButtonKind.Quiet)
+            }
+        } else {
+            BigButton(stringResource(R.string.lab_scan), {
+                val options = com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions.Builder()
+                    .setBarcodeFormats(com.google.mlkit.vision.barcode.common.Barcode.FORMAT_QR_CODE).build()
+                com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(context, options).startScan()
+                    .addOnSuccessListener { b -> take(b.rawValue.orEmpty()) }
+            }, icon = Icons.Filled.Search)
+            if (typing) {
+                OutlinedTextField(
+                    link, { link = it; bad = false },
+                    Modifier.fillMaxWidth(),
+                    colors = fieldColors(),
+                    shape = FieldShape,
+                    placeholder = { Text("countersign-lab://…") },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge,
+                )
+                BigButton(stringResource(R.string.action_save), { take(link) }, kind = ButtonKind.Quiet, enabled = link.isNotBlank())
+            } else {
+                TextButton({ typing = true }, Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.lab_type), color = Ink, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            if (bad) Text(stringResource(R.string.lab_bad_code), color = Red, style = MaterialTheme.typography.bodyMedium)
+        }
     }
 }
 
@@ -211,7 +316,7 @@ internal fun ModelRow(model: ModelState, onDownload: () -> Unit) {
 @Composable
 private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(20.dp)).padding(18.dp),
+        Modifier.fillMaxWidth().panel(RoundedCornerShape(24.dp)).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(title, Modifier.semantics { heading() }, color = Ink, style = MaterialTheme.typography.titleMedium)

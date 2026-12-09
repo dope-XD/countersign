@@ -50,6 +50,10 @@ import app.countersign.bank.data.Member
 import app.countersign.bank.data.Repository
 import app.countersign.bank.data.Scenario
 import app.countersign.bank.ui.components.BigButton
+import app.countersign.bank.ui.components.rise
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import app.countersign.bank.ui.components.ButtonKind
 import app.countersign.bank.ui.components.FaceCircle
 import app.countersign.bank.ui.components.QrCode
@@ -161,7 +165,7 @@ internal fun AddFamilyContent(
                 val minutes = ((invite.expiresAt - System.currentTimeMillis()) / 60_000).coerceAtLeast(1).toInt()
                 Text(stringResource(R.string.add_show_line), color = Ink, style = MaterialTheme.typography.bodyLarge)
                 Column(
-                    Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(20.dp)).padding(20.dp),
+                    Modifier.fillMaxWidth().panel(RoundedCornerShape(24.dp)).padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -184,6 +188,8 @@ internal fun AddFamilyContent(
             OutlinedTextField(
                 theirCode, onCode,
                 Modifier.fillMaxWidth(),
+                colors = fieldColors(),
+                shape = FieldShape,
                 label = { Text(stringResource(R.string.add_type_label)) },
                 singleLine = true,
                 textStyle = MaterialTheme.typography.headlineMedium.copy(letterSpacing = 6.sp),
@@ -204,6 +210,8 @@ internal fun AddFamilyContent(
             OutlinedTextField(
                 label, { label = it },
                 Modifier.fillMaxWidth(),
+                colors = fieldColors(),
+                shape = FieldShape,
                 placeholder = { Text(stringResource(R.string.join_label_hint)) },
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge,
@@ -228,23 +236,33 @@ internal fun AddFamilyContent(
 @Composable
 fun MemberScreen(member: Member, colour: Color, onRemove: () -> Unit, onBack: () -> Unit) {
     var confirming by rememberSaveable { mutableStateOf(false) }
-    SubScreen(member.label, onBack) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            FaceCircle(member.label, key = member.id, size = 140.dp, colour = colour)
-            Text(member.label, color = Ink, style = MaterialTheme.typography.headlineLarge)
-            if (member.name != member.label) Text(member.name, color = Muted, style = MaterialTheme.typography.bodyLarge)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.size(14.dp).background(if (member.online) Green else Grey, CircleShape))
+    SubScreen(null, onBack) {
+        Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(contentAlignment = Alignment.Center) {
+                // a soft ring in their colour around the face
+                Box(Modifier.size(168.dp).border(1.5.dp, if (member.online) Green.copy(alpha = 0.45f) else Line, CircleShape))
+                FaceCircle(member.label, Modifier.rise(0), key = member.id, size = 140.dp, colour = colour)
+            }
+            Text(member.label, Modifier.rise(1).padding(top = 6.dp), color = Ink, style = MaterialTheme.typography.headlineLarge)
+            if (member.name != member.label) Text(member.name, Modifier.rise(1), color = Muted, style = MaterialTheme.typography.bodyLarge)
+            Row(
+                Modifier.rise(2).background(if (member.online) GreenSoft else Raised, CircleShape).padding(horizontal = 14.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Box(Modifier.size(10.dp).background(if (member.online) Green else Grey, CircleShape))
                 Text(
                     stringResource(if (member.online) R.string.member_online else R.string.member_offline),
-                    color = if (member.online) Green else Grey, style = MaterialTheme.typography.bodyLarge,
+                    color = if (member.online) Green else Grey, style = MaterialTheme.typography.bodyMedium,
                 )
             }
             if (member.newLink) {
                 Text(stringResource(R.string.member_new_link), color = Muted, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
             }
         }
-        BigButton(stringResource(R.string.member_remove), { confirming = true }, kind = ButtonKind.Quiet)
+        Spacer(Modifier.height(12.dp))
+        TextButton({ confirming = true }, Modifier.fillMaxWidth().heightIn(min = 56.dp).rise(3)) {
+            Text(stringResource(R.string.member_remove), color = Red, style = MaterialTheme.typography.labelLarge)
+        }
     }
     if (confirming) {
         AlertDialog(

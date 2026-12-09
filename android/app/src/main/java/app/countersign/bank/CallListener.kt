@@ -64,7 +64,10 @@ object CallListener {
             Log.i(TAG, "no model pack: listening for context only")
             return
         }
-        live = Speech.Live(c) { texts -> texts.forEach { t -> CallRisk.update { heard(t) } } }
+        live = Speech.Live(c) { texts ->
+            texts.forEach { t -> CallRisk.update { heard(t) } }
+            texts.forEach { t -> (Repo.instance as? RealRepository)?.heard(t) }
+        }
         Log.i(TAG, "listening to call")
     }
 

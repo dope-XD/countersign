@@ -182,7 +182,7 @@ class FakeRepository(start: Scenario = Scenario.IDLE) : Repository {
             Scenario.VOICE_CLONE_WARN ->
                 _call.value = unknown(
                     ListenState.LISTENING,
-                    risk(RiskLevel.WARN, ScamType.UNKNOWN, "synthetic_voice", sources = setOf(RiskSource.VOICE)),
+                    risk(RiskLevel.WARN, ScamType.AI_VOICE, "synthetic_voice", sources = setOf(RiskSource.VOICE, RiskSource.SERVER)),
                 )
             Scenario.CHECK_RECORDING_SCAM -> lastAnalysis = SCAM_ANALYSIS
             Scenario.CHECK_RECORDING_SAFE -> lastAnalysis = SAFE_ANALYSIS

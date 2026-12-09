@@ -169,6 +169,9 @@ enum class ScamType(val wire: String) {
 
     /** The caller check said this isn't the family member's phone. */
     IMPERSONATION("impersonation"),
+
+    /** The laptop check (Lab) found the caller's voice is AI-made: a clone or a synthetic caller. */
+    AI_VOICE("ai_voice"),
     UNKNOWN("unknown"),
 }
 
@@ -308,6 +311,8 @@ data class CallCheckUi(
     /** The prompter's "what we're doing": the server's stronger check is on, payments are paused (the pay guard). */
     val serverCheck: Boolean = false,
     val paymentsPaused: Boolean = false,
+    /** The family has been alerted about this call; false while "Alert my family automatically" is off and the user hasn't tapped it. */
+    val familyAlerted: Boolean = true,
 )
 
 /**

@@ -33,3 +33,4 @@ models/conv_model*/
 .wrangler/
 # TTS of the demo scripts (ml/eval/demo_rehearsal.py renders them again)
 data/demo/tts/
+countersign-latest.apk

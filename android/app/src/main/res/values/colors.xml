@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cs_ink">#FF17181B</color>
+    <color name="cs_page">#FFF4F2ED</color>
+    <!-- the icon's background: paper in light and dark, like the seal sits on a page -->
+    <color name="cs_paper">#FFF4F2ED</color>
+</resources>

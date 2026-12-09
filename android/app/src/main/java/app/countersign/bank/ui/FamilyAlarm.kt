@@ -108,6 +108,7 @@ fun alarmLine(t: ScamType): Int = when (t) {
     ScamType.REWARD -> R.string.alarm_reward
     ScamType.BOSS_PAYMENT -> R.string.alarm_boss_payment
     ScamType.IMPERSONATION -> R.string.alarm_impersonation
+    ScamType.AI_VOICE -> R.string.alarm_ai_voice
     ScamType.UNKNOWN -> R.string.alarm_unknown
 }
 

@@ -68,7 +68,9 @@ class Phone:
     def voice_score(self, x: np.ndarray) -> float | None:
         if self.voice is None or len(x) < 32000:
             return None
-        y = x[: self.voice_meta.get("seconds", 20) * 16000].astype(np.float32)
+        from ml.voice_head import gate
+
+        y = gate(x.astype(np.float32))[: self.voice_meta.get("seconds", 20) * 16000]
         y = (y - y.mean()) / max(float(y.std()), 1e-5)  # as VoiceCheck.kt
         out = self.voice.run(None, {self.voice.get_inputs()[0].name: y[None, :]})[0]
         return float(np.asarray(out).reshape(-1)[-1])

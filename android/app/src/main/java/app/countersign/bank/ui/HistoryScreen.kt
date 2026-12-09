@@ -36,7 +36,7 @@ internal fun HistoryContent(checks: List<Check>, onBack: () -> Unit) = SubScreen
         Text(stringResource(R.string.home_no_checks), color = Muted, style = MaterialTheme.typography.bodyLarge)
         return@SubScreen
     }
-    Column(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(16.dp)).padding(vertical = 4.dp)) {
+    Column(Modifier.fillMaxWidth().panel(RoundedCornerShape(24.dp)).padding(vertical = 4.dp)) {
         checks.take(10).forEach { c ->
             CheckRow(c)
             Text(

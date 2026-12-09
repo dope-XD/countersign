@@ -66,6 +66,17 @@ import app.countersign.bank.data.Repository
 import app.countersign.bank.data.Scenario
 import app.countersign.bank.ui.components.BigButton
 import app.countersign.bank.ui.components.LanguageSwitch
+import app.countersign.bank.ui.components.CircleMark
+import app.countersign.bank.ui.components.rise
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.height
 import kotlinx.coroutines.launch
 
 /**
@@ -84,36 +95,62 @@ fun SetupFlow(repo: Repository, onDone: () -> Unit) {
     var skipped by rememberSaveable { mutableStateOf(listOf<String>()) }
     val nextPermission = permissions.missing.firstOrNull { it.name !in skipped }
 
-    Box(Modifier.fillMaxSize().background(Paper)) {
+    // each step slides in from the right as the last one leaves to the left
+    val key = when {
+        !languagePicked -> "language"
+        !signedIn -> "about"
+        nextPermission != null -> "perm:${nextPermission.name}"
+        else -> "done"
+    }
+    AnimatedContent(
+        key,
+        Modifier.fillMaxSize().background(Paper),
+        transitionSpec = {
+            (slideInHorizontally(calm()) { it / 3 } + fadeIn(tween(280, delayMillis = 60)))
+                .togetherWith(slideOutHorizontally(calm()) { -it / 6 } + fadeOut(tween(160)))
+        },
+        label = "setup",
+    ) { k ->
         when {
-            !languagePicked -> LanguageStep { languagePicked = true }
-            !signedIn -> AboutYouStep(repo)
-            nextPermission != null -> PermissionStep(
+            k == "language" -> LanguageStep { languagePicked = true }
+            k == "about" -> AboutYouStep(repo)
+            k.startsWith("perm:") && nextPermission != null -> PermissionStep(
                 permission = nextPermission,
                 number = Permission.entries.size - permissions.missing.size + skipped.size + 1,
                 of = Permission.entries.size,
                 onAllow = { (context as? ComponentActivity)?.let { repo.request(nextPermission, it) } },
                 onSkip = { skipped = skipped + nextPermission.name },
             )
-            else -> LaunchedEffect(Unit) { onDone() }
+            k == "done" -> LaunchedEffect(Unit) { onDone() }
         }
     }
 }
 
 /** A screen of setup: scrolls at large font sizes, one heading, then the step's own content. */
 @Composable
-private fun Step(title: String, content: @Composable ColumnScope.() -> Unit) {
+private fun Step(title: String, top: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 32.dp),
+        Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Text(title, Modifier.semantics { heading() }, color = Ink, style = MaterialTheme.typography.headlineLarge)
-        content()
+        top?.invoke(this)
+        Text(title, Modifier.semantics { heading() }.rise(1), color = Ink, style = MaterialTheme.typography.headlineLarge)
+        Column(Modifier.rise(2), verticalArrangement = Arrangement.spacedBy(20.dp)) { content() }
     }
 }
 
+/** The first screen anyone sees: the mark draws itself, the name and what it's for, then the language. */
 @Composable
-internal fun LanguageStep(onPicked: () -> Unit) = Step(stringResource(R.string.language_title)) {
+internal fun LanguageStep(onPicked: () -> Unit) = Step(
+    stringResource(R.string.language_title),
+    top = {
+        Column(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            CircleMark(size = 112.dp, drawIn = true)
+            Text(stringResource(R.string.brand_name), Modifier.rise(3), color = Ink, style = MaterialTheme.typography.displaySmall)
+            Text(stringResource(R.string.brand_tagline), Modifier.rise(4), color = Muted, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        }
+    },
+) {
     LanguageSwitch(onPicked = { onPicked() })
 }
 
@@ -150,6 +187,8 @@ internal fun AboutYouStep(repo: Repository) {
         OutlinedTextField(
             name, { name = it; nameError = false },
             Modifier.fillMaxWidth(),
+            colors = fieldColors(),
+            shape = FieldShape,
             label = { Text(stringResource(R.string.about_name)) },
             singleLine = true,
             textStyle = MaterialTheme.typography.bodyLarge,
@@ -164,6 +203,8 @@ internal fun AboutYouStep(repo: Repository) {
         OutlinedTextField(
             mobile, { v -> mobile = v.filter { it.isDigit() || it == '+' || it == ' ' }; error = null },
             Modifier.fillMaxWidth(),
+            colors = fieldColors(),
+            shape = FieldShape,
             label = { Text(stringResource(R.string.about_mobile)) },
             singleLine = true,
             textStyle = MaterialTheme.typography.bodyLarge,
@@ -202,17 +243,21 @@ internal fun Permission.title(): Int = copy().title
 @Composable
 internal fun PermissionStep(permission: Permission, number: Int, of: Int, onAllow: () -> Unit, onSkip: () -> Unit) {
     val copy = permission.copy()
-    Step(stringResource(R.string.perm_heading)) {
-        Text(stringResource(R.string.perm_progress, number.coerceAtMost(of), of), color = Muted, style = MaterialTheme.typography.bodyMedium)
-        Card(
-            Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-        ) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.size(72.dp).background(Brand.copy(alpha = 0.12f), CircleShape), contentAlignment = Alignment.Center) {
+    Step(stringResource(R.string.perm_heading), top = {
+        // how far along: a thin bar that fills as each one is allowed
+        val done by animateFloatAsState(number.coerceAtMost(of) / of.toFloat(), calm(), label = "progress")
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.fillMaxWidth().height(6.dp).background(Raised, CircleShape)) {
+                Box(Modifier.fillMaxWidth(done).height(6.dp).background(Ink, CircleShape))
+            }
+            Text(stringResource(R.string.perm_progress, number.coerceAtMost(of), of), color = Muted, style = MaterialTheme.typography.bodyMedium)
+        }
+    }) {
+        Column(Modifier.fillMaxWidth().panel().padding(24.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.size(76.dp).background(Raised, CircleShape), contentAlignment = Alignment.Center) {
                     // the title below says what it is
-                    Icon(copy.icon, contentDescription = null, tint = Brand, modifier = Modifier.size(40.dp))
+                    Icon(copy.icon, contentDescription = null, tint = Ink, modifier = Modifier.size(36.dp))
                 }
                 Text(stringResource(copy.title), color = Ink, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
                 Text(stringResource(copy.why), color = Ink, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)

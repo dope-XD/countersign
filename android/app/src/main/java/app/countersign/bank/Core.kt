@@ -40,6 +40,15 @@ object Prefs {
         get() = p.getString("server", BuildConfig.DEFAULT_SERVER)!!
         set(v) = p.edit().putString("server", v.trim().trimEnd('/')).apply()
 
+    /** The paired laptop check (Lab), e.g. http://192.168.1.5:8800, and its key; null when not paired. */
+    var labServer: String?
+        get() = p.getString("lab_server", null)
+        set(v) = p.edit().putString("lab_server", v).apply()
+
+    var labKey: String?
+        get() = p.getString("lab_key", null)
+        set(v) = p.edit().putString("lab_key", v).apply()
+
     var token: String?
         get() = p.getString("token", null)
         set(v) = p.edit().putString("token", v).apply()
@@ -51,6 +60,16 @@ object Prefs {
     val signedIn: Boolean get() = token != null && customerId != null
 
     fun signOut() = p.edit().remove("token").remove("customer").apply()
+
+    /** Alert the family by themselves as soon as a call is red; off = only on "Alert family". */
+    var autoAlert: Boolean
+        get() = p.getBoolean("auto_alert", true)
+        set(v) = p.edit().putBoolean("auto_alert", v).apply()
+
+    /** With [autoAlert]: also on the yellow card. Off by default: yellow shows on some genuine calls too. */
+    var autoAlertWarn: Boolean
+        get() = p.getBoolean("auto_alert_warn", false)
+        set(v) = p.edit().putBoolean("auto_alert_warn", v).apply()
 
     /** Whether the app has shown the system prompt for [permission] before. */
     fun asked(permission: String): Boolean = p.getBoolean("asked:$permission", false)
@@ -126,7 +145,7 @@ object Api {
                 call(patient) // the server was asleep: once more, with time for it to wake
             }
         } catch (e: java.io.IOException) {
-            throw ApiError("Can't reach CS Bank. Check your internet connection.", 0)
+            throw ApiError("Can't reach Countersign. Check your internet connection.", 0)
         }
     }
 
@@ -138,7 +157,7 @@ object Api {
         if (r.header("Content-Type")?.startsWith("application/json") == true) {
             ApiError(errorText(text, r.code), r.code)
         } else {
-            ApiError("Can't reach CS Bank right now. Try again in a minute.", 0)
+            ApiError("Can't reach Countersign right now. Try again in a minute.", 0)
         }
 
     /** The engine answers errors as {"error": "..."} or FastAPI's {"detail": "..." | [{"msg": ...}]}. */

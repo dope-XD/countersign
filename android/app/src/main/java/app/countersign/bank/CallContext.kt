@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
  *
  * - `unknown_number`: the caller isn't family (or a contact, if the app may read contacts); else `known_contact`.
  * - `international_number`: an incoming number from outside India.
+ * - `series_1600`: a 1600-series number (an Indian bank's or regulator's official calling number).
  * - `video_call_unknown`: an internet call with the camera on (the app can't see who it is).
  * - `remote_app_opened` / `payment_app_opened`: such an app came to the front during the call.
  * - `long_call`: over 15 minutes.
@@ -114,6 +115,7 @@ object CallContext {
             incoming -> now += "unknown_number"
         }
         if (incoming && international(number)) now += "international_number"
+        if (incoming && series1600(number)) now += "series_1600"
         signals = emptySet()
         publish(now)
         callJobs += scope.launch {
@@ -130,6 +132,17 @@ object CallContext {
         cameraWatch = null
         callId = null
         signals = emptySet()
+    }
+
+    /**
+     * A 1600-series number: what Indian banks, insurers and regulators must call customers from for service and
+     * transaction calls (TRAI, 2025). "1600 123 456", "+91 1600123456" and "01600123456" all count.
+     */
+    fun series1600(number: String?): Boolean {
+        var n = number?.filter(Char::isDigit) ?: return false
+        if (n.startsWith("0091")) n = n.drop(4) else if (n.startsWith("91") && n.length == 12) n = n.drop(2)
+        n = n.trimStart('0')
+        return n.length == 10 && n.startsWith("1600")
     }
 
     /** +91 / 0091 / a plain 10-digit number is India; any other "+" or "00" prefix isn't. */

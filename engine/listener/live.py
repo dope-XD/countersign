@@ -54,6 +54,23 @@ S1_WINDOW = 64600  # ~4 s, what the voice model was built for
 S1_RED = 0.70  # Round 1's RED cut-off on the calibrated S1 score
 
 
+ASKS = {"direct_ask", "money_ask", "credentials", "remote_access", "payment_redirect", "remote_app_opened", "digits_read_out"}
+
+
+def ai_voice_policy(v: Verdict) -> Verdict:
+    """The laptop's AI-voice check flagged this caller (several windows agreeing, a calibrated threshold):
+    - on its own: amber, "This voice sounds AI-made" (a bank's recorded reminder is AI too, so never red alone);
+    - with an ask (money, an OTP, a remote app, digits read out): red. A person you know doesn't call with a cloned voice.
+    It only ever raises the level."""
+    cues = sorted(set(v.cues) | {"synthetic_voice"})
+    sources = sorted(set(v.sources) | {"voice"})
+    if v.level in ("none", "watch"):
+        return Verdict("warn", "ai_voice" if v.type in ("unknown", "") else v.type, cues, sources)
+    if v.level == "warn" and ASKS & set(v.cues):
+        return Verdict("scam", v.type if v.type not in ("unknown", "") else "ai_voice", cues, sources)
+    return Verdict(v.level, v.type, cues, sources)
+
+
 class ListenSession:
     def __init__(
         self,
@@ -64,8 +81,12 @@ class ListenSession:
         voice: Callable[[list[np.ndarray]], list[float]] | None,
         send: Callable[[dict], Awaitable[bool]],
         on_scam: Callable[[Verdict, np.ndarray], None] | None = None,
+        voice_call=None,
     ):
+        """`voice_call` (engine/voiceguard.CallVoice): the laptop's strong AI-voice check. With it, a voice it flags
+        raises the call by itself (AI_VOICE_POLICY); without it, the voice score is one piece of context as before."""
         self.customer_id, self.call_id, self.lang = customer_id, call_id, lang
+        self.voice_call = voice_call
         self.transcribe, self.voice, self.send, self.on_scam = transcribe, voice, send, on_scam
         self.vad = StreamingVAD(sample_rate=RATE)
         self.conv = conversation_call()
@@ -139,6 +160,11 @@ class ListenSession:
     async def _score_voice(self, windows: list[np.ndarray]) -> None:
         probs = await asyncio.to_thread(self.voice, windows)
         self.s1 = (self.s1 + list(probs))[-5:]
+        if self.voice_call is not None:
+            if self.voice_call.add(list(probs)):
+                self.context.add("synthetic_voice")
+            await self._refresh()
+            return
         # Round 1's call score: the mean of the top 3 windows in the last 20 s
         top = sorted(self.s1, reverse=True)[:3]
         if top and float(np.mean(top)) >= S1_RED:
@@ -166,6 +192,8 @@ class ListenSession:
             self.p_scam = None if j.abstain else j.p_scam
             v = fuse(self.scorer.result(), self.context, judge=j, prev=before)
             self.verdict = Verdict(v.level, v.type, v.cues, sorted(set(v.sources) | {"server"}))
+        if self.voice_call is not None and self.voice_call.flagged:
+            self.verdict = ai_voice_policy(self.verdict)
         if self.verdict.level == "scam" and before != "scam" and self.on_scam:
             self.on_scam(self.verdict, self._ring.copy())
         await self._publish()
@@ -182,7 +210,11 @@ class ListenSession:
                 "scam_type": self.verdict.type,
                 "p_scam": self.p_scam,
                 "cues": self.verdict.cues,
-                "voice": round(float(np.mean(sorted(self.s1, reverse=True)[:3])), 3) if self.s1 else None,
+                "voice": self.voice_call.score
+                if self.voice_call is not None
+                else round(float(np.mean(sorted(self.s1, reverse=True)[:3])), 3)
+                if self.s1
+                else None,
                 "abstain": False,
                 "at": time.time(),
             }

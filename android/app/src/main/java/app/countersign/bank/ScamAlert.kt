@@ -6,21 +6,29 @@ import android.content.Intent
 import android.net.Uri
 import android.content.pm.PackageManager
 import android.telephony.SmsManager
+import android.media.AudioAttributes
+import android.os.VibrationEffect
+import android.os.VibratorManager
 import android.util.Log
 import app.countersign.bank.data.RealRepository
 import app.countersign.bank.data.Repo
+import app.countersign.bank.data.Risk
 import app.countersign.bank.data.RiskLevel
+import app.countersign.bank.data.RiskSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * When a call first reaches `scam` (from the listener, or the user pressing "Alert family"):
+ * When a call first turns red with "Alert my family automatically" on (also yellow, if chosen), or the user presses "Alert family":
  * `POST /api/m/scam-alert` once, which turns on the pay guard and alarms the family's apps, then
  * texts from this phone's SIM the members whose app is offline (`text_these`), or every member if
  * the alert couldn't be sent. Each member is texted at most once per call, and only with
@@ -37,11 +45,63 @@ object ScamAlert {
         if (watching != null) return
         val app = c.applicationContext
         val repo = Repo.instance as? RealRepository ?: return
+        // red: buzz once per call; when a red call ends: offer to report it (1930, Chakshu, cybercrime.gov.in)
+        scope.launch {
+            var redCall: String? = null
+            repo.call.collect { call ->
+                when {
+                    call != null && call.risk?.level == RiskLevel.SCAM && !call.cleared && call.id != redCall -> {
+                        redCall = call.id
+                        buzz(app)
+                    }
+                    call != null && call.cleared && call.id == redCall -> {
+                        stopBuzz(app)
+                        redCall = null // "not a scam": nothing to report
+                    }
+                    call?.id != redCall && redCall != null -> {
+                        stopBuzz(app)
+                        Notify.reportScam(app)
+                        redCall = call?.takeIf { it.risk?.level == RiskLevel.SCAM }?.id
+                    }
+                }
+            }
+        }
         watching = scope.launch {
-            repo.call.map { call -> call?.takeIf { it.risk?.level == RiskLevel.SCAM } }
+            combine(repo.call, repo.autoAlert, repo.autoAlertWarn) { call, auto, atWarn -> call?.takeIf { wanted(it.risk, auto, atWarn) } }
                 .distinctUntilChanged { a, b -> a?.id == b?.id }
                 .collect { call -> if (call != null && call.id != alertedCall) alert(app, repo, call.id) }
         }
+    }
+
+    /** Which call the family was alerted about (the card says "Family alerted ✓" for it). */
+    private val _alerted = MutableStateFlow<String?>(null)
+    val alerted: StateFlow<String?> = _alerted
+
+    /**
+     * Automatic (on by default): as soon as the card is red, and also on yellow if the user chose that. Off: only once
+     * the user taps "Alert family" (source `user`).
+     */
+    private fun wanted(risk: Risk?, auto: Boolean, atWarn: Boolean): Boolean {
+        if (risk == null) return false
+        if (RiskSource.USER in risk.sources) return true
+        return auto && (risk.level == RiskLevel.SCAM || (atWarn && risk.level == RiskLevel.WARN))
+    }
+
+    /**
+     * Red: a long, repeating buzz, because with the phone held to the ear the screen is off and nobody sees the card.
+     * About 12 s, at alarm strength; stops early if the call ends or the user says it's not a scam.
+     */
+    private fun buzz(app: Context) {
+        val v = app.getSystemService(VibratorManager::class.java)?.defaultVibrator ?: return
+        if (!v.hasVibrator()) return
+        val pattern = LongArray(17) { i -> if (i == 0) 0L else if (i % 2 == 1) 700L else 350L } // 8 long pulses
+        @Suppress("DEPRECATION") // VibrationAttributes needs Android 13; this works from 12 and is honoured during a call
+        v.vibrate(VibrationEffect.createWaveform(pattern, -1), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
+        Log.i(TAG, "red: buzzing")
+    }
+
+    private fun stopBuzz(app: Context) {
+        app.getSystemService(VibratorManager::class.java)?.defaultVibrator?.cancel()
     }
 
     fun stop() {
@@ -51,6 +111,7 @@ object ScamAlert {
 
     private suspend fun alert(app: Context, repo: RealRepository, callId: String) {
         alertedCall = callId
+        _alerted.value = callId
         texted.clear()
         val risk = repo.call.value?.takeIf { it.id == callId }?.risk ?: return
         Log.i(TAG, "scam call: alerting family (${risk.type}, ${risk.sources})")

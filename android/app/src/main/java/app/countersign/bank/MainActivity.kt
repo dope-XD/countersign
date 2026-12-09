@@ -3,6 +3,7 @@ package app.countersign.bank
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,6 +19,7 @@ class MainActivity : FragmentActivity() {
     var inviteCode by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         takeInvite(intent)
         CallWatchService.start(this)
@@ -56,5 +58,11 @@ class MainActivity : FragmentActivity() {
     private fun takeInvite(i: Intent?) {
         val code = i?.data?.getQueryParameter("code")
         if (code != null && Regex("\\d{6}").matches(code)) inviteCode = code
+        // debug builds on sample data: `adb shell am start -n app.countersign.bank/.MainActivity --es scenario LISTEN_SCAM`
+        val scenario = i?.getStringExtra("scenario")
+        if (BuildConfig.DEBUG && scenario != null) {
+            val fake = app.countersign.bank.data.Repo.instance as? app.countersign.bank.data.FakeRepository
+            runCatching { app.countersign.bank.data.Scenario.valueOf(scenario) }.getOrNull()?.let { fake?.play(it) }
+        }
     }
 }

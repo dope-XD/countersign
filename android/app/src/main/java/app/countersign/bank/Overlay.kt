@@ -38,6 +38,7 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.countersign.bank.data.CallCheckUi
 import app.countersign.bank.data.Home
+import app.countersign.bank.data.ListenState
 import app.countersign.bank.data.LiveCall
 import app.countersign.bank.data.Outcome
 import app.countersign.bank.data.Repo
@@ -97,7 +98,7 @@ object Overlay {
                 // Android hides every overlay over the lock screen (an accessibility one too), and an app
                 // overlay needs "Display over other apps": when the card can't be seen, the notification says it
                 val hidden = isLocked || (listener == null && !Settings.canDrawOverlays(app))
-                if (call != null && hidden && call.id != closedCall) {
+                if (call != null && hidden && call.id != closedCall && worthShowing(call)) {
                     CallCheckNotice.show(app, CallCheckUi(call.caller, call.check, home?.family.orEmpty()))
                 } else {
                     CallCheckNotice.cancel(app)
@@ -108,6 +109,7 @@ object Overlay {
                 when {
                     call == null -> hide()
                     call.id == closedCall -> hide()
+                    !worthShowing(call) -> hide()
                     card == null -> show(wantHost)
                     cardHost !== wantHost -> { // accessibility turned on or off mid-call: move the card
                         hide()
@@ -119,6 +121,13 @@ object Overlay {
             }
         }
     }
+
+    /**
+     * The card only when it has something to say: a family check (their number rang, or the caller named them), the
+     * listener asking for speaker or listening, or a warning. Not a "Says they're family?" chip on every stranger's call.
+     */
+    private fun worthShowing(call: LiveCall): Boolean =
+        call.check != null || call.risk != null || call.cleared || call.listen == ListenState.NEED_SPEAKER || call.listen == ListenState.LISTENING
 
     fun stop(c: Context) {
         watching?.cancel()
@@ -142,12 +151,13 @@ object Overlay {
             w.show {
                 val call by repo.call.collectAsState()
                 val home by repo.home.collectAsState()
+                val alerted by ScamAlert.alerted.collectAsState()
                 val now = call ?: return@show
                 CsTheme {
                     CallCheckCard(
                         state = CallCheckUi(
                             now.caller, now.check, home?.family.orEmpty(), now.listen, now.onSpeaker, now.risk, now.cleared,
-                            serverCheck = now.serverCheck, paymentsPaused = home?.scam != null,
+                            serverCheck = now.serverCheck, paymentsPaused = home?.scam != null, familyAlerted = alerted == now.id,
                         ),
                         onRing = { now.check?.let { act("ring") { repo.ring(it.id) } } },
                         onCall = { (now.check?.memberId ?: now.caller?.id)?.let(repo::callMember) },
@@ -160,6 +170,11 @@ object Overlay {
                         onAlertFamily = { act("alert family") { repo.alertFamily() } },
                         onCallMember = repo::callMember,
                         onNotAScam = { reason -> act("not a scam") { repo.notAScam(reason) } },
+                        onReport = {
+                            val i = android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.parse(Notify.HELPLINE))
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            runCatching { c.startActivity(i) }.onFailure { Log.w(TAG, "dialer not opened: $it") }
+                        },
                     )
                 }
             }

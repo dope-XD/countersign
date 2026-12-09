@@ -21,6 +21,7 @@ import androidx.activity.ComponentActivity
 import androidx.fragment.app.FragmentActivity
 import app.countersign.bank.Api
 import app.countersign.bank.ApiError
+import app.countersign.bank.data.listen.FamilyNames
 import app.countersign.bank.AudioFile
 import app.countersign.bank.Bus
 import app.countersign.bank.CallRisk
@@ -220,11 +221,49 @@ class RealRepository(private val app: Application) : Repository {
      * the relay can't be reached, so the caller can text everyone instead.
      */
     suspend fun scamAlert(callId: String, risk: Risk): List<String> {
-        val body = JSONObject().put("call_id", callId).put("level", risk.level.wire).put("type", risk.type.wire)
+        // the relay's word for "alarm the family" is level scam: an automatic alert on the amber card sends that too
+        val body = JSONObject().put("call_id", callId).put("level", "scam").put("type", risk.type.wire)
             .put("cues", JSONArray(risk.cues)).put("sources", JSONArray(risk.sources.map { it.wire }.sorted()))
         val r = Api.post("/api/m/scam-alert", body)
         r.obj("scam")?.let { s -> _home.update { it?.copy(scam = parseScam(s)) } }
         return r.optJSONArray("text_these")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
+    }
+
+    private val _autoAlert = MutableStateFlow(Prefs.autoAlert)
+    override val autoAlert: StateFlow<Boolean> get() = _autoAlert
+
+    override fun setAutoAlert(on: Boolean) {
+        Prefs.autoAlert = on
+        _autoAlert.value = on
+    }
+
+    private val _autoAlertWarn = MutableStateFlow(Prefs.autoAlertWarn)
+    override val autoAlertWarn: StateFlow<Boolean> get() = _autoAlertWarn
+
+    override fun setAutoAlertWarn(on: Boolean) {
+        Prefs.autoAlertWarn = on
+        _autoAlertWarn.value = on
+    }
+
+    private var namedCall: String? = null
+
+    /**
+     * What the listener heard on this call. If the caller names someone in my family ("main Rahul ka dost",
+     * "Mayur bol raha hoon") on a number that isn't theirs, ask at once whether that member's phone is on this call
+     * (the same check as a family number ringing, CONTRACT.md "Calls and checks"). Once per call; never the words.
+     */
+    fun heard(text: String) {
+        val c = _call.value ?: return
+        if (c.caller != null || c.check != null || namedCall == c.id) return
+        val m = FamilyNames.named(text, _home.value?.family.orEmpty()) ?: return
+        namedCall = c.id
+        Log.i(TAG, "caller named a family member: checking their phone")
+        outbox.trySend {
+            retrying("named check") {
+                val body = JSONObject().put("call_id", c.id).put("claimed", m.id).put("number_matched", false).put("via", "auto")
+                takeCheck(parseCheck(Api.post("/api/m/checks", body)))
+            }
+        }
     }
 
     /** "Alert family" on the call card: this call is a scam, now. [app.countersign.bank.ScamAlert] sends it. */

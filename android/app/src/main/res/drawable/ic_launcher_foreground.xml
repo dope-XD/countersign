@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Countersign's mark: a wax seal, the old way of showing a document is genuine and not forged. Countersigning is
+  signing and sealing it a second time. Green, because in the app green means "checked and safe". The C is for
+  Countersign; the dot that closes it is the family member who confirms.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- soft shadow under the wax -->
+    <path android:fillColor="#000000" android:fillAlpha="0.16" android:pathData="M82.99,55.50 L83.34,57.04 L83.03,58.55 L82.11,59.95 L80.96,61.23 L80.02,62.47 L79.55,63.80 L79.44,65.27 L79.31,66.77 L78.78,68.13 L77.73,69.20 L76.36,70.02 L75.04,70.78 L74.03,71.72 L73.38,72.95 L72.89,74.39 L72.32,75.84 L71.55,77.17 L70.61,78.37 L69.61,79.53 L68.56,80.71 L67.39,81.77 L65.99,82.42 L64.33,82.41 L62.53,81.76 L60.79,80.83 L59.24,80.15 L57.90,80.14 L56.66,80.84 L55.38,81.90 L54.00,82.83 L52.54,83.29 L51.08,83.26 L49.65,83.00 L48.21,82.76 L46.73,82.64 L45.23,82.48 L43.80,82.06 L42.51,81.30 L41.35,80.32 L40.21,79.38 L39.00,78.60 L37.70,77.93 L36.50,77.11 L35.60,75.94 L35.10,74.40 L34.84,72.75 L34.46,71.32 L33.60,70.32 L32.14,69.70 L30.29,69.19 L28.50,68.49 L27.18,67.44 L26.45,66.08 L26.19,64.54 L26.15,62.96 L26.18,61.41 L26.33,59.88 L26.72,58.37 L27.38,56.90 L28.09,55.50 L28.52,54.16 L28.43,52.81 L27.89,51.36 L27.26,49.82 L26.99,48.26 L27.34,46.84 L28.19,45.59 L29.16,44.44 L29.87,43.20 L30.19,41.75 L30.32,40.12 L30.62,38.51 L31.37,37.17 L32.58,36.22 L34.07,35.57 L35.58,35.05 L37.00,34.51 L38.34,33.95 L39.70,33.49 L41.11,33.17 L42.46,32.85 L43.66,32.27 L44.66,31.16 L45.57,29.55 L46.58,27.80 L47.83,26.45 L49.31,25.91 L50.92,26.24 L52.51,27.07 L54.00,27.93 L55.42,28.46 L56.82,28.66 L58.23,28.77 L59.62,29.06 L60.94,29.61 L62.20,30.27 L63.48,30.81 L64.84,31.14 L66.28,31.41 L67.66,31.83 L68.90,32.56 L69.97,33.52 L71.05,34.45 L72.33,35.14 L73.92,35.58 L75.64,36.02 L77.13,36.77 L78.01,38.05 L78.18,39.80 L77.84,41.74 L77.42,43.57 L77.33,45.11 L77.70,46.40 L78.40,47.57 L79.18,48.75 L79.88,50.00 L80.55,51.29 L81.32,52.63 L82.20,54.02Z" />
+    <!-- the wax, lit from the top left -->
+    <path android:pathData="M82.99,54.00 L83.34,55.54 L83.03,57.05 L82.11,58.45 L80.96,59.73 L80.02,60.97 L79.55,62.30 L79.44,63.77 L79.31,65.27 L78.78,66.63 L77.73,67.70 L76.36,68.52 L75.04,69.28 L74.03,70.22 L73.38,71.45 L72.89,72.89 L72.32,74.34 L71.55,75.67 L70.61,76.87 L69.61,78.03 L68.56,79.21 L67.39,80.27 L65.99,80.92 L64.33,80.91 L62.53,80.26 L60.79,79.33 L59.24,78.65 L57.90,78.64 L56.66,79.34 L55.38,80.40 L54.00,81.33 L52.54,81.79 L51.08,81.76 L49.65,81.50 L48.21,81.26 L46.73,81.14 L45.23,80.98 L43.80,80.56 L42.51,79.80 L41.35,78.82 L40.21,77.88 L39.00,77.10 L37.70,76.43 L36.50,75.61 L35.60,74.44 L35.10,72.90 L34.84,71.25 L34.46,69.82 L33.60,68.82 L32.14,68.20 L30.29,67.69 L28.50,66.99 L27.18,65.94 L26.45,64.58 L26.19,63.04 L26.15,61.46 L26.18,59.91 L26.33,58.38 L26.72,56.87 L27.38,55.40 L28.09,54.00 L28.52,52.66 L28.43,51.31 L27.89,49.86 L27.26,48.32 L26.99,46.76 L27.34,45.34 L28.19,44.09 L29.16,42.94 L29.87,41.70 L30.19,40.25 L30.32,38.62 L30.62,37.01 L31.37,35.67 L32.58,34.72 L34.07,34.07 L35.58,33.55 L37.00,33.01 L38.34,32.45 L39.70,31.99 L41.11,31.67 L42.46,31.35 L43.66,30.77 L44.66,29.66 L45.57,28.05 L46.58,26.30 L47.83,24.95 L49.31,24.41 L50.92,24.74 L52.51,25.57 L54.00,26.43 L55.42,26.96 L56.82,27.16 L58.23,27.27 L59.62,27.56 L60.94,28.11 L62.20,28.77 L63.48,29.31 L64.84,29.64 L66.28,29.91 L67.66,30.33 L68.90,31.06 L69.97,32.02 L71.05,32.95 L72.33,33.64 L73.92,34.08 L75.64,34.52 L77.13,35.27 L78.01,36.55 L78.18,38.30 L77.84,40.24 L77.42,42.07 L77.33,43.61 L77.70,44.90 L78.40,46.07 L79.18,47.25 L79.88,48.50 L80.55,49.79 L81.32,51.13 L82.20,52.52Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="47.1" android:centerY="43.6" android:gradientRadius="43.2">
+                <item android:offset="0" android:color="#FF40A876" />
+                <item android:offset="0.55" android:color="#FF1F7A4D" />
+                <item android:offset="1" android:color="#FF0E4A2E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- where the stamp pressed in -->
+    <path android:pathData="M34.20,54.00 a19.80,19.80 0 1,0 39.60,0 a19.80,19.80 0 1,0 -39.60,0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="54" android:gradientRadius="19.80">
+                <item android:offset="0.72" android:color="#000E4A2E" />
+                <item android:offset="1" android:color="#8C0E4A2E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#0E4A2E" android:strokeAlpha="0.7" android:strokeWidth="1.44" android:pathData="M34.20,54.00 a19.80,19.80 0 1,0 39.60,0 a19.80,19.80 0 1,0 -39.60,0" />
+    <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.18" android:strokeWidth="0.90" android:pathData="M34.20,54.81 a19.80,19.80 0 1,0 39.60,0 a19.80,19.80 0 1,0 -39.60,0" />
+    <!-- the C and its dot, raised: a dark edge below, then the mark -->
+    <path android:strokeColor="#0E4A2E" android:strokeAlpha="0.8" android:strokeWidth="4.95" android:strokeLineCap="round" android:pathData="M62.62,61.95 A11.25,11.25 0 1,1 62.62,47.49" />
+    <path android:fillColor="#0E4A2E" android:fillAlpha="0.8" android:pathData="M62.91,54.72 a3.24,3.24 0 1,0 6.48,0 a3.24,3.24 0 1,0 -6.48,0" />
+    <path android:strokeColor="#EEF7F1" android:strokeWidth="4.95" android:strokeLineCap="round" android:pathData="M62.62,61.23 A11.25,11.25 0 1,1 62.62,46.77" />
+    <path android:fillColor="#EEF7F1" android:pathData="M62.91,54.00 a3.24,3.24 0 1,0 6.48,0 a3.24,3.24 0 1,0 -6.48,0" />
+</vector>

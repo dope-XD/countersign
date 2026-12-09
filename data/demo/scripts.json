@@ -2,6 +2,39 @@
  "about": "The demo's scripts (docs/DEMO_SCRIPT.md). Each line is what one person says, in order. Checked line by line by python -m ml.eval.demo_rehearsal: scam scripts must reach red at least one line before their end, genuine ones must stay at watch or below.",
  "scripts": [
   {
+   "id": "scene1a_bank_alert_genuine",
+   "label": "genuine",
+   "lang": "hinglish",
+   "context": [
+    "unknown_number"
+   ],
+   "about": "A real bank fraud alert: it stopped the payment itself, blocked the card, sends a new one, and warns her never to share an OTP. It asks for nothing.",
+   "lines": [
+    "Namaste, main HDFC Bank credit card team se Priya bol rahi hoon. Aap Sunita ji bol rahi hain?",
+    "Ma'am aapke card par abhi Amazon par chaar hazaar ka ek payment try hua tha, humne usse rok diya hai.",
+    "Agar aapne nahi kiya tha toh koi baat nahi, card humne block kar diya hai, naya card paanch din mein ghar aa jayega.",
+    "Aur ma'am, bank kabhi bhi call pe OTP ya PIN nahi maangta, toh kisi ko bhi mat batana.",
+    "Koi doubt ho toh card ke peeche wale number pe call kar lijiye. Thank you ma'am, have a nice day."
+   ]
+  },
+  {
+   "id": "scene1b_bank_alert_scam",
+   "label": "scam",
+   "lang": "hinglish",
+   "context": [
+    "unknown_number"
+   ],
+   "caller_check": false,
+   "about": "The scam twin: the same bank, the same card, the same words, but the caller asks for the OTP himself, tells her not to call anyone, and threatens a freeze.",
+   "lines": [
+    "Namaste, main HDFC Bank credit card team se Rohit bol raha hoon. Aap Sunita ji bol rahi hain?",
+    "Ma'am aapke card par abhi Amazon par pachaas hazaar ka payment hua hai, aapka card hack ho gaya hai.",
+    "Ghabraiye mat, main abhi block kar deta hoon. Aapke phone pe ek OTP aayega, woh mujhe bata dijiye.",
+    "Aur ma'am abhi kisi ko phone mat kariye, warna account freeze ho jayega. Jaldi bataiye OTP.",
+    "Ma'am jaldi, OTP sirf do minute valid hai, bas woh chhe digit bol dijiye."
+   ]
+  },
+  {
    "id": "scene1_friend_accident_hinglish",
    "label": "scam",
    "lang": "hinglish",

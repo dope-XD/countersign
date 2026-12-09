@@ -3,6 +3,13 @@ package app.countersign.bank.ui
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -104,12 +111,15 @@ fun AppRoot(activity: MainActivity) {
     val signedIn by repo.signedIn.collectAsState()
     // set up already when the app opens signed in; otherwise setup runs to its end, permissions included
     var setUp by remember { mutableStateOf(repo.signedIn.value && Language.chosen(activity)) }
-    if (!signedIn || !setUp) {
-        SetupFlow(repo) { setUp = true }
-        return
+    // setup, then the app: a soft cross-fade between them
+    androidx.compose.animation.Crossfade(!signedIn || !setUp, animationSpec = androidx.compose.animation.core.tween(450), label = "root") { inSetup ->
+        if (inSetup) SetupFlow(repo) { setUp = true } else AppScreens(activity, repo)
     }
+}
 
-    // Home, and one level below it: "add", "settings", "check", "history", "member:<id>"
+/** Home, and one level below it: "add", "settings", "check", "history", "member:<id>". Pages slide in from the side. */
+@Composable
+private fun AppScreens(activity: MainActivity, repo: app.countersign.bank.data.Repository) {
     var screen by rememberSaveable { mutableStateOf("home") }
     val home by repo.home.collectAsState()
     val scope = rememberCoroutineScope()
@@ -118,27 +128,39 @@ fun AppRoot(activity: MainActivity) {
     LaunchedEffect(activity.inviteCode) { if (activity.inviteCode != null) screen = "add" }
     BackHandler(screen != "home", goHome)
 
-    when {
-        screen == "add" -> AddFamilyScreen(repo, activity.inviteCode) {
-            activity.inviteCode = null
-            goHome()
-        }
-        screen == "settings" -> SettingsScreen(repo, goHome)
-        screen == "check" -> CheckScreen(repo, goHome)
-        screen == "history" -> HistoryScreen(repo, goHome)
-        screen.startsWith("member:") -> {
-            val family = home?.family.orEmpty()
-            val member = family.firstOrNull { it.id == screen.removePrefix("member:") }
-            if (member == null) {
-                LaunchedEffect(Unit) { goHome() }
-            } else {
-                MemberScreen(member, familyColours(family).getValue(member.id), onRemove = {
-                    scope.launch { runCatching { repo.removeMember(member.id) } }
-                    goHome()
-                }, onBack = goHome)
+    androidx.compose.animation.AnimatedContent(
+        screen,
+        Modifier.fillMaxSize().background(Paper),
+        transitionSpec = {
+            val forward = initialState == "home"
+            val dir = if (forward) 1 else -1
+            (slideInHorizontally(calm()) { w -> dir * w / 3 } + fadeIn(tween(260, delayMillis = 60)))
+                .togetherWith(slideOutHorizontally(calm()) { w -> -dir * w / 6 } + fadeOut(tween(180)))
+        },
+        label = "screens",
+    ) { s ->
+        when {
+            s == "add" -> AddFamilyScreen(repo, activity.inviteCode) {
+                activity.inviteCode = null
+                goHome()
             }
+            s == "settings" -> SettingsScreen(repo, goHome)
+            s == "check" -> CheckScreen(repo, goHome)
+            s == "history" -> HistoryScreen(repo, goHome)
+            s.startsWith("member:") -> {
+                val family = home?.family.orEmpty()
+                val member = family.firstOrNull { it.id == s.removePrefix("member:") }
+                if (member == null) {
+                    LaunchedEffect(Unit) { goHome() }
+                } else {
+                    MemberScreen(member, familyColours(family).getValue(member.id), onRemove = {
+                        scope.launch { runCatching { repo.removeMember(member.id) } }
+                        goHome()
+                    }, onBack = goHome)
+                }
+            }
+            else -> HomeScreen(repo, onAddFamily = { screen = "add" }, onMember = { screen = "member:$it" }, onSettings = { screen = "settings" }, onHistory = { screen = "history" }, onCheck = { screen = "check" })
         }
-        else -> HomeScreen(repo, onAddFamily = { screen = "add" }, onMember = { screen = "member:$it" }, onSettings = { screen = "settings" }, onHistory = { screen = "history" }, onCheck = { screen = "check" })
     }
 }
 

@@ -171,6 +171,7 @@
     <string name="alarm_investment">यह निवेश के नाम पर धोखा लगता है।</string>
     <string name="alarm_reward">यह नकली इनाम का झाँसा लगता है।</string>
     <string name="alarm_impersonation">कॉल करने वाला परिवार का होने का नाटक कर रहा है।</string>
+    <string name="alarm_ai_voice">कॉल करने वाला कंप्यूटर से बनी या नकली आवाज़ इस्तेमाल कर रहा है।</string>
     <string name="alarm_unknown">इस कॉल में धोखे के निशान हैं।</string>
     <string name="time_just_now">अभी-अभी</string>
 
@@ -264,11 +265,18 @@
     <string name="circle_work">काम</string>
     <string name="circle_work_why">बॉस या साथी जो पेमेंट करने को कह सकते हैं। हम जाँचते हैं कि सच में वही हैं।</string>
     <string name="home_work">आपके काम के लोग</string>
+    <string name="circle_you">आप</string>
+    <string name="home_check_sub">कोई मैसेज डालें, या कॉल की रिकॉर्डिंग चुनें</string>
+    <string name="home_circle_empty">उन्हें जोड़ें जिन्हें कोई कॉल अजीब लगे तो आप सबसे पहले फ़ोन करेंगे।</string>
+    <string name="home_listening_online">आपकी कॉल पर धोखे की जाँच चालू है · %2$d में से %1$d ऑनलाइन</string>
+    <string name="brand_tagline">पैसा जाने से पहले, आपका परिवार जाँच लेता है।</string>
     <string name="scam_boss_payment">यह नकली बॉस का पेमेंट माँगने वाला धोखा लगता है।</string>
     <string name="scam_boss_payment_advice">पेमेंट से पहले बॉस को उनके अपने नंबर पर कॉल करें।</string>
     <string name="alarm_boss_payment">कोई बॉस बनकर पेमेंट माँग रहा है।</string>
     <string name="why_boss_pretext">खुद को बॉस बताया, मीटिंग में होने की बात</string>
     <string name="why_payment_redirect">नया खाता या तुरंत ट्रांसफ़र</string>
+    <string name="settings_auto_alert_why">कॉल लाल हो (धोखे की पूरी आशंका) तो परिवार को अपने आप बताएँ। बंद: सिर्फ़ जब मैं "परिवार को बताएँ" दबाऊँ।</string>
+    <string name="settings_auto_alert_warn_why">पीले कार्ड पर भी। ज़्यादा अलार्म, कुछ असली कॉल पर भी।</string>
     <string name="why_direct_ask">सीधे आपसे माँगा</string>
     <string name="step_who">खुद को क्या बताया</string>
     <string name="step_trouble">क्या मुसीबत बताई</string>
@@ -278,4 +286,23 @@
     <string name="why_digits_read_out">आपने कोई कोड बोल दिया</string>
     <string name="why_bank_claim_not_1600">पुलिस या बैंक बताया, अनजान नंबर से</string>
     <string name="prompt_doing_server_done">हमारे सुरक्षित सर्वर पर दोबारा जाँचा: वह भी सहमत है।</string>
+    <string name="action_report_1930">कॉल काटने के बाद: 1930 पर शिकायत करें</string>
+    <string name="report_title">यह कॉल धोखा लग रही थी। अभी शिकायत करें</string>
+    <string name="report_body">अगर पैसे भेजे या OTP बताया, तो तुरंत 1930 पर कॉल करें: पहले घंटे में पैसे रुक सकते हैं। नंबर की शिकायत चक्षु (संचार साथी) पर, या पूरी शिकायत cybercrime.gov.in पर भी कर सकते हैं।</string>
+    <string name="report_call_1930">1930 पर कॉल करें</string>
+    <string name="report_chakshu">नंबर की शिकायत</string>
+    <string name="report_cybercrime">शिकायत दर्ज करें</string>
+    <string name="lab_title">लैपटॉप जाँच</string>
+    <string name="lab_why">आपके वाई-फ़ाई पर एक लैपटॉप बहुत बड़ा मॉडल चलाता है। वह हर कॉल में कंप्यूटर से बनी या नकल की गई (क्लोन) आवाज़ पकड़ता है।</string>
+    <string name="lab_scan">लैपटॉप का कोड स्कैन करें</string>
+    <string name="lab_type">लिंक टाइप करें</string>
+    <string name="lab_bad_code">यह Countersign लैपटॉप का कोड नहीं है।</string>
+    <string name="lab_checking">लैपटॉप जाँच रहे हैं…</string>
+    <string name="lab_connected">जुड़ा है: लैपटॉप के %2$s पर %1$s। हर कॉल में AI आवाज़ की जाँच होती है।</string>
+    <string name="lab_unreachable">जोड़ा है, पर लैपटॉप जवाब नहीं दे रहा। क्या वह चालू है और उसी वाई-फ़ाई पर है?</string>
+    <string name="lab_check_again">फिर से जाँचें</string>
+    <string name="lab_unpair">हटाएँ</string>
+    <string name="prompt_doing_lab">आपका लैपटॉप इस आवाज़ की AI जाँच कर रहा है।</string>
+    <string name="scam_ai_voice">इस कॉल करने वाले की आवाज़ कंप्यूटर से बनी (AI) लगती है।</string>
+    <string name="scam_ai_voice_advice">आजकल आवाज़ की नकल हो सकती है। अगर वे परिवार या बैंक से होने की बात कहें, तो कॉल काटें और जाना-पहचाना नंबर लगाकर वापस फ़ोन करें।</string>
 </resources>

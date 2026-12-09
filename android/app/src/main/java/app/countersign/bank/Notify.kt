@@ -66,7 +66,7 @@ object Notify {
     fun watch(c: Context, onCall: Boolean): Notification =
         Notification.Builder(c, WATCH)
             .setSmallIcon(R.drawable.ic_notify)
-            .setContentTitle(if (onCall) "On a call: payments are protected" else "CS Bank is protecting you")
+            .setContentTitle(if (onCall) "On a call: payments are protected" else "Countersign is protecting you")
             .setContentText("Family checks and bank approvals will reach you here.")
             .setOngoing(true)
             .setContentIntent(openApp(c, 0))
@@ -87,7 +87,7 @@ object Notify {
         val title = when (a.kind) {
             "family_ping", "call_check" -> "Family check: ${a.question}"
             "kill_switch_off" -> a.question
-            else -> "CS Bank: ${a.question}"
+            else -> "Countersign: ${a.question}"
         }
         val b = Notification.Builder(c, if (ring) RING else CHECKS)
             .setSmallIcon(R.drawable.ic_notify)
@@ -101,7 +101,7 @@ object Notify {
         nm.notify(a.id.hashCode(), b.build())
         if (ring) {
             // Android only opens a full-screen alert by itself when the phone is locked or asleep, and may
-            // silence the channel; so ring ourselves, and open the check at once if CS Bank is in front.
+            // silence the channel; so ring ourselves, and open the check at once if Countersign is in front.
             Ringer.start(c)
             if (App.visible) c.startActivity(open)
         }
@@ -120,6 +120,37 @@ object Notify {
             .build()
         c.getSystemService(NotificationManager::class.java).notify(title.hashCode(), n)
     }
+
+    private const val REPORT_ID = 8
+
+    /**
+     * After a call that turned red: report it, while the money can still be stopped. 1930 is the national cyber fraud
+     * helpline (the first hour matters), Chakshu on Sanchar Saathi takes reports of fraud calls and numbers,
+     * cybercrime.gov.in takes the full complaint.
+     */
+    fun reportScam(c: Context) {
+        fun open(uri: String, code: Int): PendingIntent {
+            val i = Intent(if (uri.startsWith("tel:")) Intent.ACTION_DIAL else Intent.ACTION_VIEW, android.net.Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            return PendingIntent.getActivity(c, code, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        }
+        val body = c.getString(R.string.report_body)
+        val n = Notification.Builder(c, CALL_CHECK)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setContentTitle(c.getString(R.string.report_title))
+            .setContentText(body)
+            .setStyle(Notification.BigTextStyle().bigText(body))
+            .setContentIntent(open(HELPLINE, 81))
+            .addAction(Notification.Action.Builder(null, c.getString(R.string.report_call_1930), open(HELPLINE, 81)).build())
+            .addAction(Notification.Action.Builder(null, c.getString(R.string.report_chakshu), open(CHAKSHU, 82)).build())
+            .addAction(Notification.Action.Builder(null, c.getString(R.string.report_cybercrime), open(CYBERCRIME, 83)).build())
+            .setAutoCancel(true)
+            .build()
+        c.getSystemService(NotificationManager::class.java).notify(REPORT_ID, n)
+    }
+
+    const val HELPLINE = "tel:1930"
+    const val CHAKSHU = "https://sancharsaathi.gov.in/sfc/"
+    const val CYBERCRIME = "https://cybercrime.gov.in/"
 
     private const val ALARM_ID = 7
 

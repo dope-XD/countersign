@@ -1507,8 +1507,8 @@
    "id": "adversarial/genuine_doctor_appointment",
    "label": 0,
    "conv_only": "none",
-   "cues_only": "none",
-   "hybrid": "none"
+   "cues_only": "watch",
+   "hybrid": "watch"
   },
   {
    "id": "adversarial/genuine_customer_care_callback",

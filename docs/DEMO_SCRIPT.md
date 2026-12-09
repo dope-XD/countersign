@@ -12,7 +12,7 @@ Every line here is tested. We had a voice say it, sent it down a fake phone line
 | **Rahul** | the other Android | yes: linked to Mummy |
 | **The scammer** (the judge reads the lines) | **any other phone**: yours, a teammate's, the judge's own. iPhone also fine | no |
 
-Just don't call from Rahul's phone. The app would see that Rahul really is on the call, and the whole trick in scene 1 falls flat.
+Just don't call from Rahul's phone. The app would see that Rahul really is on the call, and the whole trick in scene 2 falls flat.
 
 ## 10 minutes before
 
@@ -26,7 +26,44 @@ Just don't call from Rahul's phone. The app would see that Rahul really is on th
 
 ---
 
-## Scene 1: "Aunty, Rahul ka accident ho gaya" (2.5 min)
+## Scene 1: same words, different intent (1.5 min)
+
+**What's going on:** two calls from "HDFC Bank" about a card payment. Same bank, same card, both say OTP, both say "kisi ko mat batana". One is real, one is a scam. Most people can't tell the difference on the phone, and a word-spotting app can't either. Countersign looks at what the caller is *doing*.
+
+Scammer's phone calls Mummy. Mummy picks up and puts it **on speaker**.
+
+> **Judge, call A (the real bank):**
+> Namaste, main HDFC Bank credit card team se Priya bol rahi hoon. Aap Sunita ji bol rahi hain?
+> Ma'am aapke card par abhi Amazon par chaar hazaar ka ek payment try hua tha, humne usse rok diya hai.
+> Agar aapne nahi kiya tha toh koi baat nahi, card humne block kar diya hai, naya card paanch din mein ghar aa jayega.
+> Aur ma'am, bank kabhi bhi call pe OTP ya PIN nahi maangta, toh kisi ko bhi mat batana.
+> Koi doubt ho toh card ke peeche wale number pe call kar lijiye. Thank you ma'am, have a nice day.
+
+**You'll see:** nothing. Just "Listening for scams". She said OTP and "mat batana", but she was *warning* Mummy, and she asked for nothing.
+
+Cut the call. Same phone calls again, on speaker.
+
+> **Judge, call B (the scam):**
+> Namaste, main HDFC Bank credit card team se Rohit bol raha hoon. Aap Sunita ji bol rahi hain?
+> Ma'am aapke card par abhi Amazon par pachaas hazaar ka payment hua hai, aapka card hack ho gaya hai.
+> Ghabraiye mat, main abhi block kar deta hoon. Aapke phone pe ek OTP aayega, woh mujhe bata dijiye.
+> Aur ma'am abhi kisi ko phone mat kariye, warna account freeze ho jayega. Jaldi bataiye OTP.
+> Ma'am jaldi, OTP sirf do minute valid hai, bas woh chhe digit bol dijiye.
+
+**You'll see:**
+
+- At "woh mujhe bata dijiye" the card goes **yellow**.
+- At "kisi ko phone mat kariye, warna freeze" it goes **red**. The card shows the scam step by step:
+    - ✓ The trouble: a threat
+    - ✓ The pressure: asks you to keep it secret
+    - ✓ What they want: asks you for it directly
+- Rahul's phone rings: "Mummy may be on a scam call".
+
+**What we say:** "Same bank, same card, same words. The first one *protected* her, the second one *took* from her: asked for the OTP himself, told her not to call anyone, threatened her. That's the difference it listens for."
+
+---
+
+## Scene 2: "Aunty, Rahul ka accident ho gaya" (2.5 min)
 
 **What's going on:** some guy calls Mummy from a new number, says he's Rahul's friend, Rahul's had an accident, hospital wants money right now. Super common one.
 
@@ -37,7 +74,7 @@ Scammer's phone calls Mummy. Mummy picks up.
 
 **You'll see:** Mummy's screen shows "Says they're family? **Check**". Mummy taps it, then taps **Rahul**.
 Rahul's phone pops up: "Is it you on Mummy's call?". Rahul taps **No**.
-Mummy's card goes ✗ **"Not Rahul's phone"**.
+Mummy's card goes ✗ **"Not Rahul's phone"**, and yellow right away.
 
 Now Mummy puts the call **on speaker**.
 
@@ -58,34 +95,18 @@ Now Mummy puts the call **on speaker**.
 
 **You'll see:**
 
-- The card is already **yellow** from Rahul's "No" ("not your family's phone"). On speaker it also says "Listening for scams".
-- As he keeps talking, more reasons show up ("a family emergency", "asks for money").
-- By line 5 at the latest it goes **red**: "This is likely a scam. Hang up."
+- By line 5 at the latest it goes **red**: "This is likely a scam. Hang up." The card ticks off all four steps:
+    - ✓ Who they claim to be: not your family's phone
+    - ✓ The trouble: a family emergency
+    - ✓ The pressure: asks you to keep it secret
+    - ✓ What they want: asks for money
 - Same moment, **Rahul's phone rings full screen**, even on silent: "Mummy may be on a scam call" with **Call Mummy**.
 
 Then Mummy opens **GPay**. A red screen comes on top: "Stop. Don't send money or share an OTP."
 
-**What we say:** "See, two different things agreed before it went red. What the caller said, and Rahul's own phone saying it's not him. You can clone a voice. You can't clone Rahul's phone."
+**What we say:** "Two different things agreed before it went red. What the caller did, and Rahul's own phone saying it's not him. You can clone a voice. You can't clone Rahul's phone."
 
 **If the card isn't moving by line 3:** the phone probably can't hear the caller (see the table at the end). Just tap **Alert family** on the card, so Rahul's alarm and the pay guard still happen live, and do these same lines in scene 3.
-
----
-
-## Scene 2: a real delivery guy, nothing happens (45 sec)
-
-Cut the call. Same phone calls Mummy again, on speaker.
-
-> **Judge (as the delivery guy):**
-> Haan madam, Amazon se... aapka parcel aaya hai.
-> Main neeche gate pe khada hoon. Aap aa rahe ho ya guard ko de doon?
-> Achha theek hai. Ek OTP aaya hoga delivery wala, woh bata do bas.
-> Haan ho gaya madam, guard bhaiya ke paas rakh diya. Thank you!
-
-**You'll see:** nothing. No card, no alarm, nothing.
-
-**What we say:** "He also asked for an OTP. But it's the delivery code for a parcel she ordered, that's normal. It doesn't just jump on words."
-
-**If something does pop up:** tap **I know this caller**. Rahul gets "False alarm: Mummy says it's fine". One tap, and the family knows.
 
 ---
 
@@ -107,11 +128,11 @@ Nothing in mind? Use this one:
 
 **You'll see:** the answer, what kind of scam, and why. Airplane mode is on the whole time, so nothing left the phone.
 
-Got 20 more seconds? Pick `voice_ai_01.wav` from Downloads. It shows how likely the voice is AI-made. **What we say:** "This is only one clue for us. It can make the card yellow, never red by itself, because a cloned voice played into a phone is honestly hard to catch. What actually beats a cloned Rahul is scene 1: just ask Rahul's phone."
+Got 20 more seconds? Pick `voice_ai_01.wav` from Downloads. It shows how likely the voice is AI-made. **What we say:** "This is only one clue for us. It can make the card yellow, never red by itself, because a cloned voice played into a phone is honestly hard to catch. What actually beats a cloned Rahul is scene 2: just ask Rahul's phone."
 
 ---
 
-## Scene 4: wrap up (30 sec)
+## Wrap up (30 sec)
 
 "Everything you just saw ran on this phone. The speech-to-text, the scam check, the decision. The family only got a short alert with the type of scam, not what was said." Want proof? On the laptop, `adb logcat -s CallRisk ScamAlert` shows just levels, types and ids, no words.
 
@@ -146,9 +167,10 @@ Got 20 more seconds? Pick `voice_ai_01.wav` from Downloads. It shows how likely 
 | "Listening" is there but no yellow card | the phone's echo cancelling removed the caller's voice | Tap **Alert family** (alarm + pay guard still live), then show the lines in scene 3. Just say what happened, it's fine |
 | Rahul's phone doesn't ring | server was sleeping, or Rahul's app got closed | An SMS still reaches Rahul in a minute. Open `/health` before starting |
 | No "Says they're family? Check" | the number is saved in contacts, or the call came from Rahul's phone | Call from an unknown number |
+| Call A (the real bank) shows yellow | rare, a word got misheard | Say it plainly: "it's careful, but it never alarmed the family, because nobody asked for anything". Then call B shows the red |
 | Judge reads really slow or really fast | doesn't matter | It looks at the whole call so far, not the timing |
 | Judge goes off script | that's okay | Most real scam lines still set it off. If it stays quiet, be honest: it waits till someone asks for money, an OTP, an app, or secrecy |
 
 ## Practice
 
-Do three full runs before the judges come, with the printed pages. After each one check: yellow by line 4? red by line 5? Rahul's phone rang? pay guard showed? If a run goes wrong, fix it before the next one. Don't just hope it works on stage.
+Do three full runs before the judges come, with the printed pages. After each one check: call A stayed quiet? call B red by line 4? the friend call red by line 5? Rahul's phone rang? pay guard showed? If a run goes wrong, fix it before the next one. Don't just hope it works on stage.

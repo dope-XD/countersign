@@ -18,11 +18,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -34,12 +32,18 @@ import app.countersign.bank.ui.Green
 import app.countersign.bank.ui.Ink
 import app.countersign.bank.ui.Line
 import app.countersign.bank.ui.Red
+import app.countersign.bank.ui.OnBrand
+import app.countersign.bank.ui.OnFill
+import app.countersign.bank.ui.Raised
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.remember
 
 enum class ButtonKind { Primary, Yes, No, Quiet }
 
 /**
- * The app's one button: full width, at least 56 dp tall, 20 sp words.
- * [ButtonKind.Yes] and [ButtonKind.No] are the green and red answers; [ButtonKind.Quiet] is a white outlined button.
+ * The app's one button: full width, at least 56 dp tall, 19 sp words, and a small spring when pressed.
+ * [ButtonKind.Primary] is ink with paper words; [ButtonKind.Yes] and [ButtonKind.No] are the green and red answers;
+ * [ButtonKind.Quiet] sits one step up from the page with a hairline edge.
  */
 @Composable
 fun BigButton(
@@ -50,34 +54,33 @@ fun BigButton(
     icon: ImageVector? = null,
     enabled: Boolean = true,
 ) {
-    val m = modifier.fillMaxWidth().defaultMinSize(minHeight = ButtonHeight)
-    val shape = RoundedCornerShape(14.dp)
+    val interaction = remember { MutableInteractionSource() }
+    val m = modifier.pressScale(interaction).fillMaxWidth().defaultMinSize(minHeight = ButtonHeight)
+    val shape = RoundedCornerShape(18.dp)
     // narrower than Material's 24 dp sides, so two buttons fit side by side at 360 dp
-    val padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+    val padding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
     val label: @Composable () -> Unit = {
         if (icon != null) {
-            Icon(icon, contentDescription = null, Modifier.size(26.dp))
+            Icon(icon, contentDescription = null, Modifier.size(24.dp))
             Spacer(Modifier.width(10.dp))
         }
         Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
-    if (kind == ButtonKind.Quiet) {
-        OutlinedButton(
-            onClick, m, enabled = enabled, shape = shape, contentPadding = padding,
-            border = BorderStroke(2.dp, Line),
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Ink),
-        ) { label() }
-    } else {
-        val fill = when (kind) {
-            ButtonKind.Yes -> Green
-            ButtonKind.No -> Red
-            else -> Brand
-        }
-        Button(
-            onClick, m, enabled = enabled, shape = shape, contentPadding = padding,
-            colors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = Color.White),
-        ) { label() }
+    val (fill, words) = when (kind) {
+        ButtonKind.Primary -> Brand to OnBrand
+        ButtonKind.Yes -> Green to OnFill
+        ButtonKind.No -> Red to OnFill
+        ButtonKind.Quiet -> Raised to Ink
     }
+    Button(
+        onClick, m, enabled = enabled, shape = shape, contentPadding = padding, interactionSource = interaction,
+        border = if (kind == ButtonKind.Quiet) BorderStroke(1.dp, Line) else null,
+        elevation = null,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = fill, contentColor = words,
+            disabledContainerColor = fill.copy(alpha = 0.38f), disabledContentColor = words.copy(alpha = 0.7f),
+        ),
+    ) { label() }
 }
 
 @PreviewLanguages

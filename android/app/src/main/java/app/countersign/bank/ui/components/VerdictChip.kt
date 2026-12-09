@@ -38,9 +38,18 @@ import app.countersign.bank.ui.Grey
 import app.countersign.bank.ui.GreySoft
 import app.countersign.bank.ui.Red
 import app.countersign.bank.ui.RedSoft
+import app.countersign.bank.ui.OnFill
+import app.countersign.bank.ui.Raised
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.getValue
 
 /** Which of the three looks a verdict gets: ✓ green, ✗ red, or grey (? or a spinner while checking). */
-private enum class Look(val fg: Color, val bg: Color) { YES(Green, GreenSoft), MAYBE(Green, Color.White), NO(Red, RedSoft), UNKNOWN(Grey, GreySoft), WAIT(Grey, GreySoft) }
+private enum class Look { YES, MAYBE, NO, UNKNOWN, WAIT }
+
+private val Look.fg: Color @Composable get() = when (this) { Look.YES, Look.MAYBE -> Green; Look.NO -> Red; else -> Grey }
+private val Look.bg: Color @Composable get() = when (this) { Look.YES -> GreenSoft; Look.MAYBE -> Raised; Look.NO -> RedSoft; else -> GreySoft }
 
 private fun Verdict.look() = when (this) {
     Verdict.CHECKING -> Look.WAIT
@@ -69,23 +78,27 @@ fun verdictWords(verdict: Verdict, label: String): String = when (verdict) {
 @Composable
 fun VerdictChip(verdict: Verdict, label: String, modifier: Modifier = Modifier, words: String? = null, spoofSuspected: Boolean = false) {
     val look = verdict.look()
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
+    // the colour slides from grey to green or red as the answer comes in
+    val fg by animateColorAsState(look.fg, tween(400), label = "fg")
+    val bg by animateColorAsState(look.bg, tween(400), label = "bg")
     Column(
         modifier
-            .border(2.dp, look.fg, shape)
-            .background(look.bg, shape)
+            .background(bg, shape)
+            .border(1.dp, fg.copy(alpha = 0.35f), shape)
+            .animateContentSize()
             .padding(horizontal = 14.dp, vertical = 8.dp)
             .defaultMinSize(minHeight = 32.dp)
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when (look) {
-                Look.YES, Look.MAYBE -> Icon(Icons.Filled.Check, contentDescription = null, tint = look.fg, modifier = Modifier.size(26.dp))
-                Look.NO -> Icon(Icons.Filled.Close, contentDescription = null, tint = look.fg, modifier = Modifier.size(26.dp))
-                Look.UNKNOWN -> QuestionMark(look.fg)
-                Look.WAIT -> CircularProgressIndicator(Modifier.size(22.dp), color = look.fg, strokeWidth = 3.dp)
+                Look.YES, Look.MAYBE -> Icon(Icons.Filled.Check, contentDescription = null, tint = fg, modifier = Modifier.size(26.dp))
+                Look.NO -> Icon(Icons.Filled.Close, contentDescription = null, tint = fg, modifier = Modifier.size(26.dp))
+                Look.UNKNOWN -> QuestionMark(fg)
+                Look.WAIT -> CircularProgressIndicator(Modifier.size(22.dp), color = fg, strokeWidth = 3.dp)
             }
-            Text(words ?: verdictWords(verdict, label), color = look.fg, style = MaterialTheme.typography.titleSmall)
+            Text(words ?: verdictWords(verdict, label), color = fg, style = MaterialTheme.typography.titleSmall)
         }
         if (spoofSuspected) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -101,7 +114,7 @@ fun VerdictChip(verdict: Verdict, label: String, modifier: Modifier = Modifier, 
 private fun QuestionMark(colour: Color) {
     Box(Modifier.size(26.dp).background(colour, CircleShape), contentAlignment = Alignment.Center) {
         val size = with(LocalDensity.current) { 18.dp.toSp() }
-        Text("?", color = Color.White, fontWeight = FontWeight.Bold, fontSize = size, lineHeight = size)
+        Text("?", color = OnFill, fontWeight = FontWeight.Bold, fontSize = size, lineHeight = size)
     }
 }
 

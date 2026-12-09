@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hand lab</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/BricolageGrotesque.ttf") format("truetype");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"Satoshi";src:url("fonts/Satoshi-Variable.woff2") format("woff2");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F2EDE4;overflow:hidden}
+.hand{left:50%;top:2vh;height:96vh;transform:translateX(-50%)}
+</style>
+<script src="hand.js"></script>
+</head>
+<body>
+<div class="hand" id="h"></div>
+<script>
+/* ?pose=incoming|talking|caught   or   ?seq=arrive|caught|ring&t=1200 (pauses there) */
+(async () => {
+  const q = new URLSearchParams(location.search);
+  await document.fonts.ready;
+  const rig = await Hand.mount(document.getElementById('h'), { parts: q.get('parts') || 'all' });
+  const seq = q.get('seq');
+  if (!seq) rig.pose(q.get('pose') || 'incoming');
+  else if (seq === 'arrive') rig.arrive(0);
+  else if (seq === 'caught') rig.caught(900);
+  else if (seq === 'ring') rig.ringLoop(0);
+  window.__seek = t => rig.anims.forEach(a => { a.pause(); a.currentTime = t; });
+  if (q.has('t')) window.__seek(+q.get('t'));
+  window.rig = rig; window.__ready = true;
+})();
+</script>
+</body>
+</html>

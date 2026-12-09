@@ -163,6 +163,24 @@ bank's own servers). Never after "Not a scam".
 - The server runs a larger speech-to-text (Omnilingual 1B), the same conversation check (basic mode if its models are missing) and the full 24-layer voice model (S1). Its level can raise the phone's, never lower it (source `server`).
 - **What the server keeps** (Round 1 plan): audio in memory only, in a rolling 20 s buffer, dropped when the socket closes. If the call reaches `scam`, a fraud case opens with the tier, scam type and cue ids, and that last 20 s is kept as an AES-256 encrypted clip, deleted after 30 days or when the case closes. Transcripts are never stored.
 
+### The laptop check (`engine/lab.py`, port 8800 on the same Wi-Fi; key in the `X-Lab-Key` header)
+A laptop with a GPU runs DF-Arena 1B with our head (`engine/voiceguard.py`, trained by `ml/voiceguard.py`) and the
+server's speech-to-text. Pairing: the laptop shows `countersign-lab://<address>:<port>?key=<key>` as a QR code;
+Settings → Laptop check scans it (`Lab.kt`, stored on the phone only).
+- `WS /ws/listen?call_id=<id>&lang=en|hi`: the same messages as above, but a paired phone opens it **from the first
+  second of every call**, not at `warn`: a calm cloned voice that hasn't said anything scammy yet is what it is for.
+  Wrong or missing key: closes with 4401 (the phone stops trying for that call).
+- Its verdict adds the AI-voice rule (`engine/listener/live.ai_voice_policy`): once 3 of the last 5 windows (or the
+  first 2 at near-certainty) are over the calibrated threshold, a call at `none`/`watch` becomes `warn` with
+  `"scam_type": "ai_voice"` and the cue `synthetic_voice`; a `warn` with an ask (`direct_ask`, `money_ask`,
+  `credentials`, `remote_access`, `payment_redirect`, `remote_app_opened`, `digits_read_out`) becomes `scam`. An AI
+  voice alone is never `scam` (a bank's recorded reminder is AI too). `"voice"` is the call's median window score.
+- `POST /api/check` (body: one recording, any common format, under 25 MB) → `{"ai_voice": true, "score": 0.91,
+  "windows": [0.88, 0.93], "threshold": 0.62, "model": "df-arena-1b-v1+head", "seconds": 12.4}`.
+- `GET /health` → `{"ok": true, "calls": 0, "asr": true}`; with the key, also `model`, `device`, `threshold`.
+- Nothing is written to disk: audio is in memory for the call only. No fraud case is opened (the laptop has no accounts).
+- New scam type `ai_voice` (`ScamType.AI_VOICE`): card "This caller's voice sounds AI-made."
+
 ### `POST /api/m/family-alarm/ack`
 `{"member": "c_ab12", "action": "call" | "message" | "ok"}`: the alarmed family member acted. The phone on the scam
 call gets `family_alarm_ack` and stops escalating. If nobody acks within 60 s, that phone texts every member and calls

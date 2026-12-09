@@ -46,6 +46,7 @@ import app.countersign.bank.data.Analysis
 import app.countersign.bank.data.FakeRepository
 import app.countersign.bank.data.Repository
 import app.countersign.bank.data.RiskLevel
+import app.countersign.bank.data.listen.Analyzer
 import app.countersign.bank.ui.components.BigButton
 import app.countersign.bank.ui.components.ButtonKind
 import app.countersign.bank.ui.components.SubScreen
@@ -130,6 +131,8 @@ internal fun CheckContent(
         text,
         onText,
         Modifier.fillMaxWidth().heightIn(min = 120.dp),
+        colors = fieldColors(),
+        shape = FieldShape,
         label = { Text(stringResource(R.string.check_paste_hint), style = MaterialTheme.typography.bodyMedium) },
         textStyle = MaterialTheme.typography.bodyLarge,
     )
@@ -165,17 +168,19 @@ internal fun ResultCard(a: Analysis, fromAudio: Boolean) {
         }
         whyLine(a.cues, max = 4)?.let { Text(it, color = Ink, style = MaterialTheme.typography.bodyMedium) }
         if (a.level == RiskLevel.NONE) Text(stringResource(R.string.check_result_none_hint), color = Ink, style = MaterialTheme.typography.bodyMedium)
-        a.voiceClone?.let { v ->
+        a.voiceClone?.let {
+            // the analyzer's call at the voice model's own threshold (voice.json), not a fixed cut-off here
+            val ai = Analyzer.SYNTHETIC_VOICE in a.cues
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Filled.Info, contentDescription = null, tint = Ink, modifier = Modifier.size(22.dp))
-                Text(stringResource(if (v >= 0.5f) R.string.check_voice_ai else R.string.check_voice_real), color = Ink, style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(if (ai) R.string.check_voice_ai else R.string.check_voice_real), color = Ink, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
     Text(stringResource(if (fromAudio) R.string.check_heard else R.string.check_read), Modifier.semantics { heading() }, color = Ink, style = MaterialTheme.typography.titleSmall)
     Text(
         a.transcript.take(1200),
-        Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp)).padding(14.dp),
+        Modifier.fillMaxWidth().panel(RoundedCornerShape(24.dp)).padding(14.dp),
         color = Muted,
         style = MaterialTheme.typography.bodyMedium,
     )

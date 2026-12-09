@@ -2085,11 +2085,13 @@
   "level": "warn",
   "type": "impersonation",
   "cues": [
-   "caller_check_failed"
+   "caller_check_failed",
+   "direct_ask"
   ],
   "sources": [
    "caller_check",
-   "context"
+   "context",
+   "cues"
   ],
   "reason": null
  },

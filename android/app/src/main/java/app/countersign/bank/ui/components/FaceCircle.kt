@@ -29,15 +29,18 @@ import app.countersign.bank.data.Member
 import app.countersign.bank.ui.Green
 import app.countersign.bank.ui.Grey
 import app.countersign.bank.ui.Ink
+import app.countersign.bank.ui.LocalCs
+import app.countersign.bank.ui.Paper
+import androidx.compose.ui.graphics.lerp
 
 // Initials in the colour on a soft tint of it: at least 5:1 for each. No greens or reds, so a face never looks like a verdict.
 private val FaceColours = listOf(
-    Color(0xFF0B5CAD), // blue
-    Color(0xFF7B3FA0), // purple
-    Color(0xFF9C3A5E), // rose
-    Color(0xFF7D5200), // ochre
-    Color(0xFF006B5F), // teal
-    Color(0xFF3949AB), // indigo
+    Color(0xFF3D5F8F), // denim
+    Color(0xFF6F4E8A), // plum
+    Color(0xFF8A4A63), // mulberry
+    Color(0xFF75602F), // bronze
+    Color(0xFF2E6A70), // deep teal
+    Color(0xFF4D5896), // slate indigo
 )
 
 /**
@@ -78,17 +81,19 @@ fun FaceCircle(name: String, modifier: Modifier = Modifier, key: String = name, 
         null -> null
     }
     Box(modifier.size(size).clearAndSetSemantics { contentDescription = listOfNotNull(name, status).joinToString(", ") }) {
-        Box(Modifier.size(size).background(colour.copy(alpha = 0.16f), CircleShape), contentAlignment = Alignment.Center) {
+        // on the dark page the same hue, lifted, so the initials stay readable
+        val tint = if (LocalCs.current.dark) lerp(colour, Color.White, 0.55f) else colour
+        Box(Modifier.size(size).background(tint.copy(alpha = if (LocalCs.current.dark) 0.18f else 0.13f), CircleShape), contentAlignment = Alignment.Center) {
             // sized to the circle, not the font setting, so large fonts don't spill out of it
             val letters = with(LocalDensity.current) { (size * 0.4f).toSp() }
-            Text(initials(name), color = colour, fontWeight = FontWeight.Bold, fontSize = letters)
+            Text(initials(name), color = tint, fontWeight = FontWeight.SemiBold, fontSize = letters)
         }
         if (online != null) {
             Box(
                 Modifier
                     .align(Alignment.BottomEnd)
                     .size(size * 0.28f)
-                    .border(3.dp, Color.White, CircleShape)
+                    .border(3.dp, Paper, CircleShape)
                     .background(if (online) Green else Grey, CircleShape),
             )
         }

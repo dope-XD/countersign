@@ -42,6 +42,7 @@ object ListenStream {
     private const val SAMPLES_PER_MESSAGE = ListenService.RATE / 10
     private const val OFF_FOR_ACCOUNT = 4403
     private const val SERVER_BUSY = 1013
+    private const val NOT_PAIRED = 4401 // the laptop doesn't know this phone's key (or the server, its token)
 
     // lazy: parseVerdict runs in plain JVM tests, where there is no main thread
     private val scope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.Main) }
@@ -59,10 +60,11 @@ object ListenStream {
         val repo = Repo.instance
         jobs += scope.launch {
             combine(repo.call, repo.home, ListenService.recording) { call, home, recording ->
-                // open at amber: the phone itself finds this call suspicious; never after "Not a scam"
+                // a paired laptop (Lab) listens from the first second, for the AI voice that hasn't said anything scammy
+                // yet; otherwise open at amber: the phone itself finds this call suspicious. Never after "Not a scam".
                 call?.id?.takeIf {
                     recording && home?.me?.listenCalls != false && !call.cleared &&
-                        (call.risk?.level == RiskLevel.WARN || call.risk?.level == RiskLevel.SCAM)
+                        (Lab.paired || call.risk?.level == RiskLevel.WARN || call.risk?.level == RiskLevel.SCAM)
                 }
             }.distinctUntilChanged().collect { id ->
                 if (id != null) connect(id) else disconnect()
@@ -99,12 +101,14 @@ object ListenStream {
             lastContext = null
         }
         if (socket != null || refusedFor == id) return
-        if (Prefs.token == null) return
         val lang = Repo.instance.home.value?.me?.lang?.code ?: "en"
-        val url = Prefs.server.replaceFirst(Regex("^http"), "ws") + "/ws/listen?call_id=" + Uri.encode(id) + "&lang=$lang"
-        // the device token goes in the request's header (Api.request), never in the URL
-        Log.i(TAG, "connecting for call $id")
-        socket = Api.http.newWebSocket(Api.request("").url(url).build(), Listener(id))
+        val path = "/ws/listen?call_id=" + Uri.encode(id) + "&lang=$lang"
+        // the paired laptop with its key, or the detection server with the device token: in a header, never in the URL
+        val req = Lab.request("")?.let { it.url(Prefs.labServer!!.replaceFirst(Regex("^http"), "ws") + path) }
+            ?: Prefs.token?.let { Api.request("").url(Prefs.server.replaceFirst(Regex("^http"), "ws") + path) }
+            ?: return
+        Log.i(TAG, "connecting for call $id" + if (Lab.paired) " (laptop check)" else "")
+        socket = Api.http.newWebSocket(req.build(), Listener(id))
     }
 
     private fun disconnect() {
@@ -175,7 +179,7 @@ object ListenStream {
             streaming = null
             ready(false) // the phone carries on alone meanwhile
             if (callId != id) return
-            if (code == OFF_FOR_ACCOUNT) {
+            if (code == OFF_FOR_ACCOUNT || code == NOT_PAIRED) {
                 Log.i(TAG, "stronger check is off for this account")
                 refusedFor = id
                 return

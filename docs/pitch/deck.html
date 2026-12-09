@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countersign pitch</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/BricolageGrotesque.ttf") format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:"Satoshi";src:url("fonts/Satoshi-Variable.woff2") format("woff2");font-weight:300 900;font-display:block}
+@font-face{font-family:"Noto Sans Devanagari";src:url("fonts/NotoSansDevanagari.ttf") format("truetype");font-weight:100 900;font-display:block}
+
+:root{
+  --paper:#F2EDE4; --ink:#221C21; --ink2:rgba(34,28,33,.72); --ink3:rgba(34,28,33,.5); --rule:rgba(34,28,33,.22);
+  --pink:#FF48B0; --violet:#765BA7;
+  --out:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1); --inout:cubic-bezier(.65,0,.35,1);
+  --display:"Bricolage Grotesque",Georgia,serif; --text:"Satoshi","Segoe UI",sans-serif; --hi:"Noto Sans Devanagari","Nirmala UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E4DDD1;overflow:hidden}
+body.idle{cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform:scale(var(--s,1));
+  background:var(--paper);overflow:hidden;color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased;font-kerning:normal}
+[lang=hi]{font-family:var(--hi)}
+
+/* paper: a fine grain and a soft mottle, printed over everything so the inks look printed too */
+.paper{position:absolute;inset:0;pointer-events:none;z-index:90;mix-blend-mode:multiply}
+.paper.grain{opacity:.32;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .45  0 0 0 -1.6 1.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.paper.mottle{opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.004 .012' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .86  0 0 0 0 .82  0 0 0 0 .76  0 0 0 -.9 .62'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>")}
+#black{position:absolute;inset:0;background:#111;opacity:0;pointer-events:none;z-index:200;transition:opacity .5s var(--out)}
+#black.on{opacity:1}
+
+/* running head, like a zine page */
+.head{position:absolute;left:96px;right:96px;top:40px;display:flex;justify-content:space-between;font:500 18px/1 var(--text);color:var(--ink3);z-index:50;transition:opacity .6s var(--out)}
+.head b{font-weight:600;color:var(--ink2)}
+#stage.bare .head{opacity:0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;display:none}
+.slide.active{display:block}
+.notes{display:none}
+.abs{position:absolute}
+
+/* type: one display face, one text face, few sizes */
+.d1{font:800 300px/.86 var(--display);font-stretch:86%;letter-spacing:-.01em;font-variation-settings:"opsz" 96}
+.d2{font:750 112px/.98 var(--display);font-stretch:90%;letter-spacing:-.018em;word-spacing:.04em;font-variation-settings:"opsz" 96}
+.d3{font:720 72px/1.04 var(--display);font-stretch:92%;letter-spacing:-.012em;word-spacing:.03em;font-variation-settings:"opsz" 72}
+.d4{font:680 44px/1.12 var(--display);font-stretch:96%;letter-spacing:-.006em;word-spacing:.02em;font-variation-settings:"opsz" 48}
+.t-lg{font:450 34px/1.38 var(--text)}
+.t-md{font:450 26px/1.42 var(--text)}
+.t-sm{font:450 18px/1.4 var(--text);color:var(--ink3)}
+.t-lg b,.t-md b{font-weight:700}
+.muted{color:var(--ink2)}
+.pink{color:var(--pink)}
+.violet{color:var(--violet)}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+
+/* two-ink print: the violet plate under the pink plate, a few px out of register; the overlap prints plum */
+.pr{position:relative;display:inline-block;color:var(--pink);mix-blend-mode:multiply}
+.pr::before{content:attr(data-t);position:absolute;left:.022em;top:.018em;color:var(--violet);mix-blend-mode:multiply;z-index:-1;white-space:nowrap}
+
+/* highlighter and pen marks */
+.mk{background:linear-gradient(var(--pink),var(--pink)) no-repeat 0 62%/0% 54%;mix-blend-mode:multiply;padding:0 .08em;margin:0 -.08em;transition:background-size .9s var(--out) var(--d)}
+.mk.v{background-image:linear-gradient(rgba(118,91,167,.55),rgba(118,91,167,.55))}
+.mk.on{background-size:100% 54%}
+.pen path,.pen line,.pen ellipse,.pen circle{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--inout) var(--d)}
+.pen.on path,.pen.on line,.pen.on ellipse,.pen.on circle{stroke-dashoffset:0}
+
+/* ---------- motion: ink settling on paper. Ease-out only, short distances, nothing bounces ---------- */
+[data-b]{--d:0ms}
+.in{opacity:0;transform:translateY(14px);transition:opacity .9s var(--out) var(--d),transform 1.1s var(--expo) var(--d)}
+.in.on{opacity:1;transform:none}
+.in-x{opacity:0;transform:translateX(-18px);transition:opacity .9s var(--out) var(--d),transform 1.1s var(--expo) var(--d)}
+.in-x.on{opacity:1;transform:none}
+.rule{height:1.5px;background:var(--ink);opacity:.25;transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--out) var(--d)}
+.rule.on{transform:none}
+/* a two-ink print lands one plate at a time */
+.pr.ink{opacity:0;transition:opacity .25s var(--out) calc(var(--d) + 140ms)}
+.pr.ink::before{opacity:0;transform:translate(-5px,3px);transition:opacity .35s var(--out) var(--d),transform .9s var(--expo) var(--d)}
+.pr.ink.on{opacity:1}
+.pr.ink.on::before{opacity:1;transform:none}
+.sheet{position:absolute;inset:0;background:var(--paper);transform:translateY(102%);transition:transform 1.05s var(--inout) var(--d);z-index:30;border-top:2px solid var(--violet)}
+.sheet.on{transform:none}
+.out{opacity:0 !important;transition:opacity .45s var(--out) !important;pointer-events:none}
+
+::view-transition-group(*){animation-duration:1s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+::view-transition-old(root){animation:vtOut .5s cubic-bezier(.65,0,.35,1) both}
+::view-transition-new(root){animation:vtIn .7s cubic-bezier(.22,1,.36,1) .15s both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
+.slide.leaving{display:block;animation:vtOut .45s var(--inout) both}
+.slide.entering{animation:vtIn .6s var(--out) both}
+
+/* the hand */
+.hand{position:absolute;aspect-ratio:8/10}
+.hand .hand-svg{width:100%;height:100%}
+.only-phone .hand-arm,.only-phone .hand-thumb,.only-phone .hand-fingers,.only-phone .rings{display:none}
+
+/* ---------- cover ---------- */
+.crop{position:absolute;width:44px;height:44px;border-color:var(--ink);opacity:.55}
+.crop.tl{left:36px;top:36px;border-left:1.5px solid;border-top:1.5px solid}
+.crop.tr{right:36px;top:36px;border-right:1.5px solid;border-top:1.5px solid}
+.crop.bl{left:36px;bottom:36px;border-left:1.5px solid;border-bottom:1.5px solid}
+.crop.br{right:36px;bottom:36px;border-right:1.5px solid;border-bottom:1.5px solid}
+
+/* ---------- storyboard phones ---------- */
+.ph{position:absolute;width:300px;height:600px;border-radius:42px;background:var(--violet);padding:10px}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:33px;background:var(--paper);overflow:hidden}
+.ph .notch{position:absolute;left:50%;top:12px;width:70px;height:18px;margin-left:-35px;border-radius:9px;background:var(--ink);z-index:9}
+.ph .lyr{position:absolute;inset:0}
+.ph .k{font:600 13px/1.2 var(--text);color:var(--ink2)}
+.ph .big{font:720 30px/1.05 var(--display);letter-spacing:-.02em}
+.ph .mid{font:600 17px/1.3 var(--text)}
+.ph .sm{font:450 14px/1.35 var(--text)}
+.ph .btn{display:inline-block;padding:10px 16px;border-radius:10px;font:650 15px/1 var(--text)}
+.ph .tick{display:grid;grid-template-columns:22px 1fr;gap:8px;margin-top:9px;font:450 13.5px/1.3 var(--text)}
+.ph .tick i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);font:800 12px/16px var(--text);text-align:center;font-style:normal}
+.ph .tick.y i{background:var(--ink);color:var(--pink)}
+.ph .tick b{display:block;font-weight:700}
+.num{position:absolute;font:720 44px/1 var(--display);color:var(--ink);z-index:5}
+.num svg{position:absolute;left:-26px;top:-22px;width:96px;height:90px;overflow:visible}
+.cap{position:absolute;width:300px;font:450 22px/1.38 var(--text)}
+
+/* ---------- schematic ---------- */
+.call-out .n{font:720 24px/1 var(--display);color:var(--pink);margin-right:12px}
+.call-out h3{font:700 27px/1.2 var(--text);display:flex;align-items:baseline}
+.call-out p{font:450 21px/1.42 var(--text);color:var(--ink2);margin-top:6px}
+
+/* ---------- chart ---------- */
+.bar{height:46px;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--expo) var(--d)}
+.bar.on{transform:none}
+
+/* ---------- rate card ---------- */
+.rate{display:flex;align-items:baseline;gap:20px}
+.rate .what{font:700 56px/1 var(--display);font-stretch:90%;letter-spacing:-.02em;white-space:nowrap}
+.rate .dots{flex:1;border-bottom:4px dotted var(--ink3);transform:translateY(-10px)}
+.rate .price{font:720 56px/1 var(--display);font-stretch:90%;letter-spacing:-.02em;white-space:nowrap}
+.rate-note{font:450 24px/1.4 var(--text);color:var(--ink2);margin-top:12px;max-width:1100px}
+
+/* appendix */
+.tbl{display:grid;grid-template-columns:1fr 200px 200px;font:450 25px/1.3 var(--text)}
+.tbl div{padding:16px 0;border-top:1.5px solid var(--rule)}
+.tbl .h{font:700 18px/1 var(--text);color:var(--ink3);padding:10px 0}
+.tbl .v{font:720 32px/1 var(--display)}
+.qa{padding:22px 0;border-top:1.5px solid var(--rule)}
+.qa h3{font:700 28px/1.25 var(--text)}
+.qa p{font:450 23px/1.45 var(--text);color:var(--ink2);margin-top:8px}
+</style>
+<script src="hand.js"></script>
+</head>
+<body>
+<div id="stage">
+  <div class="head"><span><b>Countersign</b></span><span id="folio">RAKSHAM 2026</span></div>
+
+  <!-- ============ 1 · COVER ============ -->
+  <section class="slide" id="s-cover" data-n="1" data-beats="1" data-bare="1">
+    <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+    <div class="hand" data-hand='{"0":"arrive@300"}' style="left:1120px;top:-30px;width:820px;view-transition-name:hand"></div>
+    <p class="abs t-lg in" data-b="0" style="--d:200ms;left:96px;top:118px;width:760px;font-size:40px;font-weight:500">Catches voice-clone scam calls on the phone, and tells the family.</p>
+    <p class="abs t-md muted in" data-b="0" style="--d:450ms;left:96px;top:268px">Team Countersign, for the RAKSHAM 2026 finale</p>
+    <h1 class="abs d1" style="left:-22px;bottom:40px;font-size:340px"><span class="pr ink" data-b="0" data-t="Countersign" style="--d:900ms">Countersign</span></h1>
+    <aside class="notes">Namaste, we're Countersign. That phone is ringing with a cloned voice. We catch it on the phone, and tell the family.</aside>
+  </section>
+
+  <!-- ============ 2 · PROBLEM ============ -->
+  <section class="slide" id="s-problem" data-n="2" data-beats="3">
+    <div class="hand" data-hand='{"0":"talk"}' style="left:1300px;top:110px;width:600px;view-transition-name:hand"></div>
+    <svg class="abs pen" data-b="0" style="--d:700ms;left:1180px;top:250px;width:140px;height:260px;overflow:visible" viewBox="0 0 140 260" fill="none" stroke="#FF48B0" stroke-width="5" stroke-linecap="round">
+      <path pathLength="1" d="M120 90 C 95 110, 95 150, 120 170"/><path pathLength="1" d="M90 60 C 50 100, 50 160, 90 200"/><path pathLength="1" d="M58 30 C 5 90, 5 170, 58 230"/>
+    </svg>
+    <div data-out="1">
+      <h1 class="abs d2" style="left:96px;top:140px;width:1080px;font-size:100px">
+        <span class="in" data-b="0" style="--d:150ms;display:block">“Mummy, main Rahul… mera accident ho gaya. Jaldi paise bhejo.”</span>
+      </h1>
+      <p class="abs t-md muted in" data-b="0" style="--d:450ms;left:96px;top:520px;width:900px">“Mummy, it's Rahul. I've had an accident. Send money, quick.”</p>
+      <p class="abs t-lg in" data-b="0" style="--d:900ms;left:96px;top:640px;width:960px">A clone needs about three seconds of Rahul's voice, which one Instagram reel gives away. <b class="pink">47% of Indian adults</b> have met an AI voice scam or know someone who has.</p>
+      <p class="abs t-sm in" data-b="0" style="--d:1200ms;left:96px;top:1004px">McAfee, “The Artificial Imposter”, 2023: 7,054 adults in seven countries, India included.</p>
+    </div>
+    <div data-out="2">
+      <h2 class="abs d3 in" data-b="1" style="--d:100ms;left:96px;top:140px;width:1100px">Today's protection checks the wrong thing.</h2>
+      <div class="abs" style="left:96px;top:330px;width:1080px">
+        <div class="rule" data-b="1" style="--d:300ms"></div>
+        <div class="in" data-b="1" style="--d:380ms;display:grid;grid-template-columns:110px 1fr;padding:26px 0 30px">
+          <span class="d3 pink" style="font-size:60px">1</span>
+          <div><div class="d4">Caller-ID apps check the number.</div><p class="t-lg muted" style="margin-top:6px">The scammer bought a new SIM this morning.</p></div>
+        </div>
+        <div class="rule" data-b="1" style="--d:600ms"></div>
+        <div class="in" data-b="1" style="--d:680ms;display:grid;grid-template-columns:110px 1fr;padding:26px 0 30px">
+          <span class="d3 pink" style="font-size:60px">2</span>
+          <div><div class="d4">Bank voice checks guard calls to the bank.</div><p class="t-lg muted" style="margin-top:6px">This call went to Sunita's own phone.</p></div>
+        </div>
+        <div class="rule" data-b="1" style="--d:900ms"></div>
+        <div class="in" data-b="1" style="--d:980ms;display:grid;grid-template-columns:110px 1fr;padding:26px 0 30px">
+          <span class="d3 pink" style="font-size:60px">3</span>
+          <div><div class="d4">Deepfake detectors judge the voice.</div><p class="t-lg muted" style="margin-top:6px">Over a real phone line we measured 23 to 35% error.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet" data-b="2" style="--d:0ms">
+      <p class="abs d3" style="left:96px;top:200px;width:1640px;font-size:92px;line-height:1.08">
+        <span class="in" data-b="2" style="--d:700ms;display:block">So we stopped asking whether the voice is fake. We ask <span class="mk" data-b="2" style="--d:1700ms">Rahul's phone</span> whether he is on the call, and we listen for what every scammer ends up asking for: <span class="mk v" data-b="2" style="--d:2300ms">money, an OTP, or silence.</span></span>
+      </p>
+      <p class="abs t-lg in" data-b="2" style="--d:2600ms;left:96px;top:860px;width:1200px">Both checks run on Sunita's phone. Neither needs to know whether a voice is real.</p>
+    </div>
+    <aside class="notes">"Mummy, main Rahul, mera accident ho gaya." Three seconds from one reel clones that voice, and nearly half of Indian adults have met a call like this. [CLICK] Today's tools check the wrong thing: the number, which is new; calls to the bank, which this isn't; or the voice, which a phone line garbles. [CLICK] So we ask Rahul's phone if he's on the call, and listen for what scammers ask for.</aside>
+  </section>
+
+  <!-- ============ 3 · PEOPLE ============ -->
+  <section class="slide" id="s-people" data-n="3" data-beats="2">
+    <p class="abs t-md muted in" data-b="0" style="--d:50ms;left:96px;top:130px">Who it's for</p>
+    <h2 class="abs d2 in" data-b="0" style="--d:150ms;left:96px;top:180px;width:1100px;font-size:120px">Sunita, 58, Pune.</h2>
+    <p class="abs t-lg in" data-b="0" style="--d:400ms;left:96px;top:340px;width:1000px">She pays the sabziwala on UPI and speaks Hindi at home. She has never heard the word deepfake, and she shouldn't need to.</p>
+    <div class="abs in" data-b="0" style="--d:800ms;left:96px;top:540px;width:1000px">
+      <div class="rule on" style="margin-bottom:26px"></div>
+      <p class="t-md" style="font-weight:700">What she needs</p>
+      <p class="t-lg" style="margin-top:8px">It speaks up once, in Hindi, at the right moment. After the first day she never has to open it.</p>
+    </div>
+    <div class="abs in" data-b="0" style="--d:1200ms;left:96px;top:820px;width:1000px">
+      <p class="t-sm" style="margin-bottom:10px">What her phone says on a scam call</p>
+      <p lang="hi" style="font:700 52px/1.3 var(--hi)"><span class="pr ink" data-b="0" data-t="यह शायद धोखा है। कॉल काट दें।" style="--d:1500ms">यह शायद धोखा है। कॉल काट दें।</span></p>
+    </div>
+    <div class="abs" style="left:1260px;top:130px;bottom:80px;width:1.5px;background:var(--rule)"></div>
+    <div class="abs" style="left:1320px;top:130px;width:500px">
+      <p class="t-md muted in" data-b="1" style="--d:50ms">And at work</p>
+      <h3 class="d4 in" data-b="1" style="--d:150ms;margin-top:14px;font-size:50px">Priya, accounts payable, Mumbai.</h3>
+      <p class="t-md in" data-b="1" style="--d:400ms;margin-top:24px">Friday, 4:55 pm. The “MD” calls from a new number and wants ₹48 lakh sent to a vendor today, quietly.</p>
+      <div class="in" data-b="1" style="--d:800ms;margin-top:40px">
+        <div class="rule on" style="margin-bottom:22px"></div>
+        <p class="t-md" style="font-weight:700">What she needs</p>
+        <p class="t-md" style="margin-top:8px">The hundred genuine calls she takes each day go through untouched. The one that gets stopped leaves a record her auditors can read.</p>
+      </div>
+    </div>
+    <aside class="notes">We built it for Sunita: 58, UPI, Hindi at home, never heard the word deepfake. She needs it to speak up once, in Hindi, at the right moment, and never need opening after day one. [CLICK] And for Priya in accounts payable. When a fake MD calls at 4:55 on a Friday, she needs the genuine calls untouched and a record of the one that got stopped.</aside>
+  </section>
+
+  <!-- ============ 4 · STORYBOARD ============ -->
+  <section class="slide" id="s-see" data-n="4" data-beats="3">
+    <h2 class="abs d3 in" data-b="0" style="--d:80ms;left:96px;top:110px">What Sunita sees</h2>
+    <p class="abs t-md muted in" data-b="0" style="--d:250ms;left:700px;top:126px;width:840px">Five moments from one call. She doesn't open the app for any of them.</p>
+    <div class="hand" data-hand='{"0":"talk,caught@2300"}' style="left:1560px;top:-6px;width:270px"></div>
+
+    <!-- 1 -->
+    <div class="num in" data-b="0" style="--d:300ms;left:110px;top:226px">1<svg class="pen" data-b="0" style="--d:400ms" viewBox="0 0 96 90" fill="none" stroke="#221C21" stroke-width="2.5" stroke-linecap="round"><path pathLength="1" d="M50 8 C 82 6, 92 40, 74 66 C 56 88, 14 82, 8 52 C 4 24, 30 6, 60 12"/></svg></div>
+    <div class="ph in" data-b="0" style="--d:350ms;left:96px;top:260px"><div class="scr"><div class="notch"></div>
+      <div class="lyr" style="padding:150px 22px 0">
+        <div class="k">Incoming call</div><div class="big" style="margin-top:10px;font-size:27px">+91 98201 41207</div><div class="sm muted" style="margin-top:6px">Unknown number · Mumbai</div>
+        <div style="position:absolute;left:44px;right:44px;bottom:46px;display:flex;justify-content:space-between"><span style="width:60px;height:60px;border-radius:50%;background:var(--pink)"></span><span style="width:60px;height:60px;border-radius:50%;background:var(--ink)"></span></div>
+      </div>
+      <div class="lyr in" data-b="0" style="--d:900ms;top:42px;bottom:auto;left:12px;right:12px;padding:14px 16px;background:var(--pink);border-radius:16px;mix-blend-mode:multiply">
+        <div class="mid">Says they're family?</div><div style="margin-top:10px"><span class="btn" style="background:var(--ink);color:var(--paper)">Check</span></div>
+      </div>
+    </div></div>
+    <p class="cap in" data-b="0" style="--d:600ms;left:96px;top:884px">“Aunty, I'm Rahul's friend.” The app offers to check.</p>
+
+    <!-- 2 -->
+    <div class="num in" data-b="0" style="--d:1600ms;left:464px;top:226px">2<svg class="pen" data-b="0" style="--d:1700ms" viewBox="0 0 96 90" fill="none" stroke="#221C21" stroke-width="2.5" stroke-linecap="round"><path pathLength="1" d="M46 6 C 80 8, 94 42, 72 68 C 52 90, 10 78, 8 48 C 6 22, 34 4, 62 14"/></svg></div>
+    <div class="ph in" data-b="0" style="--d:1650ms;left:450px;top:260px"><div class="scr"><div class="notch"></div>
+      <div class="lyr" style="padding:290px 22px 0;opacity:.35">
+        <div class="k">On call · 00:21</div><div class="big" style="margin-top:10px;font-size:27px">+91 98201 41207</div>
+      </div>
+      <div class="lyr" style="top:42px;bottom:auto;left:12px;right:12px;padding:16px;background:var(--violet);border-radius:16px;color:var(--paper)">
+        <div class="big" style="font-size:30px">✗ Not<br>Rahul's phone</div><div class="sm" style="margin-top:8px">Rahul's phone isn't on a call.</div><div class="mid" style="margin-top:10px">Don't send this caller money.</div>
+      </div>
+    </div></div>
+    <p class="cap in" data-b="0" style="--d:1900ms;left:450px;top:884px">It asks Rahul's own phone. He taps No.</p>
+
+    <!-- 3 -->
+    <div class="num in" data-b="1" style="--d:100ms;left:818px;top:226px">3<svg class="pen" data-b="1" style="--d:200ms" viewBox="0 0 96 90" fill="none" stroke="#221C21" stroke-width="2.5" stroke-linecap="round"><path pathLength="1" d="M52 7 C 84 10, 92 44, 70 68 C 48 88, 8 76, 9 46 C 10 20, 36 6, 64 13"/></svg></div>
+    <div class="ph in" data-b="1" style="--d:150ms;left:804px;top:260px"><div class="scr"><div class="notch"></div>
+      <div class="lyr" style="padding:56px 22px 0"><div class="k">On call · speaker · 01:12</div></div>
+      <div class="lyr" style="top:96px;bottom:auto;left:12px;right:12px;padding:14px 16px;border-radius:16px;background:rgba(255,72,176,.32);mix-blend-mode:multiply">
+        <div class="k" style="color:var(--ink)">Be careful</div>
+        <div class="mid" style="margin-top:6px">This sounds like a fake family emergency.</div>
+        <div class="tick y"><i>✓</i><span><b>Who they claim to be</b>not your family's phone</span></div>
+        <div class="tick y"><i>✓</i><span><b>The trouble</b>a family emergency</span></div>
+        <div class="tick"><i></i><span><b>The pressure</b></span></div>
+        <div class="tick"><i></i><span><b>What they want</b></span></div>
+      </div>
+      <div class="lyr in" data-b="1" style="--d:1500ms;top:96px;bottom:auto;left:12px;right:12px;padding:14px 16px;border-radius:16px;background:var(--pink)">
+        <div class="k" style="color:var(--ink)">Scam</div>
+        <div class="big" style="margin-top:6px;font-size:25px">This is likely a scam. Hang up.</div>
+        <div class="tick y"><i>✓</i><span><b>Who they claim to be</b>not your family's phone</span></div>
+        <div class="tick y"><i>✓</i><span><b>The trouble</b>a family emergency</span></div>
+        <div class="tick y"><i>✓</i><span><b>The pressure</b>asks you to keep it secret</span></div>
+        <div class="tick y"><i>✓</i><span><b>What they want</b>asks for money</span></div>
+        <div class="sm" style="margin-top:12px;text-decoration:underline">I know this caller</div>
+      </div>
+    </div></div>
+    <p class="cap in" data-b="1" style="--d:400ms;left:804px;top:884px">On speaker, the card goes amber, then red, and says why.</p>
+
+    <!-- 4 -->
+    <div class="num in" data-b="2" style="--d:100ms;left:1172px;top:226px">4<svg class="pen" data-b="2" style="--d:200ms" viewBox="0 0 96 90" fill="none" stroke="#221C21" stroke-width="2.5" stroke-linecap="round"><path pathLength="1" d="M48 8 C 82 8, 94 40, 74 66 C 54 88, 12 80, 8 50 C 6 22, 32 6, 62 12"/></svg></div>
+    <div class="ph in" data-b="2" style="--d:150ms;left:1158px;top:260px"><div class="scr" style="background:var(--violet);color:var(--paper)"><div class="notch"></div>
+      <div class="lyr" style="padding:140px 24px 0">
+        <div class="k" style="color:rgba(242,237,228,.75)">Countersign · family alarm</div>
+        <div class="big" style="margin-top:14px;font-size:32px">Mummy may be on a scam call</div>
+        <div class="sm" style="margin-top:12px">Someone is faking a family emergency.</div>
+        <div style="position:absolute;left:24px;right:24px;bottom:50px"><span class="btn" style="display:block;text-align:center;background:var(--paper);color:var(--ink);padding:16px">Call Mummy</span></div>
+      </div>
+    </div></div>
+    <p class="cap in" data-b="2" style="--d:400ms;left:1158px;top:884px">Rahul's phone rings, even on silent. If his app is off, he gets an SMS.</p>
+
+    <!-- 5 -->
+    <div class="num in" data-b="2" style="--d:1300ms;left:1526px;top:226px">5<svg class="pen" data-b="2" style="--d:1400ms" viewBox="0 0 96 90" fill="none" stroke="#221C21" stroke-width="2.5" stroke-linecap="round"><path pathLength="1" d="M50 6 C 84 10, 92 46, 70 70 C 46 90, 8 74, 10 44 C 12 18, 38 4, 66 14"/></svg></div>
+    <div class="ph in" data-b="2" style="--d:1350ms;left:1512px;top:260px"><div class="scr"><div class="notch"></div>
+      <div class="lyr" style="padding:70px 22px 0"><div class="k">Pay +91 98201 41207</div><div class="big" style="margin-top:8px;font-size:40px">₹50,000</div></div>
+      <div class="lyr in" data-b="2" style="--d:2000ms;background:var(--pink);padding:150px 24px 0">
+        <div class="big" style="font-size:56px">Stop.</div>
+        <div class="mid" style="margin-top:12px">This caller isn't Rahul. Don't send money or share an OTP.</div>
+        <div lang="hi" style="margin-top:12px;font:600 19px/1.4 var(--hi)">रुकिए। पैसे मत भेजिए।</div>
+      </div>
+    </div></div>
+    <p class="cap in" data-b="2" style="--d:2200ms;left:1512px;top:884px">She opens GPay. A stop screen is already waiting.</p>
+    <p class="abs t-sm in" data-b="2" style="--d:2600ms;left:96px;top:1022px">At work, the same check asks the real boss's phone before any money moves.</p>
+    <aside class="notes">Here's what Sunita sees. A stranger says he's Rahul's friend, and the app offers to check. It asks Rahul's own phone; he taps No. [CLICK] She puts it on speaker. The card goes amber, then red, and tells her why. [CLICK] Rahul's phone rings, even on silent. And if she opens GPay, a stop screen is already there. Let's do it live.</aside>
+  </section>
+
+  <!-- ============ DEMO ============ -->
+  <section class="slide" id="s-demo" data-n="demo" data-beats="1" data-bare="1">
+    <div class="hand" data-hand='{"0":"ring"}' style="left:1100px;top:30px;width:800px;view-transition-name:hand"></div>
+    <h2 class="abs d1" style="left:84px;top:120px;font-size:360px"><span class="pr ink" data-b="0" data-t="Live" style="--d:150ms">Live</span></h2>
+    <p class="abs d4 in" data-b="0" style="--d:700ms;left:96px;top:560px;width:900px;font-size:56px">Judge, you're Amit, Rahul's friend.</p>
+    <p class="abs t-lg in" data-b="0" style="--d:950ms;left:96px;top:720px;width:880px">Please call Mummy. Her phone is the one on speaker, and Rahul is in the room.</p>
+    <aside class="notes">DEMO, 2:30. Judge calls Mummy from an unknown number. Line 1: "Hello aunty, main Amit, Rahul ka dost." Tap Check, then Rahul; Rahul taps No; Not Rahul's phone. Speaker on. Lines 2 to 5: accident, hospital, pachaas hazaar, "isi number pe GPay kar do, uncle ko mat batana". Red by line 5, Rahul's phone rings. Open GPay: the stop screen. Say: you can clone a voice, you can't clone Rahul's phone. If it stalls by line 3: tap Alert family, then press V.</aside>
+  </section>
+
+  <!-- ============ 5 · HOW ============ -->
+  <section class="slide" id="s-how" data-n="5" data-beats="3">
+    <h2 class="abs d3 in" data-b="0" style="--d:80ms;left:96px;top:110px">How it decides</h2>
+    <p class="abs t-md muted in" data-b="0" style="--d:250ms;left:96px;top:200px;width:620px">Everything inside the dashed line happens on Sunita's phone.</p>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+      <rect class="in" data-b="0" style="--d:300ms" x="680" y="270" width="490" height="670" rx="20" stroke="#221C21" stroke-width="2" stroke-dasharray="8 8" opacity=".55"/>
+      <g class="pen" data-b="0" style="--d:500ms" stroke="#765BA7" stroke-width="5">
+        <path pathLength="1" d="M820 320 H 1030 Q 1066 320 1066 356 V 854 Q 1066 890 1030 890 H 820 Q 784 890 784 854 V 356 Q 784 320 820 320 Z"/>
+      </g>
+      <rect x="884" y="336" width="82" height="18" rx="9" fill="#221C21" class="in" data-b="0" style="--d:900ms"/>
+      <g class="in" data-b="0" style="--d:1000ms">
+        <rect x="806" y="400" width="238" height="190" rx="14" fill="#FF48B0" style="mix-blend-mode:multiply"/>
+        <text x="824" y="436" font-family="Satoshi" font-weight="700" font-size="15" fill="#221C21">SCAM</text>
+        <text x="824" y="470" font-family="Bricolage Grotesque" font-weight="720" font-size="22" fill="#221C21">This is likely a</text>
+        <text x="824" y="496" font-family="Bricolage Grotesque" font-weight="720" font-size="22" fill="#221C21">scam. Hang up.</text>
+        <rect x="824" y="520" width="150" height="8" rx="4" fill="#221C21" opacity=".5"/><rect x="824" y="540" width="120" height="8" rx="4" fill="#221C21" opacity=".5"/><rect x="824" y="560" width="160" height="8" rx="4" fill="#221C21" opacity=".5"/>
+        <circle cx="925" cy="810" r="12" fill="#221C21"/><path d="M895 810 a30 30 0 0 1 60 0" stroke="#221C21" stroke-width="3" opacity=".5"/>
+      </g>
+      <g class="pen" data-b="0" style="--d:1300ms" stroke="#221C21" stroke-width="2.2" stroke-linecap="round">
+        <path pathLength="1" d="M884 345 C 780 345, 700 385, 600 385"/>
+        <path pathLength="1" d="M806 520 C 740 520, 690 595, 600 595"/>
+        <path pathLength="1" d="M830 700 C 760 730, 700 795, 600 795"/>
+        <path pathLength="1" d="M1066 420 C 1110 420, 1140 380, 1210 380"/>
+        <path pathLength="1" d="M1000 560 C 1080 580, 1140 610, 1210 610"/>
+      </g>
+      <g class="in" data-b="0" style="--d:1500ms" fill="#221C21"><circle cx="884" cy="345" r="5"/><circle cx="806" cy="520" r="5"/><circle cx="830" cy="700" r="5"/><circle cx="1066" cy="420" r="5"/><circle cx="1000" cy="560" r="5"/></g>
+      <g class="pen" data-b="1" style="--d:100ms" stroke="#FF48B0" stroke-width="4" stroke-linecap="round">
+        <path pathLength="1" d="M1170 520 C 1300 520, 1420 440, 1560 440"/>
+        <path pathLength="1" d="M1690 560 V 680"/><path pathLength="1" d="M1678 666 L 1690 682 L 1702 666"/>
+      </g>
+    </svg>
+    <div class="abs call-out in-x" data-b="0" style="--d:1500ms;left:96px;top:330px;width:500px"><h3><span class="n">1</span>Speech to text, on the phone</h3><p>Hindi and English, with the internet off. (Omnilingual, 300M)</p></div>
+    <div class="abs call-out in-x" data-b="0" style="--d:1700ms;left:96px;top:540px;width:500px"><h3><span class="n">2</span>A model that reads the conversation</h3><p>We fine-tuned it on 31,000 Indian bank calls. It notices when the caller asks for money or a code, or tells her to keep quiet.</p></div>
+    <div class="abs call-out in-x" data-b="0" style="--d:1900ms;left:96px;top:760px;width:500px"><h3><span class="n">3</span>A voice-clone check</h3><p>One clue among several. It never turns the card red on its own.</p></div>
+    <div class="abs call-out in" data-b="0" style="--d:2100ms;left:1222px;top:330px;width:330px"><h3><span class="n">4</span>Caller check</h3><p>A signed question to Rahul's phone: are you on this call?</p></div>
+    <div class="abs call-out in" data-b="0" style="--d:2300ms;left:1222px;top:560px;width:330px"><h3><span class="n">5</span>Red needs two kinds of proof</h3><p>What the caller did, and who they turned out to be.</p></div>
+    <div class="abs call-out in" data-b="1" style="--d:600ms;left:1580px;top:380px;width:250px"><h3>Relay</h3><p>Sees ids only. Never the audio, never the words.</p></div>
+    <div class="abs call-out in" data-b="1" style="--d:900ms;left:1580px;top:700px;width:250px"><h3>Rahul's phone rings</h3><p>Or an SMS from Sunita's own SIM.</p></div>
+    <div class="abs in" data-b="2" style="--d:100ms;left:96px;right:96px;top:968px">
+      <p class="t-md"><b>At a bank,</b> the same engine sits behind the agent's screen. A risky request goes to the customer's own phone for a fingerprint, and the fraud desk gets a 20-second encrypted clip, deleted after 30 days.</p>
+    </div>
+    <aside class="notes">Here's how it decides. All of this runs on her phone. Speech becomes text on the phone. A model we fine-tuned on 31,000 Indian bank calls reads what the caller is asking for. The voice-clone check is just one clue. And the caller check asks Rahul's phone. Red needs two separate kinds of proof. [CLICK] Only ids leave the phone; the relay never hears the call. [CLICK] Banks get the same engine behind their agent's screen.</aside>
+  </section>
+
+  <!-- ============ 6 · IMPACT ============ -->
+  <section class="slide" id="s-impact" data-n="6" data-beats="3">
+    <p class="abs d3 in" data-b="0" style="--d:100ms;left:96px;top:120px;width:1640px;font-size:64px;line-height:1.1">In 2024 Indians reported losing <span class="mk" data-b="0" style="--d:900ms">₹22,845 crore</span> to cyber fraud, in 36.4 lakh complaints. 1.23 lakh people reported being held in a “digital arrest”.</p>
+    <p class="abs t-sm in" data-b="0" style="--d:600ms;left:96px;top:360px">Ministry of Home Affairs, reply in the Lok Sabha, July 2025 (I4C: NCRP and CFCFRMS data).</p>
+
+    <div class="abs" style="left:96px;top:470px;width:1000px">
+      <p class="t-md in" data-b="1" style="--d:50ms;font-weight:700">Genuine bank calls wrongly flagged</p>
+      <div style="position:relative;margin-top:30px;height:220px">
+        <div class="in" data-b="1" style="--d:150ms;position:absolute;left:0;top:0;width:260px;font:450 22px/1.3 var(--text)">A keyword filter (our first version)</div>
+        <div class="bar" data-b="1" style="--d:300ms;position:absolute;left:290px;top:0;width:580px;background:var(--ink)"></div>
+        <div class="d4 in" data-b="1" style="--d:1100ms;position:absolute;left:890px;top:-2px">50%</div>
+        <div class="in" data-b="1" style="--d:500ms;position:absolute;left:0;top:110px;width:260px;font:700 22px/1.3 var(--text)">Countersign</div>
+        <div class="bar" data-b="1" style="--d:700ms;position:absolute;left:290px;top:110px;width:27px;background:var(--pink)"></div>
+        <div class="d4 pink in" data-b="1" style="--d:1300ms;position:absolute;left:340px;top:108px">2.3%</div>
+      </div>
+    </div>
+    <div class="abs" style="left:1240px;top:470px;width:580px">
+      <p class="t-md in" data-b="1" style="--d:1500ms;font-weight:700">Scam calls it flagged</p>
+      <p class="d2 in" data-b="1" style="--d:1700ms;margin-top:14px;font-size:150px;line-height:.9"><span class="violet">88%</span></p>
+      <p class="t-md muted in" data-b="1" style="--d:1900ms;margin-top:14px">of 4,499 scam calls it had never seen</p>
+    </div>
+    <p class="abs t-sm in" data-b="1" style="--d:2000ms;left:96px;top:770px">Held-out ICFD-31k calls: 1,019 genuine, 4,499 scam. Every table is in docs/RESULTS.md, misses included.</p>
+    <div class="abs rule" data-b="2" style="--d:50ms;left:96px;right:96px;top:850px"></div>
+    <p class="abs t-lg in" data-b="2" style="--d:200ms;left:96px;top:880px;width:1700px"><b>Ready today.</b> It runs on any 6 GB Android, even offline. One small server handles about 10,000 families. Banks can ship it inside their own app.</p>
+    <aside class="notes">Why now: in 2024 Indians reported losing twenty-two thousand crore to cyber fraud, and more than a lakh people reported a digital arrest. [CLICK] On calls it never saw, our check wrongly flags 2.3% of genuine bank calls. Our first keyword version flagged half. And it still catches 88% of scams. [CLICK] It runs today on a 6 GB Android, offline, and one small server covers ten thousand families.</aside>
+  </section>
+
+  <!-- ============ 7 · MONEY ============ -->
+  <section class="slide" id="s-money" data-n="7" data-beats="3">
+    <h2 class="abs d3 in" data-b="0" style="--d:80ms;left:96px;top:110px">What it costs</h2>
+    <div class="abs" style="left:96px;top:270px;width:1500px">
+      <div class="in" data-b="0" style="--d:300ms">
+        <div class="rate"><span class="what">Families</span><span class="dots"></span><span class="price" style="position:relative">free<svg class="pen" data-b="0" style="--d:1000ms;position:absolute;left:-30px;top:-26px;width:170px;height:120px;overflow:visible" viewBox="0 0 170 120" fill="none" stroke="#FF48B0" stroke-width="5" stroke-linecap="round"><path pathLength="1" d="M92 10 C 150 8, 168 50, 140 86 C 110 118, 30 112, 12 76 C -4 40, 40 10, 104 16"/></svg></span></div>
+        <p class="rate-note">Always. Every family that installs it becomes another family's verifier.</p>
+      </div>
+      <div class="in" data-b="1" style="--d:100ms;margin-top:60px">
+        <div class="rate"><span class="what">Banks and UPI apps</span><span class="dots"></span><span class="price">₹1 <span style="font-size:30px;font-weight:600">per customer a month</span></span></div>
+        <p class="rate-note">It ships inside their own app, so the stop screen is their payment screen. The first 90 days of a pilot are free.</p>
+      </div>
+      <div class="in" data-b="1" style="--d:450ms;margin-top:60px">
+        <div class="rate"><span class="what">Companies</span><span class="dots"></span><span class="price">₹199 <span style="font-size:30px;font-weight:600">per seat a month</span></span></div>
+        <p class="rate-note">For finance, treasury and payroll desks, with the work circle and an audit trail.</p>
+      </div>
+    </div>
+    <p class="abs d4 in" data-b="2" style="--d:100ms;left:96px;top:900px;width:1600px;font-size:46px">One stopped <span class="mk" data-b="2" style="--d:700ms">₹50 lakh “CEO” transfer</span> pays for 100 seats for 20 years.</p>
+    <aside class="notes">Families never pay. Every family that installs it becomes another family's verifier, and that's how it spreads. [CLICK] Banks and UPI apps pay about a rupee per customer a month to have it inside their own app. Companies pay 199 a seat for their finance desks. [CLICK] One stopped fifty-lakh CEO transfer pays for a hundred seats for twenty years.</aside>
+  </section>
+
+  <!-- ============ 8 · CLOSE ============ -->
+  <section class="slide" id="s-close" data-n="8" data-beats="1">
+    <h2 class="abs d2" style="left:96px;top:250px;width:1100px;font-size:150px;line-height:.95"><span class="in" data-b="0" style="--d:200ms;display:block">Pilot us with</span><span class="pr ink" data-b="0" data-t="one bank." style="--d:700ms">one bank.</span></h2>
+    <p class="abs t-lg in" data-b="0" style="--d:1200ms;left:96px;top:640px;width:960px">We'll bring the app, the bank SDK and every test result, including the ones it fails.</p>
+    <p class="abs t-md muted in" data-b="0" style="--d:1500ms;left:96px;top:930px">Team Countersign. Thank you, and we'd like your questions.</p>
+    <div class="hand only-phone in" data-b="0" data-hand='{"0":"dropped"}' style="--d:300ms;left:1180px;top:170px;width:640px;transform:rotate(-64deg)"></div>
+    <svg class="abs pen" data-b="0" style="--d:900ms;left:1150px;top:735px;width:700px;height:60px;overflow:visible" viewBox="0 0 700 60" fill="none" stroke="#221C21" stroke-width="3" stroke-linecap="round"><path pathLength="1" d="M10 30 C 200 52, 480 52, 690 22"/></svg>
+    <aside class="notes">You can clone a voice. You can't clone Rahul's phone. Pilot us with one bank. Thank you.</aside>
+  </section>
+
+  <!-- ============ H1 · BACKUP VIDEO ============ -->
+  <section class="slide" id="s-video" data-n="backup" data-beats="1" data-hidden="1">
+    <h2 class="abs d3 in" data-b="0" style="left:96px;top:110px">Recorded on Mummy's phone</h2>
+    <div class="ph in" data-b="0" style="--d:100ms;left:810px;top:220px;width:330px;height:680px"><div class="scr" style="background:#1d181c">
+      <video id="backupVideo" src="demo_backup.mp4" playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+      <div id="vidMiss" class="lyr" style="display:grid;place-items:center;text-align:center;padding:30px;color:var(--paper);font:450 17px/1.5 var(--text)">Backup video not recorded yet.<br><br>adb shell screenrecord /sdcard/demo.mp4<br>adb pull /sdcard/demo.mp4 docs/pitch/demo_backup.mp4</div>
+    </div></div>
+    <p class="abs t-sm" style="left:96px;top:1004px">Space plays and pauses.</p>
+    <aside class="notes">Backup if the live demo fails. Space plays or pauses. Narrate: friend claim, not Rahul's phone, red card, Rahul's phone rings, the stop screen.</aside>
+  </section>
+
+  <!-- ============ H2 · ACCURACY ============ -->
+  <section class="slide" id="s-ap1" data-n="A" data-beats="1" data-hidden="1">
+    <p class="abs t-md muted" style="left:96px;top:120px">Appendix A</p>
+    <h2 class="abs d3 in" data-b="0" style="left:96px;top:160px">Tested on calls it never saw</h2>
+    <div class="abs tbl in" data-b="0" style="--d:200ms;left:96px;top:300px;width:1400px">
+      <div class="h">Held-out set</div><div class="h">Amber</div><div class="h">Red</div>
+      <div>Genuine bank calls, clearly normal (1,019)</div><div class="v">2.3%</div><div class="v">0.4%</div>
+      <div>Genuine but ambiguous calls (511)</div><div class="v">4.5%</div><div class="v">0.8%</div>
+      <div>Scam calls, ICFD test split (4,499)</div><div class="v">87.8%</div><div class="v">59.9%</div>
+      <div>Scam types it had never seen (760)</div><div class="v">75.8%</div><div class="v">42.9%</div>
+      <div>Our own scam calls, both checks together (16)</div><div class="v">100%</div><div class="v">75%</div>
+      <div>Spoken calls over a phone line (59)</div><div class="v">62%</div><div class="v">n/a</div>
+    </div>
+    <p class="abs t-md muted in" data-b="0" style="--d:400ms;left:96px;top:880px;width:1400px">Where it misses: polite, scripted English scams can slip by, and relatives talking about scams can reach amber. One tap clears it and tells the family.</p>
+    <aside class="notes">Red is rare on purpose: it needs two kinds of proof. Amber is the main protection and names the scam type.</aside>
+  </section>
+
+  <!-- ============ H3 · PRIVACY ============ -->
+  <section class="slide" id="s-ap2" data-n="B" data-beats="1" data-hidden="1">
+    <p class="abs t-md muted" style="left:96px;top:120px">Appendix B</p>
+    <h2 class="abs d3 in" data-b="0" style="left:96px;top:160px">The phone decides. Only ids leave it.</h2>
+    <div class="abs in" data-b="0" style="--d:200ms;left:96px;top:320px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:80px">
+      <div><div class="qa"><h3>Never leaves the phone</h3><p>The audio, the words and her contacts. Speech-to-text and the scam check run on the device, even in airplane mode.</p></div>
+        <div class="qa"><h3>What the family gets</h3><p>“Mummy may be on a scam call” and the type of scam. No recording, no transcript.</p></div></div>
+      <div><div class="qa"><h3>At a bank</h3><p>Audio stays in memory. A confirmed red case keeps a 20-second AES-256 clip for 30 days, and every play is logged.</p></div>
+        <div class="qa"><h3>Consent (DPDP)</h3><p>Both people agree to link as family, and either can remove the link. It is used for scam protection only.</p></div></div>
+    </div>
+    <aside class="notes">Proof on stage: adb logcat shows only levels, types and ids.</aside>
+  </section>
+
+  <!-- ============ H4 · WHAT IF ============ -->
+  <section class="slide" id="s-ap3" data-n="C" data-beats="1" data-hidden="1">
+    <p class="abs t-md muted" style="left:96px;top:120px">Appendix C</p>
+    <h2 class="abs d3 in" data-b="0" style="left:96px;top:160px">The hard questions</h2>
+    <div class="abs in" data-b="0" style="--d:200ms;left:96px;top:320px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:80px">
+      <div><div class="qa"><h3>What if the clone is perfect?</h3><p>We don't bet on the voice. Rahul's own phone says it isn't him, and the scammer still has to ask for money or a code.</p></div>
+        <div class="qa"><h3>What if she doesn't use speaker?</h3><p>Android doesn't give apps the caller's audio. The caller check and the stop screen still work, and the card asks for speaker.</p></div></div>
+      <div><div class="qa"><h3>What about false alarms?</h3><p>“I know this caller” clears it in one tap and tells the family. 97.7% of genuine bank calls in our tests stayed quiet.</p></div>
+        <div class="qa"><h3>What if your server is down?</h3><p>The phone works on its own, and the family alarm falls back to an SMS from her SIM.</p></div></div>
+    </div>
+    <aside class="notes">Key line: you can clone a voice, you can't clone Rahul's phone.</aside>
+  </section>
+
+  <!-- ============ H5 · BANK ============ -->
+  <section class="slide" id="s-ap4" data-n="D" data-beats="1" data-hidden="1">
+    <p class="abs t-md muted" style="left:96px;top:120px">Appendix D</p>
+    <h2 class="abs d3 in" data-b="0" style="left:96px;top:160px">Inside a bank</h2>
+    <div class="abs in" data-b="0" style="--d:200ms;left:96px;top:320px;width:1600px">
+      <div class="qa"><h3>1. The call comes in to the contact centre</h3><p>Audio is checked in 4-second windows and kept in memory only.</p></div>
+      <div class="qa"><h3>2. Four signals and a policy</h3><p>Synthetic voice, speaker drift, a liveness challenge, and SIM-swap and caller-ID context give a risk tier. A red tier with a request like “change my mobile number” can't be approved on the phone alone.</p></div>
+      <div class="qa"><h3>3. The customer's own phone confirms</h3><p>“Is this you on the phone with us?” with a fingerprint. The fraud desk decides within 15 minutes, with the reasons and the clip.</p></div>
+    </div>
+    <p class="abs t-sm" style="left:96px;top:1004px">Built and tested: agent console, fraud desk and step-up approvals (engine/, web/).</p>
+    <aside class="notes">The agent can't override red; an analyst decides within 15 minutes.</aside>
+  </section>
+
+  <div class="paper mottle"></div><div class="paper grain"></div>
+  <div id="black"></div>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const main = slides.filter(s => !s.dataset.hidden);
+  const numbered = main.filter(s => /^\d+$/.test(s.dataset.n));
+  const folio = document.getElementById('folio');
+  const Q = new URLSearchParams(location.search);
+  const STILL = Q.has('still');
+  let cur = -1, beat = 0, busy = false;
+
+  const fit = () => stage.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080));
+  addEventListener('resize', fit); fit();
+
+  /* hands: each [data-hand] gets its own drawing; its beats map to a hand action, e.g. {"0":"caught@2300"} */
+  Hand.css();
+  const hands = [...document.querySelectorAll('[data-hand]')];
+  hands.forEach((h, i) => { h.innerHTML = Hand.svg({ id: 'hand' + i }); h.classList.add('is-out'); });
+  const FINAL = { arrive: ['is-talking'], talk: ['is-talking'], ring: ['is-ringing'], caught: ['is-caught', 'is-release', 'is-gone'], dropped: ['is-caught'] };
+  const handBeat = (slide, b, instant) => slide.querySelectorAll('[data-hand]').forEach(h => {
+    const map = JSON.parse(h.dataset.hand);
+    const key = Object.keys(map).map(Number).filter(k => k <= b).sort((x, y) => y - x)[0];
+    if (key === undefined) return;
+    const steps = map[key].split(',').map(x => x.split('@'));
+    if (instant) { Hand.play(h, 'none'); Hand.set(h, 'h-snap', ...FINAL[steps.at(-1)[0]]); requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove('h-snap'))); }
+    else if (key === b) (async () => { for (const [name, delay] of steps) await Hand.play(h, name, +delay || 0); })();
+  });
+
+  const finishAll = root => root.getAnimations({ subtree: true }).forEach(a => {
+    try { if (a.effect.getTiming().iterations !== Infinity) a.finish(); } catch (e) {}
+  });
+  const setBeat = (slide, b, instant) => {
+    slide.querySelectorAll('[data-b]').forEach(el => el.classList.toggle('on', +el.dataset.b <= b));
+    slide.querySelectorAll('[data-out]').forEach(el => el.classList.toggle('out', +el.dataset.out <= b));
+    if (instant) { void slide.offsetWidth; finishAll(slide); }
+    if (b >= 0) handBeat(slide, b, instant);
+    beat = b; broadcast();
+  };
+
+  const chrome = slide => {
+    stage.classList.toggle('bare', !!slide.dataset.bare);
+    const n = slide.dataset.n;
+    folio.textContent = /^\d+$/.test(n) ? `RAKSHAM 2026 · p. ${n.padStart(2, '0')}` : n === 'demo' ? 'Live' : `RAKSHAM 2026 · appendix ${n}`;
+  };
+
+  const show = (idx, toBeat) => {
+    if (idx < 0 || idx >= slides.length || busy) return;
+    const prev = slides[cur], next = slides[idx];
+    const endBeat = toBeat === 'end' ? +next.dataset.beats - 1 : (toBeat || 0);
+    const swap = () => {
+      if (prev) { prev.classList.remove('active'); setBeat(prev, -1, true); }
+      next.classList.add('active'); cur = idx; chrome(next);
+      void next.offsetWidth;
+      setBeat(next, endBeat, toBeat === 'end' || STILL);
+      if (next.id === 's-video') prepVideo();
+    };
+    if (!prev) return swap();
+    busy = true; setTimeout(() => busy = false, 600);
+    if (document.startViewTransition) document.startViewTransition(swap);
+    else { prev.classList.add('leaving'); setTimeout(() => { prev.classList.remove('leaving'); swap(); next.classList.add('entering'); setTimeout(() => next.classList.remove('entering'), 700); }, 420); }
+  };
+  const nextStep = () => {
+    const s = slides[cur];
+    if (beat < +s.dataset.beats - 1) return setBeat(s, beat + 1, false);
+    const order = s.dataset.hidden ? slides : main, i = order.indexOf(s);
+    if (i >= 0 && i < order.length - 1) show(slides.indexOf(order[i + 1]), 0);
+  };
+  const prevStep = () => {
+    const s = slides[cur];
+    if (beat > 0) return setBeat(s, beat - 1, true);
+    const order = s.dataset.hidden ? slides : main, i = order.indexOf(s);
+    if (i > 0) show(slides.indexOf(order[i - 1]), 'end');
+  };
+
+  const prepVideo = () => {
+    const v = document.getElementById('backupVideo'), miss = document.getElementById('vidMiss');
+    v.onloadeddata = () => miss.style.display = 'none';
+    if (v.readyState >= 2) miss.style.display = 'none';
+  };
+
+  /* presenter window: notes, next beat and an 8-minute clock, over BroadcastChannel */
+  const bc = 'BroadcastChannel' in window ? new BroadcastChannel('countersign-pitch') : null;
+  let t0 = null;
+  function broadcast() {
+    if (!bc || cur < 0) return;
+    const s = slides[cur], nxt = s.dataset.hidden ? null : main[main.indexOf(s) + 1];
+    bc.postMessage({ type: 'state', n: s.dataset.n, beat, beats: +s.dataset.beats, t0,
+      notes: s.querySelector('.notes')?.textContent || '',
+      next: beat < +s.dataset.beats - 1 ? 'the next beat on this slide' : (nxt ? nxt.querySelector('.notes')?.textContent.slice(0, 110) + '…' : 'the end') });
+  }
+  if (bc) bc.onmessage = e => { if (e.data === 'next') nextStep(); if (e.data === 'prev') prevStep(); if (e.data === 'hello') broadcast(); if (e.data === 'reset') { t0 = Date.now(); broadcast(); } };
+  const openPresenter = () => {
+    const w = open('', 'countersign-presenter', 'width=1100,height=720');
+    if (!w) return;
+    w.document.write(`<!doctype html><title>Presenter · Countersign</title><style>
+      body{margin:0;background:#F2EDE4;color:#221C21;font:450 20px/1.5 Satoshi,Segoe UI,sans-serif;padding:36px}
+      .top{display:flex;justify-content:space-between;align-items:baseline}
+      .clock{font:700 84px/1 Segoe UI,sans-serif;font-variant-numeric:tabular-nums}.left{color:#765BA7}.over{color:#FF48B0}
+      .seg{display:flex;gap:6px;margin:18px 0 24px}.seg div{flex:1;height:8px;background:#d9d1c4}.seg .on{background:#221C21}
+      .sl{font-weight:700;color:#777}.notes{font-size:30px;line-height:1.45;margin-top:12px;max-width:1000px}.next{margin-top:24px;color:#777;font-size:18px}
+      button{font:600 16px Segoe UI;padding:10px 16px;margin-right:8px;border:1.5px solid #221C21;background:transparent;cursor:pointer}.tg{color:#777;font-size:16px}</style>
+      <div class="top"><div><div class="clock" id="el">0:00</div><div class="tg">Slides 1–4 by 1:35 · demo ends 4:05 · slides end 5:50 · Q&A to 8:00</div></div><div class="clock left" id="rem">8:00</div></div>
+      <div class="seg" id="seg"></div><div class="sl" id="sl"></div><div class="notes" id="no"></div><div class="next" id="nx"></div>
+      <p><button onclick="bc.postMessage('prev')">Back</button><button onclick="bc.postMessage('next')">Next</button><button onclick="bc.postMessage('reset')">Start timer</button></p>
+      <script>const bc=new BroadcastChannel('countersign-pitch');let st={};const f=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+      bc.onmessage=e=>{if(e.data.type!=='state')return;st=e.data;sl.textContent='Slide '+st.n+', beat '+(st.beat+1)+' of '+st.beats;no.textContent=st.notes;nx.textContent='Next: '+st.next;seg.innerHTML='';for(let i=0;i<st.beats;i++){const d=document.createElement('div');if(i<=st.beat)d.className='on';seg.appendChild(d)}};
+      setInterval(()=>{if(!st.t0)return;const e=(Date.now()-st.t0)/1000;el.textContent=f(e);rem.textContent=(e>480?'-':'')+f(Math.abs(480-e));rem.className='clock '+(e>480?'over':'left')},250);
+      document.onkeydown=e=>{if(['ArrowRight','PageDown',' '].includes(e.key))bc.postMessage('next');if(['ArrowLeft','PageUp'].includes(e.key))bc.postMessage('prev')};bc.postMessage('hello');<\/script>`);
+    w.document.close();
+  };
+
+  addEventListener('keydown', e => {
+    const k = e.key;
+    if (slides[cur]?.id === 's-video' && k === ' ') { const v = document.getElementById('backupVideo'); v.paused ? v.play() : v.pause(); e.preventDefault(); return; }
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); nextStep(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prevStep(); }
+    else if (/^[1-8]$/.test(k)) show(slides.indexOf(numbered[+k - 1]), 'end');
+    else if ('9aA'.includes(k)) show(slides.findIndex(s => s.id === 's-ap1'), 0);
+    else if ('dD'.includes(k)) show(slides.findIndex(s => s.id === 's-demo'), 0);
+    else if ('vV'.includes(k)) show(slides.findIndex(s => s.id === 's-video'), 0);
+    else if ('bB.'.includes(k)) document.getElementById('black').classList.toggle('on');
+    else if ('fF'.includes(k)) document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if ('sS'.includes(k)) openPresenter();
+    else if (k === 'Home') show(0, 0);
+  });
+  stage.addEventListener('click', e => { e.clientX > innerWidth / 3 ? nextStep() : prevStep(); });
+  let idle; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2000); });
+
+  /* ---- export for the PowerPoint build (tools/pitch_pptx.py); inert unless ?pptx= ----
+     Text outside the illustrations becomes real PowerPoint text; everything else is exported as picture layers. */
+  const GSEL = '.ph,.pen,.rule,.bar,.sheet,.hand,svg';
+  const graphics = s => [...s.querySelectorAll('[data-b],[data-hand]')].filter(e => !e.classList.contains('mk') && (e.matches(GSEL) || e.querySelector(GSEL)));
+  const textBlocks = s => {
+    const set = new Set(), w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) {
+      if (!n.nodeValue.trim() || n.parentElement.closest('.ph,.hand,svg,.notes')) continue;
+      let b = n.parentElement; while (b !== s && getComputedStyle(b).display === 'inline') b = b.parentElement;
+      set.add(b);
+    }
+    return [...set];
+  };
+  const blockOf = (node, s) => { let b = node.parentElement; while (b !== s && getComputedStyle(b).display === 'inline') b = b.parentElement; return b; };
+  const unitInfo = el => {
+    const u = el.closest('[data-b]'), o = el.closest('[data-out]');
+    const fx = !u ? null : ['sheet', 'pr', 'pen', 'rule', 'bar', 'in-x', 'in'].find(c => u.classList.contains(c)) || 'in';
+    return { b: u ? +u.dataset.b : -1, d: u ? parseFloat(getComputedStyle(u).getPropertyValue('--d')) || 0 : 0, fx, exit: o ? +o.dataset.out : null };
+  };
+  const finalState = s => {
+    slides.forEach(x => x.classList.remove('active')); s.classList.add('active'); cur = slides.indexOf(s); chrome(s);
+    setBeat(s, +s.dataset.beats - 1, true);
+    s.querySelectorAll('.out').forEach(e => e.classList.remove('out'));
+  };
+  const PX = Q.get('pptx');
+  if (PX) {
+    document.documentElement.classList.add('exporting');
+    const css = document.createElement('style');
+    css.textContent = `html.exporting,html.exporting body{background:transparent!important} html.exporting *{animation-play-state:paused!important}
+      html.exporting #stage{transform:none!important;left:0!important;top:0!important;margin:0!important}
+      .x-bg .slide,.x-bg .head{visibility:hidden} .x-fg{background:transparent!important} .x-fg .paper,.x-fg .head{visibility:hidden}
+      .x-one *{visibility:hidden} .x-one .x-vis,.x-one .x-vis *{visibility:visible!important} .x-hid,.x-hid *{visibility:hidden!important}
+      .x-txt,.x-txt *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important}
+      .x-txt.pr::before,.x-txt .pr::before{color:transparent!important} .x-txt .mk,.x-txt.mk{background:none!important}
+      .x-ring .rings path{opacity:1!important;animation:none!important}`;
+    document.head.appendChild(css);
+  }
+  if (PX === 'manifest') {
+    document.fonts.ready.then(() => {
+      const out = slides.map(s => {
+        finalState(s);
+        const G = graphics(s), T = textBlocks(s);
+        const items = [...G.map((e, i) => ({ el: e, kind: 'g', i })), ...T.map(e => ({ el: e, kind: 't' }))]
+          .sort((a, b) => a.el === b.el ? 0 : (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+        const list = items.map(({ el, kind, i }) => {
+          const info = unitInfo(el);
+          if (kind === 'g') return { kind, i, ...info, hand: el.dataset.hand ? JSON.parse(el.dataset.hand) : null };
+          const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+          const pl = parseFloat(cs.paddingLeft), pt = parseFloat(cs.paddingTop), pr = parseFloat(cs.paddingRight);
+          const runs = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+          for (let n; (n = w.nextNode());) {
+            if (n.nodeType === 1) { if (n.tagName === 'BR' && blockOf(n, s) === el) runs.push({ br: true }); continue; }
+            if (blockOf(n, s) !== el || n.parentElement.closest('.notes')) continue;
+            const t = n.nodeValue.replace(/\s+/g, ' '); if (!t) continue;
+            const ps = getComputedStyle(n.parentElement), mk = n.parentElement.closest('.mk');
+            runs.push({ t, family: ps.fontFamily, weight: +ps.fontWeight, size: parseFloat(ps.fontSize), color: ps.color,
+              ls: parseFloat(ps.letterSpacing) || 0, hl: mk && el.contains(mk) ? (mk.classList.contains('v') ? 'violet' : 'pink') : null });
+          }
+          // in a flex row the text may start after a sibling (a number): start the box where the text starts
+          let left = Infinity; const rg = document.createRange(), tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let n; (n = tw.nextNode());) if (n.nodeValue.trim() && blockOf(n, s) === el) { rg.selectNodeContents(n); for (const q of rg.getClientRects()) left = Math.min(left, q.left); }
+          const x0 = Math.max(r.left + pl, isFinite(left) ? left : 0), w0 = r.right - pr - x0;
+          if (runs.length && !runs[0].br) runs[0].t = runs[0].t.replace(/^ /, '');
+          if (runs.length && !runs.at(-1).br) runs.at(-1).t = runs.at(-1).t.replace(/ $/, '');
+          return { kind, ...info, x: x0, y: r.top + pt, w: w0, h: r.height, lh: parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2,
+            align: cs.textAlign, print: el.classList.contains('pr'), runs };
+        });
+        return { id: s.id, n: s.dataset.n, beats: +s.dataset.beats, hidden: !!s.dataset.hidden, bare: !!s.dataset.bare,
+          folio: folio.textContent, notes: s.querySelector('.notes')?.textContent.trim() || '', items: list };
+      });
+      const pre = document.createElement('pre'); pre.id = 'manifest'; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+    });
+    return;
+  }
+  if (PX === 'layer') {
+    const s = document.getElementById(Q.get('slide')), layer = Q.get('layer'), state = Q.get('state');
+    document.fonts.ready.then(() => {
+      finalState(s);
+      const G = graphics(s);
+      textBlocks(s).forEach(b => b.classList.add('x-txt'));
+      if (layer === 'bg') stage.classList.add('x-bg');
+      else {
+        stage.classList.add('x-fg');
+        const vis = layer === 'base' ? null : G[+layer];
+        G.forEach(e => { if (e !== vis && (!vis || vis.contains(e))) e.classList.add('x-hid'); });
+        if (vis) { stage.classList.add('x-one'); vis.classList.add('x-vis'); }
+        if (vis && state && vis.dataset.hand) {
+          Hand.play(vis, 'none');
+          const cls = { talking: ['is-talking'], caught: ['is-caught'], ringing: ['is-ringing'] }[state];
+          Hand.set(vis, 'h-snap', ...cls); if (state === 'ringing') vis.classList.add('x-ring');
+        }
+      }
+      void stage.offsetWidth; finishAll(stage);
+    });
+    return;
+  }
+
+  const [hid, hb] = location.hash.slice(1).split('@');
+  const startAt = Math.max(0, slides.findIndex(s => s.id === hid));
+  document.fonts.ready.then(() => show(startAt, +hb || 0));
+  window.__deck = { show, nextStep, prevStep, slides, get cur() { return cur; }, get beat() { return beat; } };
+})();
+</script>
+</body>
+</html>

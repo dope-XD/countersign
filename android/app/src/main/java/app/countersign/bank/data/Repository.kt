@@ -92,6 +92,19 @@ interface Repository {
     suspend fun alertFamily() {}
 
     /**
+     * Alert the family by themselves as soon as a call turns red, without a tap. Off: nothing goes to the family until
+     * the user taps "Alert family". Stored on this phone; on by default.
+     */
+    val autoAlert: StateFlow<Boolean> get() = AUTO_ALERT_ON
+
+    fun setAutoAlert(on: Boolean) {}
+
+    /** With [autoAlert] on: also alert on the yellow card. Off by default (yellow shows on some genuine calls too). */
+    val autoAlertWarn: StateFlow<Boolean> get() = AUTO_ALERT_WARN_OFF
+
+    fun setAutoAlertWarn(on: Boolean) {}
+
+    /**
      * "Not a scam" / "I know this caller" on a warn or scam card. For this call: risk goes to none, the listener
      * stays quiet, the pay guard goes off, the family gets family_alarm_cleared if they were alarmed, and one
      * ids-only feedback record is kept for human review.
@@ -109,6 +122,8 @@ interface Repository {
 }
 
 private val NO_MODEL_NEEDED = kotlinx.coroutines.flow.MutableStateFlow(ModelState(ModelStatus.NOT_NEEDED))
+private val AUTO_ALERT_ON = kotlinx.coroutines.flow.MutableStateFlow(true)
+private val AUTO_ALERT_WARN_OFF = kotlinx.coroutines.flow.MutableStateFlow(false)
 private val NO_ALARM = kotlinx.coroutines.flow.MutableStateFlow<FamilyAlarmUi?>(null)
 
 /** Which repository the app uses. FakeRepository until C's RealRepository lands. */

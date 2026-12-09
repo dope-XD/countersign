@@ -1,5 +1,23 @@
 package app.countersign.bank.ui.overlay
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.sp
+import app.countersign.bank.ui.LocalCs
+import app.countersign.bank.ui.Raised
+import app.countersign.bank.ui.Surface
+import app.countersign.bank.ui.calm
+import app.countersign.bank.ui.lively
+import app.countersign.bank.ui.components.CircleMark
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -95,7 +113,8 @@ import kotlinx.coroutines.delay
  * The card C shows over the dialer during a call: is the caller really who they say?
  *
  * State in, lambdas out, and no Activity: C hosts it in an overlay window from a service.
- * - An unknown number: the "Says they're family? Check" chip, then a row of faces; [onPickMember] gets the member id.
+ * - A check only when there is one: a family number rang, or the caller named someone in the family (RealRepository.heard).
+ *   No chip on a stranger's call: the card shows only the listener there.
  * - A check: its verdict, and on ✗ or ? the Ring / Call buttons. A ✓ fades after 4 s and then calls [onClose].
  * - While a ring is out: "Ringing Rahul…", then what Rahul answered.
  * - The call listener: "Put on speaker so we can listen", a quiet "Listening for scams", an amber card at
@@ -121,6 +140,7 @@ fun CallCheckCard(
     onAlertFamily: () -> Unit = {},
     onCallMember: (String) -> Unit = {},
     onNotAScam: (FalseAlarmReason) -> Unit = {},
+    onReport: () -> Unit = {},
 ) {
     val check = state.check
     val level = state.risk?.level
@@ -144,20 +164,34 @@ fun CallCheckCard(
 
     // alarmed: room for the scam's four steps and the buttons; the dialer's hang-up button stays below
     val maxHeight = (LocalConfiguration.current.screenHeightDp * if (alarmed) 0.6f else 1 / 3f).dp
-    AnimatedVisibility(shown, exit = fadeOut(tween(FADE_MS))) {
+    // drops in from the top of the screen the moment the call starts
+    val visible = remember { MutableTransitionState(false) }.apply { targetState = shown }
+    val dark = LocalCs.current.dark
+    AnimatedVisibility(
+        visible,
+        enter = slideInVertically(lively()) { -it / 2 } + fadeIn(tween(220)),
+        exit = fadeOut(tween(FADE_MS)) + slideOutVertically(tween(FADE_MS)) { -it / 4 },
+    ) {
         Card(
-            Modifier.fillMaxWidth().padding(8.dp).heightIn(max = maxHeight),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+            Modifier.fillMaxWidth().padding(8.dp).heightIn(max = maxHeight).animateContentSize(calm()),
+            shape = RoundedCornerShape(26.dp),
+            colors = CardDefaults.cardColors(containerColor = Surface),
+            elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
+            border = if (dark) BorderStroke(1.dp, Line) else null,
         ) {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 16.dp),
+                Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                // whose card this is: the mark and the name, so nobody takes it for a pop-up from the caller
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CircleMark(size = 20.dp, cutout = Surface)
+                    Text(stringResource(R.string.brand_name), color = Muted, style = MaterialTheme.typography.labelMedium.copy(fontSize = 15.sp))
+                }
                 // an unknown caller's "Says they're family?" chip is moot once the listener warns; its card takes the close button
-                if (check != null) CheckBody(check, onRing, onCall, onClose, actions = !alarmed) else if (!alarmed) UnknownCaller(state.family, onPickMember, onClose)
-                Listener(state, onAlertFamily, onCall, onCallMember, onNotAScam, onClose = if (check == null) onClose else null)
+                // a check only when there is one: a family number rang, or the caller named someone in the family
+                if (check != null) CheckBody(check, onRing, onCall, onClose, actions = !alarmed)
+                Listener(state, onAlertFamily, onCall, onCallMember, onNotAScam, onReport, onClose = if (check == null) onClose else null)
                 if (state.listen == ListenState.LISTENING || state.risk != null) Prompter(state)
             }
         }
@@ -224,6 +258,7 @@ private fun Listener(
     onCall: () -> Unit,
     onCallMember: (String) -> Unit,
     onNotAScam: (FalseAlarmReason) -> Unit,
+    onReport: () -> Unit,
     onClose: (() -> Unit)?,
 ) {
     val risk = state.risk
@@ -252,35 +287,52 @@ private fun Listener(
             val call = if (check != null) onCall else other?.let { m -> { onCallMember(m.id) } }
             // no advice line here: "Hang up" is the advice, and the buttons must stay in view
             RiskCard(Red, RedSoft, stringResource(R.string.scam_title), reason, onClose, story) {
-                Row(Modifier.padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    // the family is alarmed as soon as a call reaches scam
-                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                // automatic alerts: the family is alarmed as soon as the card turns red; off: the user taps
+                if (state.familyAlerted) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(Icons.Filled.Check, contentDescription = null, tint = Green, modifier = Modifier.size(24.dp))
-                        // ink, not green: green on this pink is 4.46:1, under the 4.5 minimum
+                        // ink, not green: green on this pink is under the 4.5 minimum
                         Text(stringResource(R.string.family_alerted), color = Ink, style = MaterialTheme.typography.bodyMedium)
                     }
                     if (call != null && callLabel != null) {
-                        BigButton(stringResource(R.string.action_call_member, callLabel), call, Modifier.weight(1.3f), icon = Icons.Filled.Call)
+                        BigButton(stringResource(R.string.action_call_member, callLabel), call, Modifier.padding(end = 12.dp), icon = Icons.Filled.Call)
+                    }
+                } else {
+                    Row(Modifier.padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        BigButton(stringResource(R.string.action_alert_family), onAlertFamily, Modifier.weight(1f), kind = ButtonKind.No)
+                        if (call != null && callLabel != null) {
+                            BigButton(stringResource(R.string.action_call_member, callLabel), call, Modifier.weight(1.3f), icon = Icons.Filled.Call)
+                        }
                     }
                 }
+                // after hanging up: 1930, the national cyber fraud helpline (the first hour can stop the money)
+                FalseAlarmLink(stringResource(R.string.action_report_1930), onReport)
                 FalseAlarmLink(stringResource(R.string.action_not_a_scam)) { confirming = FalseAlarmReason.NOT_A_SCAM }
             }
         }
         risk?.level == RiskLevel.WARN ->
             RiskCard(Amber, AmberSoft, stringResource(risk.type.headline()), listOfNotNull(reason, stringResource(risk.type.advice())).joinToString("\n"), onClose, story) {
-                BigButton(stringResource(R.string.action_alert_family), onAlertFamily, Modifier.padding(end = 12.dp), kind = ButtonKind.No)
+                if (state.familyAlerted) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Icon(Icons.Filled.Check, contentDescription = null, tint = Green, modifier = Modifier.size(24.dp))
+                        Text(stringResource(R.string.family_alerted), color = Ink, style = MaterialTheme.typography.bodyMedium)
+                    }
+                } else {
+                    BigButton(stringResource(R.string.action_alert_family), onAlertFamily, Modifier.padding(end = 12.dp), kind = ButtonKind.No)
+                }
                 FalseAlarmLink(stringResource(R.string.action_know_caller)) { confirming = FalseAlarmReason.KNOW_CALLER }
             }
         state.listen == ListenState.NEED_SPEAKER -> Row(
-            Modifier.padding(end = 12.dp).border(2.dp, Line, RoundedCornerShape(24.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.padding(end = 12.dp).background(Raised, RoundedCornerShape(24.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Icon(Icons.Filled.Phone, contentDescription = null, tint = Brand, modifier = Modifier.size(24.dp))
+            Icon(Icons.Filled.Phone, contentDescription = null, tint = Ink, modifier = Modifier.size(24.dp))
             Text(stringResource(R.string.listen_need_speaker), color = Ink, style = MaterialTheme.typography.bodyMedium)
         }
         state.listen == ListenState.LISTENING -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(10.dp).background(Green, CircleShape))
+            val beat = rememberInfiniteTransition(label = "listen").animateFloat(0.35f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "beat")
+            Box(Modifier.size(10.dp).graphicsLayer { alpha = beat.value; scaleX = 0.8f + 0.2f * beat.value; scaleY = 0.8f + 0.2f * beat.value }.background(Green, CircleShape))
             Text(stringResource(R.string.listen_listening), color = Muted, style = MaterialTheme.typography.bodyMedium)
         }
     }
@@ -298,9 +350,10 @@ private fun Prompter(state: CallCheckUi) {
         when {
             // at red the card above already says the family is alerted: say what the server did instead
             level == RiskLevel.SCAM -> if (state.risk?.sources?.contains(RiskSource.SERVER) == true) add(R.string.prompt_doing_server_done)
-            state.serverCheck -> add(R.string.prompt_doing_server)
+            state.serverCheck -> add(if (app.countersign.bank.Lab.paired) R.string.prompt_doing_lab else R.string.prompt_doing_server)
             level == RiskLevel.WARN -> add(R.string.prompt_doing_warn)
-            else -> add(R.string.prompt_doing_listening)
+            // the listening line above already says it
+            else -> if (state.listen != ListenState.LISTENING) add(R.string.prompt_doing_listening)
         }
         if (state.paymentsPaused) add(R.string.prompt_payments_paused)
     }
@@ -314,7 +367,7 @@ private fun Prompter(state: CallCheckUi) {
     Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         doing.forEach { s ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = Brand, modifier = Modifier.size(20.dp))
+                Icon(Icons.Filled.Check, contentDescription = null, tint = Muted, modifier = Modifier.size(20.dp))
                 Text(stringResource(s), color = Ink, style = MaterialTheme.typography.bodyMedium)
             }
         }
@@ -345,14 +398,18 @@ private fun RiskCard(
     story: (@Composable () -> Unit)? = null,
     buttons: @Composable () -> Unit,
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(20.dp)
+    val danger = fg == Red
+    // amber turning red slides from one to the other instead of jumping
+    val fgA by animateColorAsState(fg, tween(500), label = "riskFg")
+    val bgA by animateColorAsState(bg, tween(500), label = "riskBg")
     Column(
-        Modifier.padding(end = 12.dp).fillMaxWidth().background(bg, shape).border(2.dp, fg, shape).padding(14.dp),
+        Modifier.padding(end = 12.dp).fillMaxWidth().background(bgA, shape).border(1.dp, fgA.copy(alpha = 0.35f), shape).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(Icons.Filled.Warning, contentDescription = null, tint = fg, modifier = Modifier.size(28.dp))
-            Text(headline, Modifier.weight(1f), color = if (fg == Red) Red else Ink, style = MaterialTheme.typography.titleSmall)
+            Icon(Icons.Filled.Warning, contentDescription = null, tint = fgA, modifier = Modifier.size(28.dp))
+            Text(headline, Modifier.weight(1f), color = if (danger) fgA else Ink, style = MaterialTheme.typography.titleSmall)
             if (onClose != null) {
                 IconButton(onClose, Modifier.size(48.dp)) {
                     Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close), tint = Grey)
@@ -379,6 +436,7 @@ private fun ScamType.headline() = when (this) {
     ScamType.REWARD -> R.string.scam_reward
     ScamType.BOSS_PAYMENT -> R.string.scam_boss_payment
     ScamType.IMPERSONATION -> R.string.scam_impersonation
+    ScamType.AI_VOICE -> R.string.scam_ai_voice
     ScamType.UNKNOWN -> R.string.scam_unknown
 }
 
@@ -396,6 +454,7 @@ private fun ScamType.advice() = when (this) {
     ScamType.REWARD -> R.string.scam_reward_advice
     ScamType.BOSS_PAYMENT -> R.string.scam_boss_payment_advice
     ScamType.IMPERSONATION -> R.string.scam_impersonation_advice
+    ScamType.AI_VOICE -> R.string.scam_ai_voice_advice
     ScamType.UNKNOWN -> R.string.scam_unknown_advice
 }
 
@@ -438,7 +497,7 @@ private class CallScenarios : PreviewParameterProvider<Scenario> {
     override val values = Scenario.entries.filter { it.name.startsWith("CALL_") || it.name.startsWith("RING_") || it.name.startsWith("LISTEN_") }.asSequence()
 }
 
-private fun uiFor(s: Scenario): CallCheckUi {
+internal fun uiFor(s: Scenario): CallCheckUi {
     val repo = FakeRepository(s)
     val call = repo.call.value
     return CallCheckUi(call?.caller, call?.check, repo.home.value?.family.orEmpty(), call?.listen ?: ListenState.OFF, call?.onSpeaker ?: false, call?.risk, call?.cleared ?: false)
@@ -461,7 +520,7 @@ private fun CallCheckCardPreview(@PreviewParameter(CallScenarios::class) s: Scen
 @Composable
 private fun PickingPreview() = CsTheme {
     Box(Modifier.fillMaxSize().background(Color(0xFF1F2A33))) {
-        Column(Modifier.padding(8.dp).background(Color.White, RoundedCornerShape(20.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(8.dp).background(Surface, RoundedCornerShape(26.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             UnknownCaller(uiFor(Scenario.CALL_UNKNOWN_NUMBER).family, {}, {}, startPicking = true)
         }
     }

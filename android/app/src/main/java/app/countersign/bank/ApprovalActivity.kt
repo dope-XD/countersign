@@ -95,7 +95,7 @@ class ApprovalActivity : FragmentActivity() {
         tts = TextToSpeech(this) { ok ->
             if (ok == TextToSpeech.SUCCESS) {
                 tts?.language = Locale.forLanguageTag("en-IN")
-                val intro = if (a.isFamily) "Family check from CS Bank. " else "CS Bank. "
+                val intro = if (a.isFamily) "Family check from Countersign. " else "Countersign. "
                 tts?.speak(intro + a.question + " " + a.detail, TextToSpeech.QUEUE_FLUSH, null, a.id)
             }
         }
