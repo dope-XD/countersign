@@ -4,6 +4,7 @@ prompt (assets/llm_prompt.txt) and parser (engine/listener/llm.py).
     ollama pull gemma4:e2b-it-q4_K_M
     python -m ml.eval.llm_confirm                  # → models/eval/llm_confirm.json + llm_verdicts.json (for hybrid_eval --llm)
     python -m ml.eval.llm_confirm --limit 40       # at most 40 calls per set (quick look)
+    python -m ml.eval.llm_confirm --model qwen3:8b # another model: its own files (llm_confirm_qwen3-8b.json, ...)
 
 Sets: our team calls and adversarial texts, near-domain genuine calls (a real bank, courier or police officer using
 scam words; data/listener/near_domain.jsonl), and samples of the Hinglish and BothBosu held-out calls. Each call is
@@ -28,11 +29,16 @@ from ml import listener_data
 from ml.eval.hybrid_eval import near_domain
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "models" / "eval" / "llm_confirm.json"
-VERDICTS = ROOT / "models" / "eval" / "llm_verdicts.json"
+EVAL = ROOT / "models" / "eval"
 MODEL = "gemma4:e2b-it-q4_K_M"
 URL = "http://localhost:11434/api/generate"
 SAMPLED = ("hinglish_calls", "bothbosu")
+
+
+def paths(model: str) -> tuple[Path, Path]:
+    """Results and the verdict cache: llm_confirm.json / llm_verdicts.json for the phone's model, suffixed for others."""
+    tag = "" if model == MODEL else "_" + "".join(c if c.isalnum() or c in ".-" else "-" for c in model)
+    return EVAL / f"llm_confirm{tag}.json", EVAL / f"llm_verdicts{tag}.json"
 
 
 def ask(text: str, model: str) -> tuple[str, float]:
@@ -65,7 +71,8 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
-    done = json.loads(VERDICTS.read_text(encoding="utf-8")) if VERDICTS.exists() else {}
+    out, verdicts = paths(a.model)
+    done = json.loads(verdicts.read_text(encoding="utf-8")) if verdicts.exists() else {}
     calls, stats = [], defaultdict(lambda: defaultdict(int))
     for r in rows(a.limit):
         if r["id"] in done and "seconds" in done[r["id"]]:
@@ -75,7 +82,7 @@ def main() -> None:
             p = parse(raw)
             v = {"verdict": p.verdict, "type": p.type, "reason_en": p.reason_en, "reason_hi": p.reason_hi} if p else {"verdict": "unparsed"}
             done[r["id"]] = {**v, "seconds": round(secs, 2)}
-            VERDICTS.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
+            verdicts.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
         s = stats[r["source"]]
         s["n_scam" if r["label"] else "n_genuine"] += 1
         s[f"{v['verdict']}_{'scam' if r['label'] else 'genuine'}"] += 1
@@ -103,7 +110,7 @@ def main() -> None:
         "gate_near_domain_false_scam_le_5pct": bool(gate),
         "sets": {k: dict(v) for k, v in stats.items()},
     }
-    OUT.write_text(json.dumps({**summary, "markdown": "\n".join(table), "calls": calls}, ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(json.dumps({**summary, "markdown": "\n".join(table), "calls": calls}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n".join(table))
     print(json.dumps({k: v for k, v in summary.items() if k != "sets"}))
 
