@@ -40,7 +40,9 @@ class ScamScorerTest {
 
     @Test
     fun normalizeKeepsDevanagariMarks() {
-        assertEquals(listOf("किसी", "को", "मत", "बताना"), normalize("किसी को मत बताना!"))
+        assertEquals(listOf("किसी", "को", "मत", "बताना"), normalize("किसी को मत बताना!")) // unfolded: the conversation model reads this
+        assertEquals(listOf("किसि", "को", "मत", "बताना"), cueTokens("किसी को मत बताना!")) // long ी folded to ि
+        assertEquals(cueTokens("जब्त"), cueTokens("ज़ब्ट"))
         assertEquals(listOf("dont", "tell", "anyone"), normalize("Don't tell, ANYONE."))
     }
 
