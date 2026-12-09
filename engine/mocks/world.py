@@ -38,6 +38,7 @@ class Customer:
     share_call_status: bool = False  # tell family "on a call: yes/no", only while they are checking with me
     listen_calls: bool = True  # the call listener warns about scam calls (docs/agents/CONTRACT.md, "Call listener")
     sms_fallback: bool = True  # text family from this phone's SIM when their app is offline
+    server_check: bool = True  # every unknown-number call also goes to the server's check (/ws/listen), not only suspicious ones
     card_last4: str = ""
 
     @property

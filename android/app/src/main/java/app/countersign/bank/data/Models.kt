@@ -22,6 +22,8 @@ data class Me(
     val listenCalls: Boolean = true,
     /** Text family from this phone's SIM if their app is offline when a scam call is detected. */
     val smsFallback: Boolean = true,
+    /** Also send every call from an unknown number to the server's check (the laptop's Qwen judge), not only suspicious ones. */
+    val serverCheck: Boolean = true,
 )
 
 /** Family, or work: a boss or colleague who might ask for a payment (the CEO-fraud case). */
@@ -183,7 +185,7 @@ enum class RiskSource(val wire: String) {
     /** The voice-clone model thinks the caller's voice is AI-made. Can raise warn, never scam on its own. */
     VOICE("voice"),
 
-    /** The server's stronger check (laptop / bank server), asked only once the phone itself finds the call suspicious. */
+    /** The server's stronger check (laptop / bank server): every unknown-number call with [Me.serverCheck] on, else only once the phone finds the call suspicious. */
     SERVER("server"),
     CONTEXT("context"),
     CALLER_CHECK("caller_check"),
@@ -206,7 +208,7 @@ data class Risk(
     val sources: Set<RiskSource>,
     /** When this level was first reached. */
     val since: Long,
-    /** The smarter check's reason, shown on the card under the headline; null without it. */
+    /** The smarter check's reason (the server's Qwen judge, or the phone's own model), shown on the card under the headline; null without it. */
     val reason: Reason? = null,
 )
 

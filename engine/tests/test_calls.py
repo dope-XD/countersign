@@ -336,6 +336,7 @@ def test_not_a_scam_keeps_one_ids_only_record_and_silences_the_call(fam):
 
 def test_listener_settings_round_trip(fam):
     mom, _ = fam
-    me = mom.post("/api/m/prefs", {"listen_calls": False, "sms_fallback": False}).json()
-    assert me["listen_calls"] is False and me["sms_fallback"] is False
+    assert mom.get("/api/m/home").json()["me"]["server_check"] is True  # on by default
+    me = mom.post("/api/m/prefs", {"listen_calls": False, "sms_fallback": False, "server_check": False}).json()
+    assert me["listen_calls"] is False and me["sms_fallback"] is False and me["server_check"] is False
     assert mom.get("/api/m/home").json()["me"]["listen_calls"] is False
