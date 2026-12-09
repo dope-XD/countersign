@@ -37,7 +37,7 @@ class Rules(
             for (name in c.keys()) {
                 val o = c.getJSONObject(name)
                 val ps = o.getJSONArray("phrases")
-                cats[name] = (0 until ps.length()).map { normalize(ps.getString(it)) }.filter { it.isNotEmpty() }
+                cats[name] = (0 until ps.length()).map { cueTokens(ps.getString(it)) }.filter { it.isNotEmpty() }
                 if (o.optBoolean("weak")) weak += name
                 if (o.optBoolean("action")) action += name
                 if (o.optBoolean("negatable")) neg += name
@@ -52,10 +52,10 @@ class Rules(
                 weak = weak,
                 action = action,
                 negatable = neg,
-                negations = (0 until negs.length()).flatMap { normalize(negs.getString(it)) }.toSet(),
+                negations = (0 until negs.length()).flatMap { cueTokens(negs.getString(it)) }.toSet(),
                 negBefore = w.getInt("before"),
                 negAfter = w.getInt("after"),
-                negExceptions = (0 until exc.length()).map { normalize(exc.getString(it)) }.toSet(),
+                negExceptions = (0 until exc.length()).map { cueTokens(exc.getString(it)) }.toSet(),
                 types = (0 until ts.length()).map { i ->
                     val t = ts.getJSONObject(i)
                     TypeRule(t.getString("type"), set(t, "all"), set(t, "any"), set(t, "plus"), t.optInt("bonus", 0))
@@ -86,6 +86,20 @@ fun normalize(text: String): List<String> {
     }
     return sb.split(' ').filter { it.isNotEmpty() }
 }
+
+/**
+ * Devanagari spellings speech-to-text mixes up, folded to one form for cue matching only: nukta dropped,
+ * chandrabindu as anusvara, long vowels as short, retroflex as dental (ट/त, ड/द, ण/न), ष as श, ऑ as ओ.
+ * [normalize] itself stays unfolded: the conversation model was trained on its output.
+ */
+private val FOLD = mapOf(
+    '़' to "", 'ँ' to "ं", 'ी' to "ि", 'ू' to "ु", 'ई' to "इ", 'ऊ' to "उ", 'ट' to "त",
+    'ठ' to "थ", 'ड' to "द", 'ढ' to "ध", 'ण' to "न", 'ष' to "श", 'ॉ' to "ो", 'ऑ' to "ओ",
+)
+
+/** [normalize], then each word's Devanagari spelling folded ([FOLD]): what the cue phrases are matched on. */
+fun cueTokens(text: String): List<String> =
+    normalize(text).map { w -> buildString { w.forEach { c -> append(FOLD[c] ?: c) } } }.filter { it.isNotEmpty() }
 
 private fun allowedEdits(word: String): Int {
     val n = word.codePointCount(0, word.length)
@@ -176,7 +190,7 @@ class CallScorer(private val r: Rules) {
     private var scanned = 0
 
     fun feed(text: String): CueResult {
-        tokens.addAll(normalize(text))
+        tokens.addAll(cueTokens(text))
         if (tokens.size > MAX_TOKENS) {
             val cut = tokens.size - MAX_TOKENS
             tokens = tokens.subList(cut, tokens.size).toMutableList()

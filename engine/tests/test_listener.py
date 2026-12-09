@@ -4,7 +4,7 @@ import pytest
 
 from engine.listener import fixtures
 from engine.listener.fusion import Judge, Verdict, fuse
-from engine.listener.rules import CallScorer, normalize, score_text, word_matches
+from engine.listener.rules import CallScorer, cue_tokens, normalize, score_text, word_matches
 
 TRANSCRIPTS = fixtures.load()["transcripts"]
 
@@ -27,8 +27,15 @@ def test_no_harmless_call_reaches_scam_and_every_scam_reaches_warn():
 
 
 def test_normalize_keeps_devanagari_marks_and_drops_punctuation():
-    assert normalize("किसी को मत बताना!") == ["किसी", "को", "मत", "बताना"]
+    assert normalize("किसी को मत बताना!") == ["किसी", "को", "मत", "बताना"]  # unfolded: the conversation model reads this
     assert normalize("Don't tell, ANYONE.") == ["dont", "tell", "anyone"]
+
+
+def test_devanagari_spellings_speech_to_text_mixes_up_are_folded():
+    assert cue_tokens("किसी को मत बताना!") == ["किसि", "को", "मत", "बताना"]  # long ी folded to ि
+    assert cue_tokens("ज़ब्त") == cue_tokens("जब्त") == cue_tokens("जब्ट")
+    assert cue_tokens("गिरफ़्तारी") == cue_tokens("गिरफ्तारि")
+    assert "parcel_customs" in score_text("आपके नाम से एक पार्सर कस्टमने जब्ट किया है").categories
 
 
 def test_fuzzy_words_tolerate_recognition_errors():

@@ -30,6 +30,34 @@ def normalize(text: str) -> list[str]:
     return "".join(out).split()
 
 
+# Devanagari spellings speech-to-text mixes up, folded to one form for cue matching only: nukta dropped,
+# chandrabindu as anusvara, long vowels as short, retroflex as dental (ट/त, ड/द, ण/न), ष as श, ऑ as ओ.
+# normalize() itself stays unfolded: the conversation model was trained on its output.
+FOLD = str.maketrans(
+    {
+        "़": None,
+        "ँ": "ं",
+        "ी": "ि",
+        "ू": "ु",
+        "ई": "इ",
+        "ऊ": "उ",
+        "ट": "त",
+        "ठ": "थ",
+        "ड": "द",
+        "ढ": "ध",
+        "ण": "न",
+        "ष": "श",
+        "ॉ": "ो",
+        "ऑ": "ओ",
+    }
+)
+
+
+def cue_tokens(text: str) -> list[str]:
+    """normalize(), then each word's Devanagari spelling folded (FOLD): what the cue phrases are matched on."""
+    return [f for f in (t.translate(FOLD) for t in normalize(text)) if f]
+
+
 def _allowed_edits(word: str) -> int:
     return 2 if len(word) >= 9 else 1 if len(word) >= 5 else 0
 
@@ -78,7 +106,7 @@ def rules(path: Path = ASSETS / "scam_patterns.json") -> Rules:
     d = json.loads(path.read_text(encoding="utf-8"))
     cats, weak, action, neg = {}, set(), set(), set()
     for name, c in d["categories"].items():
-        phrases = [normalize(p) for p in c["phrases"]]
+        phrases = [cue_tokens(p) for p in c["phrases"]]
         cats[name] = [p for p in phrases if p]
         if c.get("weak"):
             weak.add(name)
@@ -92,10 +120,10 @@ def rules(path: Path = ASSETS / "scam_patterns.json") -> Rules:
         weak=frozenset(weak),
         action=frozenset(action),
         negatable=frozenset(neg),
-        negations=frozenset(t for n in d["negations"] for t in normalize(n)),
+        negations=frozenset(t for n in d["negations"] for t in cue_tokens(n)),
         neg_before=int(w["before"]),
         neg_after=int(w["after"]),
-        neg_exceptions=frozenset(tuple(normalize(n)) for n in d["negation_exceptions"]),
+        neg_exceptions=frozenset(tuple(cue_tokens(n)) for n in d["negation_exceptions"]),
         types=d["types"],
         order=list(d["categories"]),
         max_phrase=max(len(p) for ps in cats.values() for p in ps),
@@ -165,7 +193,7 @@ class CallScorer:
         self._scanned = 0  # phrase starts before this index are committed
 
     def feed(self, text: str) -> Result:
-        self.tokens += normalize(text)
+        self.tokens += cue_tokens(text)
         if len(self.tokens) > MAX_TOKENS:
             cut = len(self.tokens) - MAX_TOKENS
             self.tokens = self.tokens[cut:]
