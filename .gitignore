@@ -19,6 +19,7 @@ models/*.json.bak
 data/clips/
 data/app/
 data/*.log
+data/logs/
 data/indiacall/consent/
 data/indiacall/human_lags.json
 ml/runs/
@@ -33,3 +34,10 @@ models/conv_model*/
 .wrangler/
 # TTS of the demo scripts (ml/eval/demo_rehearsal.py renders them again)
 data/demo/tts/
+
+# the server's judge: its training venv, ICFD-derived training rows, and the LoRA adapter (not committed)
+.venv-llm/
+.venv-asr/
+.venv-sherpa-gpu/
+data/llm/
+models/llm/

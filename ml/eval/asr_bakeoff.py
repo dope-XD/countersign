@@ -3,6 +3,11 @@
     python -m ml.eval.asr_bakeoff                 # renders the test calls once (edge-tts, needs internet), then decodes
     python -m ml.eval.asr_bakeoff --quick         # 12 calls, clean + phone line only
     python -m ml.eval.asr_bakeoff --models omnilingual_300m --check conv --out models/eval/asr_bakeoff_conv.json
+    python -m ml.eval.asr_bakeoff --models omnilingual_1b qwen3_asr_0.6b qwen3_asr_1.7b --out models/eval/asr_bakeoff_server.json
+
+The server's candidates: Omnilingual 1B (what /ws/listen runs) and Qwen3-ASR 0.6B / 1.7B (Alibaba Qwen; Hindi and
+English among its 30 languages, language detected per segment). Qwen3-ASR runs through ml/eval/qwen_asr_worker.py
+in its own environment (.venv-asr, see that file), on the CPU like the others: on the server the GPU is the judge's.
 
 Test audio: our 27 hand-written calls and the 30 adversarial calls (data/listener/adversarial.jsonl), spoken by
 Microsoft's free neural voices (en-IN for English and Hinglish, hi-IN for Hindi), through three channels:
@@ -46,12 +51,18 @@ VOICES = {
 CANDIDATES = {
     "dolphin_base": "sherpa-onnx-dolphin-base-ctc-multi-lang-int8-2025-04-02",
     "omnilingual_300m": "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
+    "omnilingual_1b": "sherpa-onnx-omnilingual-asr-1600-languages-1B-ctc-v2-int8-2026-02-05",
+    # Qwen3-ASR 0.6B as int8 ONNX: the server's own runtime, no separate environment (sherpa has no 1.7B)
+    "qwen3_asr_0.6b_onnx": "sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25",
     "moonshine_tiny_en": "sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27",
     "whisper_tiny": "sherpa-onnx-whisper-tiny",
     # AI4Bharat IndicConformer (Hindi) and NeMo fast-conformer (English), CTC, int8: parismitaglobalsolutions/indicconformer-sherpa-onnx
     "indicconformer_hi": "indicconformer/hi",
     "indicconformer_en": "indicconformer/en",
 }
+# run by ml/eval/qwen_asr_worker.py in .venv-asr; not in the default --models list
+QWEN = {"qwen3_asr_0.6b": "Qwen/Qwen3-ASR-0.6B", "qwen3_asr_1.7b": "Qwen/Qwen3-ASR-1.7B"}
+QWEN_PY = ROOT / ".venv-asr" / ("Scripts/python.exe" if (ROOT / ".venv-asr" / "Scripts").exists() else "bin/python")
 PAIRS = {
     "dolphin_base+moonshine_tiny_en": ["dolphin_base", "moonshine_tiny_en"],
     "omnilingual_300m+moonshine_tiny_en": ["omnilingual_300m", "moonshine_tiny_en"],
@@ -96,6 +107,18 @@ def recognizer(name: str, threads: int = 4):
     import sherpa_onnx as so
 
     d = MODELS / CANDIDATES[name]
+    if name.startswith("qwen3_asr"):
+        f = {p.name: str(p) for p in d.iterdir()}
+        pick = lambda key: next(v for k, v in f.items() if key in k and k.endswith(".onnx"))  # noqa: E731
+        tokdir = next((str(p) for p in d.iterdir() if p.is_dir() and "token" in p.name), str(d))
+        return so.OfflineRecognizer.from_qwen3_asr(
+            conv_frontend=pick("conv"),
+            encoder=pick("encoder"),
+            decoder=pick("decoder"),
+            tokenizer=tokdir,
+            num_threads=threads,
+            max_new_tokens=256,  # the default 128 cuts off a 12 s utterance
+        )
     tok = next(str(t) for t in (d / "tokens.txt", d.parent / "tokens.txt", *d.glob("*tokens.txt")) if t.exists())
     if name.startswith("dolphin"):
         return so.OfflineRecognizer.from_dolphin_ctc(model=str(next(d.glob("model*.onnx"))), tokens=tok, num_threads=threads)
@@ -112,6 +135,26 @@ def recognizer(name: str, threads: int = 4):
         dec = str(next(d.glob("*decoder.int8.onnx")))
         return so.OfflineRecognizer.from_whisper(encoder=enc, decoder=dec, tokens=tok, num_threads=threads, language="hi")
     raise ValueError(name)
+
+
+def qwen_parts(name: str, segs: dict, threads: int = 4, device: str = "cpu") -> tuple[dict[str, list[str]], float]:
+    """Every segment through Qwen3-ASR in one worker run: the texts per call and channel, and the decode seconds."""
+    import subprocess
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        inp, out = Path(tmp) / "segs.npz", Path(tmp) / "texts.json"
+        flat = {f"{i}|{j}": s for i, key in enumerate(segs) for j, s in enumerate(segs[key])}
+        np.savez(inp, **flat)
+        worker = Path(__file__).with_name("qwen_asr_worker.py")
+        cmd = [str(QWEN_PY), "-I", str(worker), "--model", QWEN[name], "--inp", str(inp), "--out", str(out), "--threads", str(threads), "--device", device]
+        subprocess.run(cmd, check=True)
+        got = json.loads(out.read_text(encoding="utf-8"))
+    parts = {}
+    for i, (rid, ch) in enumerate(segs):
+        texts = [got["texts"].get(f"{i}|{j}", "") for j in range(len(segs[(rid, ch)]))]
+        parts[f"{rid}|{ch}"] = [t for t in texts if t]
+    return parts, got["decode_seconds"]
 
 
 def vad_segments(x: np.ndarray) -> list[np.ndarray]:
@@ -171,8 +214,9 @@ def rate(k: int, n: int) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
-    ap.add_argument("--models", nargs="*", default=list(CANDIDATES))
+    ap.add_argument("--models", nargs="*", default=list(CANDIDATES), help=f"also: {', '.join(QWEN)}")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--qwen-device", default="cpu", help="cuda: Qwen3-ASR on the GPU (its RTF is then not a CPU figure)")
     ap.add_argument("--check", choices=["basic", "conv"], default="basic", help="conv: the conversation check, fed segment by segment")
     a = ap.parse_args()
     rows = calls()
@@ -188,11 +232,15 @@ def main() -> int:
     parts: dict[str, dict] = {}
     timing: dict[str, float] = {}
     for m in a.models:
-        rec = recognizer(m)
-        t0 = time.time()
-        parts[m] = {f"{rid}|{ch}": decode_parts(rec, s) for (rid, ch), s in segs.items()}
+        if m in QWEN:
+            parts[m], took = qwen_parts(m, segs, device=a.qwen_device)
+        else:
+            rec = recognizer(m)
+            t0 = time.time()
+            parts[m] = {f"{rid}|{ch}": decode_parts(rec, s) for (rid, ch), s in segs.items()}
+            took = time.time() - t0
         hyps[m] = {k: " ".join(v) for k, v in parts[m].items()}
-        timing[m] = (time.time() - t0) / (sum(secs.values()) * len(chans))
+        timing[m] = took / (sum(secs.values()) * len(chans))
         print(f"{m}: RTF {timing[m]:.3f}", flush=True)
     for p, pair in PAIRS.items():
         if all(x in hyps for x in pair):
@@ -240,6 +288,10 @@ def main() -> int:
 
 
 def _size(m: str) -> int:
+    if m in QWEN:
+        from huggingface_hub import scan_cache_dir
+
+        return int(sum(r.size_on_disk for r in scan_cache_dir().repos if r.repo_id == QWEN[m]) / 1e6)
     parts = PAIRS.get(m, [m])
     return int(sum(f.stat().st_size for p in parts for f in (MODELS / CANDIDATES[p]).glob("*") if f.is_file()) / 1e6)
 

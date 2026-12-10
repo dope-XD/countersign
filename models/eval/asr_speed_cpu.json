@@ -1,0 +1,18 @@
+{
+ "omnilingual_1b": {
+  "provider": "cpu",
+  "utterances": 20,
+  "seconds_each": 8.0,
+  "ms_median": 1512,
+  "ms_p90": 1686,
+  "rtf": 0.19
+ },
+ "qwen3_asr_0.6b_onnx": {
+  "provider": "cpu",
+  "utterances": 20,
+  "seconds_each": 8.0,
+  "ms_median": 4064,
+  "ms_p90": 6293,
+  "rtf": 0.467
+ }
+}

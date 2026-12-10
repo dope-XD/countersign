@@ -7,9 +7,13 @@ The conversation check is the phone's own (engine/listener/conversation.py: the 
 move matcher, the accumulator), run here on better audio and a larger speech-to-text model. Without those models on
 the laptop it falls back to basic mode (cue rules + the small classifier through fusion).
 
-When it runs: the phone always checks the call itself first; only once the phone's own level reaches amber does
-it open this socket (a likely scam is what the stronger check is for). The server can raise the level, never
-lower it, and its verdict is one more source in the phone's fusion.
+When it runs: the phone always checks the call itself too. With `server_check` on (the default) it opens this
+socket when it answers a call from an unknown number; otherwise only once its own level reaches amber. The server
+can raise the level, never lower it, and its verdict is one more source in the phone's fusion.
+
+The server's judge (engine/listener/server_llm.py: the fine-tuned Qwen3.5 4B, a local worker on the GPU) reads the
+call so far once it has ~25 words, then at most every 5 s. Its verdict goes out as `llm` beside the level, never inside it: the
+phone counts it once, as the smarter check.
 
 What is kept (docs/RESULTS.md, Round 1 plan "What Countersign keeps"): audio lives in memory, in a rolling 20 s
 buffer, and is dropped when the socket closes. Only if this call reaches "scam" does the server keep that last 20 s
@@ -30,6 +34,8 @@ from engine.audio.vad import StreamingVAD
 from engine.listener.classifier import classifier
 from engine.listener.fusion import LEVELS, Verdict, fuse
 from engine.listener.rules import CallScorer
+from engine.listener.server_llm import CallJudge, Judge, as_json
+from engine.listener.server_llm import judge as default_judge
 
 log = logging.getLogger(__name__)
 
@@ -64,6 +70,7 @@ class ListenSession:
         voice: Callable[[list[np.ndarray]], list[float]] | None,
         send: Callable[[dict], Awaitable[bool]],
         on_scam: Callable[[Verdict, np.ndarray], None] | None = None,
+        judge: Judge | None | bool = True,
     ):
         self.customer_id, self.call_id, self.lang = customer_id, call_id, lang
         self.transcribe, self.voice, self.send, self.on_scam = transcribe, voice, send, on_scam
@@ -71,6 +78,8 @@ class ListenSession:
         self.conv = conversation_call()
         self.scorer = CallScorer()
         self.clf = classifier()
+        j = default_judge() if judge is True else judge or None
+        self.llm = CallJudge(j) if j else None
         self.context: set[str] = set()
         self.heard: list[str] = []
         self.verdict = Verdict("none", "unknown", [], [])
@@ -153,6 +162,13 @@ class ListenSession:
         else:
             self.scorer.feed(text)
         await self._refresh()
+        transcript = " ".join(self.heard)
+        if self.llm and self.llm.due(transcript):
+            self._spawn(self._judge(transcript))
+
+    async def _judge(self, transcript: str) -> None:
+        if self.llm and await self.llm.run(transcript, set(self.context)):
+            await self._publish()
 
     async def _refresh(self) -> None:
         before = self.verdict.level
@@ -171,22 +187,25 @@ class ListenSession:
         await self._publish()
 
     async def _publish(self, force: bool = False) -> None:
-        key = (self.verdict.level, self.verdict.type, tuple(self.verdict.cues))
+        llm = self.llm.verdict if self.llm else None
+        key = (self.verdict.level, self.verdict.type, tuple(self.verdict.cues), llm)
         if key == self._sent and not force:
             return
         self._sent, self._last_sent = key, time.time()
-        await self.send(
-            {
-                "type": "listen_verdict",
-                "level": self.verdict.level,
-                "scam_type": self.verdict.type,
-                "p_scam": self.p_scam,
-                "cues": self.verdict.cues,
-                "voice": round(float(np.mean(sorted(self.s1, reverse=True)[:3])), 3) if self.s1 else None,
-                "abstain": False,
-                "at": time.time(),
-            }
-        )
+        msg = {
+            "type": "listen_verdict",
+            "level": self.verdict.level,
+            "scam_type": self.verdict.type,
+            "p_scam": self.p_scam,
+            "cues": self.verdict.cues,
+            "voice": round(float(np.mean(sorted(self.s1, reverse=True)[:3])), 3) if self.s1 else None,
+            "sources": self.verdict.sources + (["llm"] if llm and llm.verdict == "scam" else []),
+            "abstain": False,
+            "at": time.time(),
+        }
+        if llm:
+            msg["llm"] = as_json(llm)
+        await self.send(msg)
 
     async def close(self) -> None:
         for t in list(self._tasks):

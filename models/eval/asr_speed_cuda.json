@@ -1,0 +1,10 @@
+{
+ "omnilingual_1b": {
+  "provider": "cuda",
+  "utterances": 120,
+  "seconds_each": 8.0,
+  "ms_median": 938,
+  "ms_p90": 1057,
+  "rtf": 0.119
+ }
+}

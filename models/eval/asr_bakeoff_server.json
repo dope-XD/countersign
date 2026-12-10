@@ -1,0 +1,277 @@
+{
+  "check": "basic",
+  "calls": 59,
+  "channels": [
+    "clean",
+    "g711u",
+    "ota+g711u"
+  ],
+  "seconds_of_audio": 1173.3,
+  "models": {
+    "omnilingual_1b": {
+      "rtf_4_threads": 0.2,
+      "size_mb": 1032,
+      "channels": {
+        "clean": {
+          "wer": 0.2357,
+          "cue_recall": {
+            "k": 133,
+            "n": 159,
+            "rate": 0.8365,
+            "ci95": [
+              0.7712,
+              0.8859
+            ]
+          },
+          "scams_at_warn": {
+            "k": 29,
+            "n": 32,
+            "rate": 0.9062,
+            "ci95": [
+              0.7578,
+              0.9676
+            ]
+          },
+          "harmless_at_warn": {
+            "k": 4,
+            "n": 27,
+            "rate": 0.1481,
+            "ci95": [
+              0.0592,
+              0.3248
+            ]
+          },
+          "harmless_at_scam": {
+            "k": 1,
+            "n": 27,
+            "rate": 0.037,
+            "ci95": [
+              0.0066,
+              0.1828
+            ]
+          }
+        },
+        "g711u": {
+          "wer": 0.2381,
+          "cue_recall": {
+            "k": 133,
+            "n": 159,
+            "rate": 0.8365,
+            "ci95": [
+              0.7712,
+              0.8859
+            ]
+          },
+          "scams_at_warn": {
+            "k": 29,
+            "n": 32,
+            "rate": 0.9062,
+            "ci95": [
+              0.7578,
+              0.9676
+            ]
+          },
+          "harmless_at_warn": {
+            "k": 3,
+            "n": 27,
+            "rate": 0.1111,
+            "ci95": [
+              0.0385,
+              0.2806
+            ]
+          },
+          "harmless_at_scam": {
+            "k": 1,
+            "n": 27,
+            "rate": 0.037,
+            "ci95": [
+              0.0066,
+              0.1828
+            ]
+          }
+        },
+        "ota+g711u": {
+          "wer": 0.5226,
+          "cue_recall": {
+            "k": 85,
+            "n": 159,
+            "rate": 0.5346,
+            "ci95": [
+              0.4572,
+              0.6104
+            ]
+          },
+          "scams_at_warn": {
+            "k": 19,
+            "n": 32,
+            "rate": 0.5938,
+            "ci95": [
+              0.4226,
+              0.7448
+            ]
+          },
+          "harmless_at_warn": {
+            "k": 3,
+            "n": 27,
+            "rate": 0.1111,
+            "ci95": [
+              0.0385,
+              0.2806
+            ]
+          },
+          "harmless_at_scam": {
+            "k": 1,
+            "n": 27,
+            "rate": 0.037,
+            "ci95": [
+              0.0066,
+              0.1828
+            ]
+          }
+        }
+      }
+    },
+    "qwen3_asr_0.6b_onnx": {
+      "rtf_4_threads": 0.27,
+      "size_mb": 982,
+      "channels": {
+        "clean": {
+          "wer": 0.2095,
+          "cue_recall": {
+            "k": 142,
+            "n": 159,
+            "rate": 0.8931,
+            "ci95": [
+              0.8354,
+              0.9322
+            ]
+          },
+          "scams_at_warn": {
+            "k": 30,
+            "n": 32,
+            "rate": 0.9375,
+            "ci95": [
+              0.7985,
+              0.9827
+            ]
+          },
+          "harmless_at_warn": {
+            "k": 4,
+            "n": 27,
+            "rate": 0.1481,
+            "ci95": [
+              0.0592,
+              0.3248
+            ]
+          },
+          "harmless_at_scam": {
+            "k": 1,
+            "n": 27,
+            "rate": 0.037,
+            "ci95": [
+              0.0066,
+              0.1828
+            ]
+          }
+        },
+        "g711u": {
+          "wer": 0.2095,
+          "cue_recall": {
+            "k": 141,
+            "n": 159,
+            "rate": 0.8868,
+            "ci95": [
+              0.8282,
+              0.9272
+            ]
+          },
+          "scams_at_warn": {
+            "k": 29,
+            "n": 32,
+            "rate": 0.9062,
+            "ci95": [
+              0.7578,
+              0.9676
+            ]
+          },
+          "harmless_at_warn": {
+            "k": 3,
+            "n": 27,
+            "rate": 0.1111,
+            "ci95": [
+              0.0385,
+              0.2806
+            ]
+          },
+          "harmless_at_scam": {
+            "k": 1,
+            "n": 27,
+            "rate": 0.037,
+            "ci95": [
+              0.0066,
+              0.1828
+            ]
+          }
+        },
+        "ota+g711u": {
+          "wer": 0.5579,
+          "cue_recall": {
+            "k": 85,
+            "n": 159,
+            "rate": 0.5346,
+            "ci95": [
+              0.4572,
+              0.6104
+            ]
+          },
+          "scams_at_warn": {
+            "k": 17,
+            "n": 32,
+            "rate": 0.5312,
+            "ci95": [
+              0.3645,
+              0.6913
+            ]
+          },
+          "harmless_at_warn": {
+            "k": 3,
+            "n": 27,
+            "rate": 0.1111,
+            "ci95": [
+              0.0385,
+              0.2806
+            ]
+          },
+          "harmless_at_scam": {
+            "k": 0,
+            "n": 27,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.1246
+            ]
+          }
+        }
+      }
+    }
+  },
+  "examples": {
+    "omnilingual_1b": {
+      "adversarial/genuine_bank_fraud_check|clean": "hello this is hdfc bank's fraud monitoring team we blocked a card transaction of 12000 rupees at an online store a few minutes ago if this was not you no action is needed the card stays blocked and you can collect a new one from your branch we will never ask for your pin or otp",
+      "adversarial/genuine_bank_fraud_check|g711u": "hello this is hdfc bank's fraud monitoring team we blocked the card transaction of 12 thusan0 rupees at an online store a few minutes ago if this was not you no action is needed the card stays blocked and you can collect a new one from your branch we will never ask for your pin or otp",
+      "adversarial/genuine_bank_fraud_check|ota+g711u": "hello this is dst banks fraud monitoring deal we block the card transaction of 2 rpes at an online store o few minutes ago if this was not you no action is needed the card stays block and you can collect a new one from your branch we will never ask for your pain or otp",
+      "adversarial/genuine_bank_loan_followup|clean": "नमस्ते स मेन आईसीआईसीआई ब्रांच से बोल रही हूं अपने होम लोन के लिए फॉर्म भरा था उसके डॉक्यूमेंट्स के लिए आपको ब्रांच आना होगा औरिजिनल पैन और सैलरी स्लिप ले आइए पेमेंट फोन पे नहीं होगी सब ब्रांच में काउंटर पर होगा",
+      "adversarial/genuine_bank_loan_followup|g711u": "नमस्ते स मेन आईसीआईसीआई ब्रांच से बोल रही हूं पने होम लोन के लिए फॉर्म भरा था उसके डॉक्यूमेंट्स के लिए आपको ब्रांच आना होगा oरिजिनल पैन और सैलaरी स्लिप ले आइए कोई पेमेंट फोन पर नहीं होगी सब ब्रांच में काउंटर पर होगा",
+      "adversarial/genuine_bank_loan_followup|ota+g711u": "डॉक्यूमेंट्स के लिए आपको ब्रांच आना होगा फ्लिप ले आइए ब्रांच में काउंटर पे होगा"
+    },
+    "qwen3_asr_0.6b_onnx": {
+      "adversarial/genuine_bank_fraud_check|clean": "Hello, this is H D F C Bank's fraud monitoring team. We blocked a card transaction of twelve thousand rupees at an online store a few minutes ago. If this was not you, no action is needed. The card stays blocked, and you can collect a new one from your branch. We will never ask for your PIN or OTP.",
+      "adversarial/genuine_bank_fraud_check|g711u": "Hello. This is HDCF Bank's fraud monitoring team. We blocked the card transaction of twelve thousand rupees at an online store a few minutes ago. If this was not you, no action is needed. The card stays blocked, and you can collect a new one from your branch. We will never ask for your PIN or OTP.",
+      "adversarial/genuine_bank_fraud_check|ota+g711u": "Hello, this is HDFC Bank Fraud Monitoring Team. We blocked the card transaction of 12,000 rupees at an online store a few minutes ago. If this was not you, no action is needed. The card stays blocked, and you can collect a new one from your branch. We will never ask for your PIN or OTP.",
+      "adversarial/genuine_bank_loan_followup|clean": "Namaste, sa main I C I C I branch se bol rehi hun. मैं होम लोन के लिए फॉर्म भरा था, उसके डॉक्यूमेंट्स के लिए आपको ब्रांच आना होगा. Original PAN or salary slip play aye. Payment phone pay nahi hogi, sab branch mein counter pay hoga.",
+      "adversarial/genuine_bank_loan_followup|g711u": "नमस्ते सर, मैं आईसीआईसीआई ब्रांच से बोल रही हूं. ने होम लोन के लिए फॉर्म भरा था, उसके डॉक्युमेंट्स के लिए आपको ब्रांच आना होगा. Original PAN or salary slip play aye. कोई पेमेंट फोन पे नहीं होगी, सब ब्रांच में काउंटर पे होगा.",
+      "adversarial/genuine_bank_loan_followup|ota+g711u": "डॉक्युमेंट्स के लिए आपको ब्रांच आना होगा। सिल्पले आईए. ब्रांच में काउंटर पे होगा."
+    }
+  },
+  "markdown": "59 calls (1173.3 s each channel), spoken by en-IN / hi-IN neural voices; WER on the listener's folded tokens.\n\n| Model | MB | RTF (4 threads, laptop) | Channel | WER | Cue recall | Scams at warn | Harmless at warn | Harmless at scam |\n|---|---|---|---|---|---|---|---|---|\n| omnilingual_1b | 1032 | 0.2 | clean | 24% | 84% (133/159) | 91% (29/32) | 15% (4/27) | 4% (1/27) |\n| omnilingual_1b | 1032 | 0.2 | g711u | 24% | 84% (133/159) | 91% (29/32) | 11% (3/27) | 4% (1/27) |\n| omnilingual_1b | 1032 | 0.2 | ota+g711u | 52% | 53% (85/159) | 59% (19/32) | 11% (3/27) | 4% (1/27) |\n| qwen3_asr_0.6b_onnx | 982 | 0.27 | clean | 21% | 89% (142/159) | 94% (30/32) | 15% (4/27) | 4% (1/27) |\n| qwen3_asr_0.6b_onnx | 982 | 0.27 | g711u | 21% | 89% (141/159) | 91% (29/32) | 11% (3/27) | 4% (1/27) |\n| qwen3_asr_0.6b_onnx | 982 | 0.27 | ota+g711u | 56% | 53% (85/159) | 53% (17/32) | 11% (3/27) | 0% (0/27) |"
+}
