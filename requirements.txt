@@ -15,6 +15,7 @@ faster-whisper==1.1.1
 soundfile==0.12.1
 huggingface_hub==0.26.5
 boto3>=1.35,<2  # Amazon Connect ingest: GetMedia on Kinesis Video Streams
+sherpa-onnx==2.0.3  # the server's speech-to-text (Omnilingual, engine/listener/server_asr.py) and the VAD in ml/eval/asr_bakeoff.py
 # ml / eval
 scikit-learn==1.6.0
 pandas==2.2.3
