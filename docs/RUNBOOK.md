@@ -17,6 +17,11 @@ cloudflared tunnel --url http://localhost:8000                     # prints http
 Put the tunnel URL in the app (sign-up screen → server) or build with `-Pcountersign.server=<URL>`. The server needs
 `data/datasets/asr/` (Omnilingual 1B or 300M) and `models/s1_add_w2vlarge.pt` (`python -m ml.port_antideepfake`).
 
+The scam judge (optional, the GPU): `.venv-llm` from `requirements-llm.txt` and the adapter in
+`models/llm/judge-qwen3.5-4b/` (`ml/judge_finetune.py`, or copied from the team laptop). `run.ps1` starts it as
+its own process (`-NoJudge` to skip); by hand: `.venv-llm/Scripts/python -m ml.judge_serve`. Check:
+`curl http://127.0.0.1:8765/health`.
+
 ## Before the jury (15 minutes)
 
 1. **Server up:** open `<server URL>/api/health`: `s1` should say `antideepfake`.

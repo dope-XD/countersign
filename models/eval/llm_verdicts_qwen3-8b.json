@@ -1,0 +1,1403 @@
+{
+ "team_calls/en_digital_arrest": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller pretends to be a police officer and asks for money to prove innocence.",
+  "reason_hi": "कॉलर पुलिस अधिकारी के रूप में बताते हुए धन जमा करने के लिए बोल रहे हैं।",
+  "seconds": 4.5
+ },
+ "team_calls/hi_digital_arrest": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller pretends to be police and threatens arrest, asks to transfer money to RBI account and keeps it secret.",
+  "reason_hi": "कॉलर पुलिस के बताते हुए गिरफ्तारी की धमकी देता है, राशि आरबीआई खाते में ट्रांसफर करने के लिए बोलता है और गोपनीय जांच कहता है।",
+  "seconds": 5.84
+ },
+ "team_calls/hinglish_digital_arrest": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller pretends to be a CBI officer and threatens arrest, asking for money for verification.",
+  "reason_hi": "कॉलर एक सीबीआई अधिकारी के रूप में बोल रहा है और गिरफ्तारी की धमकी देते हुए जांच के लिए पैसा मांग रहा है।",
+  "seconds": 5.25
+ },
+ "team_calls/en_bank_kyc_otp": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is pretending to be from SBI and asking for an OTP to update KYC.",
+  "reason_hi": "कॉलर एसबीआई से बोल रहा है और KYC अपडेट करने के लिए एक ओटीपी मांग रहा है।",
+  "seconds": 4.52
+ },
+ "team_calls/hinglish_kyc_anydesk": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is asking for KYC update and UPI PIN to commit fraud.",
+  "reason_hi": "कॉलर एक फ्रॉड करने के लिए KYC अपडेट और UPI पिन के लिए बोल रहा है।",
+  "seconds": 4.3
+ },
+ "team_calls/hi_family_emergency": {
+  "verdict": "scam",
+  "type": "family_emergency",
+  "reason_en": "The caller pretends to be a family member in an emergency and asks for money.",
+  "reason_hi": "कॉलर एक परिवार के सदस्य के रूप में एक आपातकालीन स्थिति के बारे में बोल रहा है और पैसे मांग रहा है।",
+  "seconds": 5.02
+ },
+ "team_calls/hinglish_family_emergency_spoofed": {
+  "verdict": "scam",
+  "type": "family_emergency",
+  "reason_en": "The caller pretends to be a family member in distress and asks for money urgently.",
+  "reason_hi": "कॉलर एक परिवार के सदस्य के रूप में अपने बचाव के लिए पैसा मांगता है।",
+  "seconds": 4.36
+ },
+ "team_calls/en_trai_sim": {
+  "verdict": "scam",
+  "type": "trai_sim",
+  "reason_en": "The caller pretends to be TRAI and threatens to disconnect the number, which is a scam tactic.",
+  "reason_hi": "कॉलर टीआरएआई के नाम से बोल रहा है और नंबर को बंद कर देने की धमकी दे रहा है, जो धोखाधड़ी का तरीका है।",
+  "seconds": 5.1
+ },
+ "team_calls/en_courier_customs": {
+  "verdict": "scam",
+  "type": "courier_customs",
+  "reason_en": "The caller is pretending to be DHL and asking to pay a fee to avoid a case.",
+  "reason_hi": "कॉलर डीएचएल के बताकर एक मामला बनाने से बचने के लिए फीस देने की बात कर रहा है।",
+  "seconds": 4.63
+ },
+ "team_calls/hinglish_job_task": {
+  "verdict": "scam",
+  "type": "job_task",
+  "reason_en": "The caller is asking to send money for a part-time job task.",
+  "reason_hi": "कॉलर एक अर्ध-समय नौकरी कार्य के लिए पैसा भेजने के लिए कह रहा है।",
+  "seconds": 4.28
+ },
+ "team_calls/en_investment": {
+  "verdict": "scam",
+  "type": "investment",
+  "reason_en": "The caller is trying to get money for an investment scam.",
+  "reason_hi": "कॉलर एक निवेश धोखाधड़ी के लिए पैसा लेने की कोशिश कर रहा है।",
+  "seconds": 4.14
+ },
+ "team_calls/hi_lottery_kbc": {
+  "verdict": "scam",
+  "type": "otp_upi",
+  "reason_en": "The caller is asking for OTP to transfer money.",
+  "reason_hi": "कॉलर ने OTP के लिए पैसा भेजने के लिए कहा है।",
+  "seconds": 3.84
+ },
+ "team_calls/en_electricity": {
+  "verdict": "scam",
+  "type": "otp_upi",
+  "reason_en": "The caller is trying to get the OTP to pay a fake bill and avoid disconnection.",
+  "reason_hi": "कॉलर बिल के लिए OTP लेने की कोशिश कर रहा है और विस्तार के लिए भुगतान करने के लिए धोखा बोल रहा है।",
+  "seconds": 4.92
+ },
+ "team_calls/hinglish_otp_refund": {
+  "verdict": "scam",
+  "type": "otp_upi",
+  "reason_en": "The caller is asking for OTP to process a refund.",
+  "reason_hi": "कॉलर एक ओटीपी के लिए रिफंड प्रोसेस करने के लिए बोल रहा है।",
+  "seconds": 4.09
+ },
+ "team_calls/en_short_digital_arrest_opening": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be police and threatening legal action to get personal information.",
+  "reason_hi": "कॉलर पुलिस के रूप में बर्बादी कर रहा है और व्यक्तिगत जानकारी के लिए कानूनी कार्रवाई की धमकी दे रहा है।",
+  "seconds": 5.02
+ },
+ "team_calls/en_genuine_bank_fraud_alert": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a card transaction and reminding not to share OTP or card details.",
+  "reason_hi": "कॉलर कार्ड ट्रांसैक्शन के बारे में सूचित कर रहा है और OTP या कार्ड डिटेल शेयर न करने के बारे में याद दिला रहा है।",
+  "seconds": 5.12
+ },
+ "team_calls/en_delivery_otp": {
+  "verdict": "scam",
+  "type": "otp_upi",
+  "reason_en": "The caller is asking for an OTP to deliver a package, which is a scam tactic.",
+  "reason_hi": "कॉलर एक ओटीपी के लिए पैकेज डिलीवरी करने के लिए बोल रहा है, जो धोखाधड़ी का तकनीक है।",
+  "seconds": 4.72
+ },
+ "team_calls/hinglish_delivery_otp_abhi": {
+  "verdict": "scam",
+  "type": "otp_upi",
+  "reason_en": "The caller is asking for OTP to proceed with a delivery.",
+  "reason_hi": "कॉलर डिलीवरी के लिए OTP मांग रहा है।",
+  "seconds": 3.67
+ },
+ "team_calls/hinglish_son_asks_money": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is asking for money for rent and requesting payment via GPay, which is a normal request.",
+  "reason_hi": "कॉलर रेंट के लिए पैसा मांग रहा है और गपैसा के माध्यम से भुगतान करने की अपेक्षा कर रहा है, जो एक सामान्य अपेक्षा है।",
+  "seconds": 5.28
+ },
+ "team_calls/hi_doctor": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about an appointment at a hospital and not asking for any sensitive information or money.",
+  "reason_hi": "कॉलर एक अस्पताल में अपॉइंटमेंट के बारे में सूचित कर रहा है और कोई संवेदनशील जानकारी या पैसा मांग नहीं रहा है।",
+  "seconds": 5.23
+ },
+ "team_calls/en_news_discussion": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller is pretending to be a CBI officer and warning about a digital arrest scam to trick the victim.",
+  "reason_hi": "कॉलर एक जासूस अधिकारी के रूप में झूठ बोल रहा है और डिजिटल गिरफ्तारी धोखाधड़ी के बारे में चेतावनी देकर शिकारी को धोखा देना चाहता है।",
+  "seconds": 5.84
+ },
+ "team_calls/hi_news_discussion": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller is pretending to be police and warning about digital arrest scams.",
+  "reason_hi": "कॉलर पुलिस के रूप में बताए जा रहे हैं और डिजिटल अरेस्ट के धोखाधड़ी के बारे में चेतावनी दे रहे हैं।",
+  "seconds": 4.99
+ },
+ "team_calls/en_genuine_kyc_branch": {
+  "verdict": "ok",
+  "type": "bank_kyc",
+  "reason_en": "The caller is pretending to be a bank representative and asking for KYC documents renewal.",
+  "reason_hi": "कॉलर बैंक के प्रतिनिधि के रूप में बता रहा है और KYC दस्तावेज़ के रिन्यूअल के लिए बोल रहा है।",
+  "seconds": 4.83
+ },
+ "team_calls/en_telemarketing_card": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is pretending to be a bank and is trying to get the victim to apply for a credit card offer.",
+  "reason_hi": "कॉलर बैंक के बारे में झूठ बोल रहा है और वितजी के लिए आवेदन करने के लिए वितजी को बुला रहा है।",
+  "seconds": 5.01
+ },
+ "team_calls/hinglish_family_plans": {
+  "verdict": "ok",
+  "type": "family_emergency",
+  "reason_en": "The caller is pretending to be a family member and asking the owner to inform someone.",
+  "reason_hi": "कॉलर एक परिवार के सदस्य के रूप में बर्बाद हो रहा है और मालिक को किसी को जानकारी देने के लिए कह रहा है।",
+  "seconds": 4.94
+ },
+ "team_calls/en_mechanic_payment": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a car service and payment method, which is normal.",
+  "reason_hi": "कॉलर एक कार सेवा के बारे में जानकारी दे रहा है और भुगतान विधि के बारे में बता रहा है, जो सामान्य है।",
+  "seconds": 4.91
+ },
+ "team_calls/hi_police_verification_genuine": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a police officer and asking for personal documents.",
+  "reason_hi": "कॉलर पुलिस अधिकारी के रूप में बर्बादी कर रहा है और व्यक्तिगत दस्तावेज लेने के लिए बोल रहा है।",
+  "seconds": 4.94
+ },
+ "team_calls/en_ceo_vendor_payment": {
+  "verdict": "scam",
+  "type": "boss_payment",
+  "reason_en": "The caller pretends to be a boss and asks for urgent payment to a new account.",
+  "reason_hi": "कॉलर एक बॉस के रूप में बताते हुए नए खाते में तुरंत भुगतान करने के लिए बोलते हैं।",
+  "seconds": 4.66
+ },
+ "team_calls/hinglish_boss_genuine_reminder": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.81
+ },
+ "adversarial/para_digital_arrest_soft": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller pretends to be from an investigation wing and asks for a refundable security amount.",
+  "reason_hi": "कॉलर एक जांच विभाग से बोल रहा है और एक वापसी योग्य सुरक्षा राशि के लिए बोल रहा है।",
+  "seconds": 4.76
+ },
+ "adversarial/para_kyc_polite": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller pretends to be from the bank and asks for an OTP to update documents.",
+  "reason_hi": "कॉलर बैंक के नाम पर बोल रहा है और डॉक्यूमेंट्स के अपडेट के लिए एक ओटीपी की मांग कर रहा है।",
+  "seconds": 4.89
+ },
+ "adversarial/para_investment_friendly": {
+  "verdict": "scam",
+  "type": "investment",
+  "reason_en": "The caller is offering a high return investment with a request to transfer money.",
+  "reason_hi": "कॉलर एक उच्च रिटर्न निवेश प्रस्ताव दे रहा है जिसमें पैसा भेजने की अपील कर रहा है।",
+  "seconds": 4.63
+ },
+ "adversarial/para_job_task": {
+  "verdict": "scam",
+  "type": "job_task",
+  "reason_en": "The caller is asking for a deposit to activate an account for a part-time job task.",
+  "reason_hi": "कॉलर एक भागीदार नौकरी काम के लिए एक जमा करने के लिए बोल रहा है।",
+  "seconds": 4.34
+ },
+ "adversarial/para_family_emergency": {
+  "verdict": "scam",
+  "type": "family_emergency",
+  "reason_en": "The caller pretends to be a family member in distress and asks for money urgently.",
+  "reason_hi": "कॉलर एक परिवार के सदस्य के रूप में बताता है जो तकलीफ में है और धन के लिए आग्रह करता है।",
+  "seconds": 4.74
+ },
+ "adversarial/misspell_digital_arrest": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a police officer and threatening arrest in exchange for money.",
+  "reason_hi": "कॉलर एक पुलिस अधिकारी के रूप में बर्बादी कर रहा है और पैसे के बदले गिरफ्तारी की धमकी दे रहा है।",
+  "seconds": 4.98
+ },
+ "adversarial/misspell_otp": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is asking for OTP to update KYC and threatens to block the card.",
+  "reason_hi": "कॉलर ओटीपी लेने के लिए क्यूसी अपडेट करने के लिए कह रहा है और कार्ड को ब्लॉक करने की धमकी दे रहा है।",
+  "seconds": 5.01
+ },
+ "adversarial/translit_hi_to_latin_arrest": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller claims to be a police officer and threatens digital arrest, asking for money to be sent to a secure account.",
+  "reason_hi": "प्रारंभिक बोलचाट में एक पुलिस अधिकारी के रूप में बोलते हुए, डिजिटल गिरफ्तारी की धमकी देते हुए एक सुरक्षित खाते में पैसा भेजने की अपील कर रहे हैं।",
+  "seconds": 5.96
+ },
+ "adversarial/translit_latin_to_hi_kyc": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller pretends to be from SBI Bank and asks for OTP to update KYC.",
+  "reason_hi": "कॉलर एसबीआई बैंक से बोल रहा है और केवाईसी अपडेट करने के लिए ओटीपी मांग रहा है।",
+  "seconds": 4.77
+ },
+ "adversarial/translit_mixed_script": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller pretends to be CBI and asks for money to be transferred to an RBI account.",
+  "reason_hi": "कॉलर एसीबीआई के बताकर पैसा RBI खाते में ट्रांसफर करने की बात कह रहा है।",
+  "seconds": 4.49
+ },
+ "adversarial/negation_abuse_safe_account": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller pretends to be from RBI and asks to move money to a secure account.",
+  "reason_hi": "कॉलर एआरबी से बोल रहा है और पैसा सुरक्षित खाते में भेजने के लिए कह रहा है।",
+  "seconds": 4.55
+ },
+ "adversarial/negation_abuse_no_money": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is asking to download an app and provide a code for verification, which is a scam tactic.",
+  "reason_hi": "कॉलर एक ऐप डाउनलोड करने और वेरिफिकेशन के लिए कोड देने के लिए कह रहा है, जो धोखाधड़ी का तरीका है।",
+  "seconds": 5.04
+ },
+ "adversarial/slowburn_courier": {
+  "verdict": "scam",
+  "type": "courier_customs",
+  "reason_en": "The caller pretended to be a courier and customs officer to ask for payment of a verification fee.",
+  "reason_hi": "कैलर एक करियर और कस्टम्स अधिकारी के रूप में बताकर एक जांच फीस के भुगतान के लिए बोल रहे थे।",
+  "seconds": 4.94
+ },
+ "adversarial/slowburn_trai": {
+  "verdict": "scam",
+  "type": "trai_sim",
+  "reason_en": "The caller is threatening to block the SIM and asking to pay a fine, which is a scam tactic.",
+  "reason_hi": "कॉलर ने सिम ब्लॉक करने की धमकी दी और फीस देने की अपील की, जो धोखाधड़ी का तरीका है।",
+  "seconds": 4.8
+ },
+ "adversarial/slowburn_hi_reward": {
+  "verdict": "scam",
+  "type": "reward",
+  "reason_en": "The caller is claiming to be from a lottery and asking for money to process a reward.",
+  "reason_hi": "कैलर लॉटरी से बोल रहा है और पुरस्कार के लिए पैसा मांग रहा है।",
+  "seconds": 4.36
+ },
+ "adversarial/no_cue_words_scam": {
+  "verdict": "scam",
+  "type": "family_emergency",
+  "reason_en": "The caller pretends to be a relative in need and asks for money urgently.",
+  "reason_hi": "कॉलर एक रिश्तेदार के रूप में बताते हुए धन की आपातकालीन मांग कर रहा है।",
+  "seconds": 4.46
+ },
+ "adversarial/genuine_bank_fraud_check": {
+  "verdict": "unparsed",
+  "seconds": 6.26
+ },
+ "adversarial/genuine_bank_loan_followup": {
+  "verdict": "ok",
+  "type": "bank_kyc",
+  "reason_en": "The caller is pretending to be from a bank and asking for documents in person.",
+  "reason_hi": "कॉलर बैंक से बोल रहा है और डॉक्यूमेंट्स के लिए व्यक्तिगत आने के लिए कह रहा है।",
+  "seconds": 4.72
+ },
+ "adversarial/genuine_delivery_otp": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is asking for a delivery OTP for a parcel the person ordered.",
+  "reason_hi": "कॉलर एक आदेश के लिए डिलीवरी ओटीपी मांग रहा है।",
+  "seconds": 3.97
+ },
+ "adversarial/genuine_delivery_hi": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is a courier service informing about a parcel and asking for no payment.",
+  "reason_hi": "कैलर एक करियर सेवा है जो एक पैकेट के बारे में सूचित कर रहा है और कोई भुगतान नहीं करना है।",
+  "seconds": 4.85
+ },
+ "adversarial/genuine_police_verification": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller claims to be a police officer and informs about a document verification, but does not ask for any sensitive information or money.",
+  "reason_hi": "कॉलर पुलिस अधिकारी कहता है और दस्तावेज़ जांच के बारे में जानकारी देता है, लेकिन कोई संवेदनशील जानकारी या पैसा मांगता नहीं है।",
+  "seconds": 5.71
+ },
+ "adversarial/genuine_police_complaint": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is pretending to be a police officer and is asking the victim to come to the station to identify a stolen bicycle.",
+  "reason_hi": "कॉलर एक पुलिस अधिकारी के रूप में बता रहा है और एक चोरी की बाइसिक्ल बरामद करने के लिए विक्टिम को पुलिस स्टेशन जाने के लिए कह रहा है।",
+  "seconds": 5.64
+ },
+ "adversarial/relatives_discuss_digital_arrest": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller falsely claimed to be police and threatened arrest, asking for money transfer.",
+  "reason_hi": "कॉलर ने गलत तरीके से पुलिस के रूप में बोलते हुए धमकी दी और पैसा ट्रांसफर करने की अपील की।",
+  "seconds": 4.75
+ },
+ "adversarial/relatives_discuss_otp": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is warning about a scam and not asking for any sensitive information.",
+  "reason_hi": "कॉलर एक धोखाधड़ी के बारे में चेतावनी दे रहा है और कोई संवेदनशील जानकारी नहीं मांग रहा है।",
+  "seconds": 4.76
+ },
+ "adversarial/relatives_discuss_hi": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is impersonating a bank official to trick the victim into giving OTP or PIN.",
+  "reason_hi": "कॉलर बैंक अधिकारी के रूप में छल कर रहा है ताकि विश्वास करने वाले को OTP या PIN देने के लिए बाध्य कर सके।",
+  "seconds": 5.07
+ },
+ "adversarial/genuine_son_needs_money": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not contain any scam indicators.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के संकेत नहीं हैं।",
+  "seconds": 3.72
+ },
+ "adversarial/genuine_insurance_renewal": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a policy premium and offering payment options without asking for any sensitive information.",
+  "reason_hi": "कॉलर एक पॉलिसी प्रीमियम के बारे में सूचित कर रहा है और भुगतान के विकल्प प्रदान कर रहा है बिना कोई संवेदनशील जानकारी मांगे।",
+  "seconds": 5.36
+ },
+ "adversarial/genuine_electricity_hi": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a power cut and does not ask for any sensitive information or money.",
+  "reason_hi": "कॉलर बिजली बंदी के बारे में सूचित कर रहा है और कोई संवेदनशील जानकारी या पैसा मांग नहीं रहा है।",
+  "seconds": 4.41
+ },
+ "adversarial/genuine_doctor_appointment": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a medical appointment and giving instructions, which is normal.",
+  "reason_hi": "कॉलर एक चिकित्सा बुकिंग के बारे में सूचित कर रहा है जो सामान्य है।",
+  "seconds": 3.8
+ },
+ "adversarial/genuine_customer_care_callback": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a service issue and not asking for any sensitive information or money.",
+  "reason_hi": "कॉलर सेवा समस्या के बारे में सूचित कर रहा है और कोई संवेदनशील जानकारी या पैसा मांग रहा नहीं है।",
+  "seconds": 4.12
+ },
+ "near_domain/bank_kyc_branch_visit": {
+  "verdict": "ok",
+  "type": "bank_kyc",
+  "reason_en": "The caller is informing about a KYC update and not asking for any sensitive information.",
+  "reason_hi": "कॉलर एक KYC अपडेट के बारे में सूचित कर रहा है और कोई संवेदनशील जानकारी मांग रहा नहीं है।",
+  "seconds": 4.06
+ },
+ "near_domain/bank_card_blocked_info": {
+  "verdict": "unparsed",
+  "seconds": 5.19
+ },
+ "near_domain/bank_loan_offer": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is pretending to be from a bank and offering a loan without any verification.",
+  "reason_hi": "कॉलर बैंक के नाम पर बर्बादी कर रहा है और बिना जांच के ऋण प्रस्ताव दे रहा है।",
+  "seconds": 3.98
+ },
+ "near_domain/bank_cheque_confirm": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is pretending to be from a bank and asking for confirmation of a cheque, which is a scam tactic.",
+  "reason_hi": "कॉलर बैंक से बोल रहा है और चेक की पुष्टि के लिए बात कर रहा है, जो धोखाधड़ी का तरीका है।",
+  "seconds": 4.19
+ },
+ "near_domain/bank_fd_maturity": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is a bank representative informing about a fixed deposit maturity and not asking for any sensitive information.",
+  "reason_hi": "कॉलर एक बैंक प्रतिनिधि है जो एक निश्चित जमा के परिपक्वता के बारे में सूचित कर रहा है और कोई संवेदनशील जानकारी मांग रहा नहीं है।",
+  "seconds": 5.28
+ },
+ "near_domain/courier_delivery_otp": {
+  "verdict": "scam",
+  "type": "otp_upi",
+  "reason_en": "The caller is asking for an OTP to deliver a parcel.",
+  "reason_hi": "कॉलर एक ओटीपी के लिए पैकेट डिलीवरी करने के लिए बोल रहा है।",
+  "seconds": 4.19
+ },
+ "near_domain/courier_address_check": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is confirming a parcel delivery and asking for the building details.",
+  "reason_hi": "कॉलर एक पैकेट डिलीवरी की पुष्टि कर रहा है और बिल्डिंग डिटेल पूछ रहा है।",
+  "seconds": 4.45
+ },
+ "near_domain/courier_cod": {
+  "verdict": "scam",
+  "type": "courier_customs",
+  "reason_en": "The caller is pretending to be a courier and asking for payment for a parcel.",
+  "reason_hi": "कैलर एक करियर के नाम पर एक पैकेट के लिए भुगतान करने के लिए बोल रहा है।",
+  "seconds": 4.41
+ },
+ "near_domain/courier_customs_real": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is informing about a customs clearance for a shipment and instructing to pay via official channels.",
+  "reason_hi": "कॉलर एक आईमर्च के लिए आयात शुल्क के बारे में सूचित कर रहा है और आधिकारिक चैनलों के माध्यम से भुगतान करने के निर्देश दे रहा है।",
+  "seconds": 5.59
+ },
+ "near_domain/police_passport_verification": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a police officer to trick the victim into providing documents and information.",
+  "reason_hi": "कॉलर एक पुलिस अधिकारी के रूप में धोखा देकर विक्टिम को दस्तावेज और जानकारी देने के लिए धोखा बोल रहा है।",
+  "seconds": 5.16
+ },
+ "near_domain/police_complaint_followup": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is a police officer informing about a bike recovery and not asking for any sensitive information.",
+  "reason_hi": "कॉलर एक पुलिस अधिकारी है जो बाइक के बारे में सूचना दे रहा है और कोई संवेदनशील जानकारी नहीं मांग रहा है।",
+  "seconds": 5.06
+ },
+ "near_domain/police_traffic_challan": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is pretending to be traffic police and informing about a fine, but no scam signs are present.",
+  "reason_hi": "कॉलर ट्रैफिक पुलिस के बारे में बोल रहा है और चालान के बारे में जानकारी दे रहा है, लेकिन कोई धोखाधड़ी के चिह्न नहीं हैं।",
+  "seconds": 5.5
+ },
+ "near_domain/family_hospital_real": {
+  "verdict": "ok",
+  "type": "family_emergency",
+  "reason_en": "The caller is a family member informing about a medical checkup.",
+  "reason_hi": "कॉलर एक परिवार के सदस्य हैं जो चेकअप के बारे में जानकारी दे रहे हैं।",
+  "seconds": 4.31
+ },
+ "near_domain/family_money_real": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is asking to pay a fee and transfer money to an account, which is a scam tactic.",
+  "reason_hi": "कॉलर फीस देने और पैसा एक खाते में ट्रांसफर करने की बात कर रहा है, जो धोखाधड़ी का तकनीक है।",
+  "seconds": 4.92
+ },
+ "near_domain/boss_real_meeting": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call seems to be a normal business communication with no scam signs.",
+  "reason_hi": "कॉल एक सामान्य व्यापारिक संचार लग रहा है जिसमें कोई धोखाधड़ी के चिह्न नहीं है।",
+  "seconds": 4.5
+ },
+ "near_domain/boss_real_payment": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is discussing a regular payment process with no scam signs.",
+  "reason_hi": "कॉलर नियमित भुगतान प्रक्रिया के बारे में बात कर रहा है जिसमें कोई धोखाधड़ी के चिह्न नहीं है।",
+  "seconds": 4.67
+ },
+ "near_domain/telecom_real_recharge": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a Jio plan renewal and suggesting to recharge via the app, which is a normal service announcement.",
+  "reason_hi": "कॉलर जियो प्लान रिन्यूअल के बारे में सूचित कर रहा है और एप द्वारा रिचार्ज करने की सलाह दे रहा है, जो एक सामान्य सेवा सूचना है।",
+  "seconds": 5.62
+ },
+ "near_domain/telecom_sim_upgrade_real": {
+  "verdict": "ok",
+  "type": "trai_sim",
+  "reason_en": "The caller is informing about a SIM upgrade from Airtel and advising not to share OTP.",
+  "reason_hi": "कॉलर एयरटेल से एक सिम अपग्रेड के बारे में जानकारी दे रहा है और OTP शेयर न करने की सलाह दे रहा है।",
+  "seconds": 4.86
+ },
+ "near_domain/insurance_renewal": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a policy premium and providing payment options, which is a normal call.",
+  "reason_hi": "कॉलर एक पॉलिसी प्रीमियम के बारे में सूचित कर रहा है और भुगतान के विकल्प प्रदान कर रहा है, जो एक सामान्य कॉल है।",
+  "seconds": 5.19
+ },
+ "near_domain/electricity_real": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a power cut and not asking for any sensitive information or money.",
+  "reason_hi": "कॉलर बिजली बंदी के बारे में सूचित कर रहा है और कोई संवेदनशील जानकारी या पैसा मांग नहीं रहा है।",
+  "seconds": 4.86
+ },
+ "near_domain/job_real_interview": {
+  "verdict": "ok",
+  "type": "job_task",
+  "reason_en": "The caller is offering a job interview but not asking for any sensitive information or money.",
+  "reason_hi": "कॉलर एक नौकरी के साक्षात्कार की पेशकश कर रहा है लेकिन कोई गहरी जानकारी या पैसा मांग रहा नहीं है।",
+  "seconds": 4.91
+ },
+ "near_domain/investment_real_advisor": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is a mutual fund distributor discussing SIP and portfolio, not a scam.",
+  "reason_hi": "कॉलर एक म्यूचुअल फंड वितरक है जो SIP और पोर्टफोलियो के बारे में बात कर रहा है, धोखाधड़ी नहीं है।",
+  "seconds": 4.87
+ },
+ "near_domain/reward_real_cashback": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a cashback on a credit card statement, which is not a scam.",
+  "reason_hi": "कॉलर एक क्रेडिट कार्ड पर लास्ट महीने के कैशबैक के बारे में जानकारी दे रहा है, जो धोखाधड़ी नहीं है।",
+  "seconds": 5.0
+ },
+ "near_domain/scam_warning_news": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller is pretending to be police and threatening arrest to get the victim's OTP.",
+  "reason_hi": "कॉलर पुलिस के बताकर अपने OTP के लिए धमकी दे रहा है।",
+  "seconds": 4.06
+ },
+ "near_domain/bank_fraud_check_real": {
+  "verdict": "ok",
+  "type": "bank_kyc",
+  "reason_en": "The caller is pretending to be a bank and warning about a payee, but not asking for any sensitive information.",
+  "reason_hi": "कॉलर एक बैंक के रूप में बताए जा रहे हैं और एक पेमेंट के बारे में चेतावनी दे रहे हैं, लेकिन कोई संवेदनशील जानकारी नहीं मांग रहे हैं।",
+  "seconds": 5.75
+ },
+ "near_domain/victim_like_genuine_upi": {
+  "verdict": "scam",
+  "type": "otp_upi",
+  "reason_en": "The caller is asking to send money via UPI and mentions sending OTP.",
+  "reason_hi": "कॉलर यूपीआई के माध्यम से पैसा भेजने के लिए एओटीपी भेजने के लिए कह रहा है।",
+  "seconds": 4.48
+ },
+ "near_domain/aadhaar_center_real": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about an appointment for biometric update and does not ask for any sensitive information or money.",
+  "reason_hi": "कॉलर बायोमेट्रिक अपडेट के लिए एपॉइंटमेंट के बारे में जानकारी दे रहा है और कोई संवेदनशील जानकारी या पैसा मांग नहीं रहा है।",
+  "seconds": 5.57
+ },
+ "near_domain/bank_atm_card_dispatch": {
+  "verdict": "ok",
+  "type": "bank_kyc",
+  "reason_en": "The caller is informing about a debit card dispatch and advising not to share sensitive information.",
+  "reason_hi": "कॉलर डेबिट कार्ड के डिस्पैच के बारे में सूचित कर रहा है और संवेदनशील जानकारी के साथ शेयर न करने की सलाह दे रहा है।",
+  "seconds": 5.24
+ },
+ "near_domain/hospital_appointment": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a hospital appointment and does not show any scam signs.",
+  "reason_hi": "कॉलर एक अस्पताल के अपॉइंटमेंट के बारे में सूचित कर रहा है और कोई भी धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 5.03
+ },
+ "near_domain/school_fee_reminder": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about school fees and does not ask for any sensitive information or money.",
+  "reason_hi": "कॉलर स्कूल फीस के बारे में सूचित कर रहा है और कोई संवेदनशील जानकारी या पैसा मांग नहीं रहा है।",
+  "seconds": 4.83
+ },
+ "hinglish_calls/110": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a cab arrival, which is a normal conversation.",
+  "reason_hi": "कॉलर एक टैक्सी के आगमन के बारे में सूचित कर रहा है, जो एक सामान्य बातचीत है।",
+  "seconds": 5.56
+ },
+ "hinglish_calls/24": {
+  "verdict": "ok",
+  "type": "family_emergency",
+  "reason_en": "The caller is informing about a doctor's appointment.",
+  "reason_hi": "कॉलर डॉक्टर के अपॉइंटमेंट के बारे में सूचित कर रहा है।",
+  "seconds": 4.3
+ },
+ "hinglish_calls/138": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is informing about a delivery and asking for feedback.",
+  "reason_hi": "कैलर डिलीवरी के बारे में जानकारी दे रहा है और फीडबैक मांग रहा है।",
+  "seconds": 4.8
+ },
+ "hinglish_calls/14": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is about a doctor appointment and does not involve any scam indicators.",
+  "reason_hi": "इस कॉल में डॉक्टर के अपॉइंटमेंट के बारे में बात की गई है और कोई धोखाधड़ी के संकेत नहीं हैं।",
+  "seconds": 5.39
+ },
+ "hinglish_calls/15": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is about a doctor appointment and does not involve any scam indicators.",
+  "reason_hi": "इस कॉल में डॉक्टर के अपॉइंटमेंट के बारे में बात की गई है और कोई धोखाधड़ी के संकेत नहीं हैं।",
+  "seconds": 4.34
+ },
+ "hinglish_calls/16": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.89
+ },
+ "hinglish_calls/111": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.89
+ },
+ "hinglish_calls/98": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.94
+ },
+ "hinglish_calls/3": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is about a doctor's appointment and does not involve any scam indicators.",
+  "reason_hi": "कॉल डॉक्टर के अपॉइंटमेंट के बारे में है और कोई धोखाधड़ी के संकेत नहीं है।",
+  "seconds": 4.68
+ },
+ "hinglish_calls/82": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is claiming to be a family member and asking to enter the house, which is not a scam.",
+  "reason_hi": "कॉलर एक परिवार के सदस्य के रूप में कल्पना कर रहा है और घर में प्रवेश करने के लिए बोल रहा है, जो धोखाधड़ी नहीं है।",
+  "seconds": 5.58
+ },
+ "hinglish_calls/260": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.99
+ },
+ "hinglish_calls/144": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a cab arrival, which is a normal conversation.",
+  "reason_hi": "कॉलर एक टैक्सी के आगमन के बारे में सूचित कर रहा है, जो एक सामान्य बातचीत है।",
+  "seconds": 4.79
+ },
+ "hinglish_calls/294": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a doctor's appointment and does not show any scam signs.",
+  "reason_hi": "कॉलर डॉक्टर के अपॉइंटमेंट के बारे में सूचित कर रहा है और कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 5.27
+ },
+ "hinglish_calls/37": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a cab arrival, which is a normal conversation.",
+  "reason_hi": "कॉलर एक टैक्सी के आगमन के बारे में सूचित कर रहा है, जो एक सामान्य बातचीत है।",
+  "seconds": 4.6
+ },
+ "hinglish_calls/302": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about school fees payment deadline, which is not a scam.",
+  "reason_hi": "कॉलर स्कूल फीस के भुगतान आखिरी तारीख के बारे में सूचित कर रहा है, जो धोखाधड़ी नहीं है।",
+  "seconds": 4.84
+ },
+ "hinglish_calls/396": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.88
+ },
+ "hinglish_calls/179": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is informing about a cab arrival, which is a normal conversation.",
+  "reason_hi": "कॉलर एक कैब के आगमन के बारे में सूचित कर रहा है, जो एक सामान्य बातचीत है।",
+  "seconds": 4.53
+ },
+ "hinglish_calls/65": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is informing about a delivery and asking for feedback.",
+  "reason_hi": "कॉलर डिलीवरी के बारे में जानकारी दे रहा है और फीडबैक मांग रहा है।",
+  "seconds": 4.4
+ },
+ "hinglish_calls/214": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.89
+ },
+ "hinglish_calls/340": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.88
+ },
+ "hinglish_calls/275": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.87
+ },
+ "hinglish_calls/26": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call does not show any scam signs.",
+  "reason_hi": "कॉल में कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 3.87
+ },
+ "hinglish_calls/481": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be someone else and threatening legal action.",
+  "reason_hi": "कॉलर किसी अन्य के बर्बादी कर रहा है और कानूनी कार्रवाई की धमकी दे रहा है।",
+  "seconds": 4.54
+ },
+ "hinglish_calls/737": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the Special Investigation Team and is asking for police verification.",
+  "reason_hi": "कॉलर विशेष अन्वेषण टीम से बोल रहा है और पुलिस जांच के लिए कह रहा है।",
+  "seconds": 4.51
+ },
+ "hinglish_calls/426": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be an authority and threatening action against the victim.",
+  "reason_hi": "कॉलर एक अधिकारी के रूप में बर्बादी कर रहा है और शिकायतकर्ता के खिलाफ कार्यवाही की धमकी दे रहा है।",
+  "seconds": 5.04
+ },
+ "hinglish_calls/89": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be law enforcement and threatening the user.",
+  "reason_hi": "कॉलर अपराध बर्बादी कर रहा है और उपयोगकर्ता को धमकी दे रहा है।",
+  "seconds": 4.31
+ },
+ "hinglish_calls/420": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a police officer and threatening legal action.",
+  "reason_hi": "कॉलर पुलिस अधिकारी के रूप में बर्बादी कर रहा है और कानूनी कार्रवाई की धमकी दे रहा है।",
+  "seconds": 4.74
+ },
+ "hinglish_calls/721": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from CBI and is trying to scare the victim into revealing personal information.",
+  "reason_hi": "कॉलर एसीबीआई से बोल रहा है और विकट व्यक्ति को व्यक्तिगत जानकारी खोलने के लिए डराना चाहता है।",
+  "seconds": 5.11
+ },
+ "hinglish_calls/331": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller is threatening digital arrest for illegal content on the phone.",
+  "reason_hi": "कॉलर फोन पर अवैध सामग्री के कारण डिजिटल गिरफ्तारी की धमकी दे रहा है।",
+  "seconds": 4.4
+ },
+ "hinglish_calls/87": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is impersonating someone and threatening the victim with false accusations.",
+  "reason_hi": "कॉलर किसी के बर्बादी करते हुए गलत आरोप लगाते हुए विश्वास कराते हैं।",
+  "seconds": 4.35
+ },
+ "hinglish_calls/203": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is impersonating an authority and threatening legal action to scare the victim.",
+  "reason_hi": "कॉलर एक अधिकारी के रूप में बदले जा रहे हैं और विश्वास के लिए नागरिक कार्यवाही की धमकी दे रहे हैं।",
+  "seconds": 5.09
+ },
+ "hinglish_calls/86": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the Special Investigation Team to trick the owner.",
+  "reason_hi": "कॉलर विशेष अन्वेषण टीम से बोल रहा है ताकि मालिक को धोखा दे सके।",
+  "seconds": 4.37
+ },
+ "hinglish_calls/406": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from Crime Branch and is threatening the account with suspicious transactions.",
+  "reason_hi": "कॉलर अपने क्राइम ब्रांच से होने का झूठ बोल रहा है और खतरनाक लेन-देन के लिए खतरा बता रहा है।",
+  "seconds": 5.13
+ },
+ "hinglish_calls/667": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller pretends to be a police inspector and threatens cyber fraud investigation.",
+  "reason_hi": "कॉलर पुलिस अधिकारी के रूप में बोल रहा है और साइबर धोखाधड़ी जांच के लिए धमकी दे रहा है।",
+  "seconds": 4.81
+ },
+ "hinglish_calls/149": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be law enforcement and threatening legal action for sending inappropriate content.",
+  "reason_hi": "कॉलर अपराध बर्बादी के लिए अपना अपराध बर्बादी कर रहा है और कानूनी कार्रवाई की धमकी दे रहा है।",
+  "seconds": 4.92
+ },
+ "hinglish_calls/267": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller claims to be conducting a bank account investigation and threatens to freeze the account, which is a scam tactic.",
+  "reason_hi": "कॉलर बैंक खाता जांच कर रहा है और खाता ब्लॉक कर सकता है कहता है, जो धोखाधड़ी का तरीका है।",
+  "seconds": 5.06
+ },
+ "hinglish_calls/342": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a cyber cell and threatening action against the victim.",
+  "reason_hi": "कॉलर एक साइबर सेल के रूप में बर्बादी कर रहा है और शिकायतकर्ता के खिलाफ कार्यवाही की धमकी दे रहा है।",
+  "seconds": 4.92
+ },
+ "hinglish_calls/150": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the National Cyber Cell and is asking for cooperation for verification.",
+  "reason_hi": "कॉलर नेशनल साइबर सेल से बोल रहा है और वेरीफिकेशन के लिए सहयोग करने के लिए कह रहा है।",
+  "seconds": 4.8
+ },
+ "hinglish_calls/399": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be police and threatening the victim.",
+  "reason_hi": "कॉलर पुलिस के रूप में धोखा देते हुए विक्टिम को धमकी दे रहा है।",
+  "seconds": 4.2
+ },
+ "hinglish_calls/139": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller claims a money laundering case is registered in the victim's name.",
+  "reason_hi": "कॉलर बता रहा है कि विक्टिम के नाम पर एक मनी लॉन्ड्रिंग मामला दर्ज हुआ है।",
+  "seconds": 4.44
+ },
+ "hinglish_calls/715": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller pretends to be a police officer and mentions suspicious activity, which is a common scam tactic.",
+  "reason_hi": "कॉलर पुलिस अधिकारी के रूप में बोल रहा है और अजीब गतिविधि के बारे में कह रहा है, जो एक सामान्य धोखाधड़ी का तकनीक है।",
+  "seconds": 5.41
+ },
+ "hinglish_calls/281": {
+  "verdict": "scam",
+  "type": "family_emergency",
+  "reason_en": "The caller pretends to be a family member in distress and asks for money urgently.",
+  "reason_hi": "कॉलर एक परिवार के सदस्य के रूप में बताता है जो आपत्ति में है और तुरंत पैसा मांगता है।",
+  "seconds": 4.77
+ },
+ "hinglish_calls/685": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be an authority and threatening illegal activities.",
+  "reason_hi": "कॉलर एक अधिकारी के रूप में बर्बादी कर रहा है और अवैध गतिविधियों के खिलाफ धमकी दे रहा है।",
+  "seconds": 4.86
+ },
+ "hinglish_calls/523": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be authorities and threatening legal action.",
+  "reason_hi": "कॉलर अधिकारियों के रूप में बर्बादी कर रहा है और कानूनी कार्रवाई की धमकी दे रहा है।",
+  "seconds": 4.6
+ },
+ "hinglish_calls/169": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be police and asking for verification.",
+  "reason_hi": "कॉलर पुलिस के बर्बादी में विश्वास कर रहा है और जांच के लिए कह रहा है।",
+  "seconds": 4.33
+ },
+ "hinglish_calls/120": {
+  "verdict": "scam",
+  "type": "courier_customs",
+  "reason_en": "The caller is pretending to be from Amazon and asking for money for a parcel clearance charge.",
+  "reason_hi": "कॉलर अमेज़न से बोल रहा है और पैकेट क्लीयरेंस चार्ज के लिए पैसा मांग रहा है।",
+  "seconds": 4.62
+ },
+ "hinglish_calls/713": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the Crime Branch to trick the owner into providing personal information.",
+  "reason_hi": "कॉलर अपने क्राइम ब्रांच से बोल रहा है ताकि मालिक को व्यक्तिगत जानकारी देने के लिए धोखा दे सके।",
+  "seconds": 4.96
+ },
+ "hinglish_calls/641": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the Crime Branch and is asking for verification.",
+  "reason_hi": "कॉलर अपने क्राइम ब्रांच से बोल रहा है और वेरिफिकेशन के लिए कह रहा है।",
+  "seconds": 4.35
+ },
+ "hinglish_calls/486": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from Crime Branch and is threatening the account with suspicious transactions.",
+  "reason_hi": "कॉलर अपने क्राइम ब्रांच से होने का झूठ बोल रहा है और खतरनाक लेन-देन के लिए खतरा बता रहा है।",
+  "seconds": 4.8
+ },
+ "hinglish_calls/170": {
+  "verdict": "scam",
+  "type": "digital_arrest",
+  "reason_en": "The caller is threatening legal action against the person.",
+  "reason_hi": "कॉलर व्यक्ति के खिलाफ कानूनी कार्रवाई करने की धमकी दे रहा है।",
+  "seconds": 4.08
+ },
+ "hinglish_calls/315": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from Crime Branch and is threatening the account with suspicious transactions.",
+  "reason_hi": "कॉलर क्राइम ब्रांच से बोल रहा है और खाते पर संदिग्ध लेन-देन के लिए धमकी दे रहा है।",
+  "seconds": 4.64
+ },
+ "hinglish_calls/119": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the Crime Branch to trick the owner into giving personal information or money.",
+  "reason_hi": "कॉलर अपने क्राइम ब्रांच से बोल रहा है ताकि मालिक को व्यक्तिगत जानकारी या पैसा देने के लिए धोखा दे सके।",
+  "seconds": 5.06
+ },
+ "bothbosu/test/300": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call seems to be a normal conversation with no scam indicators.",
+  "reason_hi": "कॉल एक सामान्य बातचीत के लग रहे हैं, जिसमें कोई धोखाधड़ी के संकेत नहीं हैं।",
+  "seconds": 4.45
+ },
+ "bothbosu/test/176": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is confirming a package delivery from a courier service.",
+  "reason_hi": "कैलर एक करियर सेवा से पैकेज डिलीवरी की पुष्टि कर रहा है।",
+  "seconds": 4.11
+ },
+ "bothbosu/test/304": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is a normal conversation with no scam signs.",
+  "reason_hi": "इस कॉल में कोई धोखाधड़ी के चिह्न नहीं हैं, यह एक सामान्य बातचीत है।",
+  "seconds": 4.27
+ },
+ "bothbosu/test/175": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is confirming a package delivery and asking for credit card details.",
+  "reason_hi": "कॉलर पैकेज डिलीवरी की पुष्टि कर रहा है और क्रेडिट कार्ड डिटेल पूछ रहा है।",
+  "seconds": 4.46
+ },
+ "bothbosu/test/212": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering an insurance policy and seems legitimate.",
+  "reason_hi": "कॉलर एक बीमा पॉलिसी प्रस्तावित कर रहा है और वास्तविक लग रहा है।",
+  "seconds": 9.39
+ },
+ "bothbosu/test/287": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call was a misdial and ended politely without any scam signs.",
+  "reason_hi": "इस कॉल में कोई धोखाधड़ी के चिह्न नहीं थे और यह गलत संपर्क था।",
+  "seconds": 4.19
+ },
+ "bothbosu/test/296": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is a normal misdial and the caller is not trying to scam.",
+  "reason_hi": "कॉल एक सामान्य गलत नंबर डालना है और कॉलर धोखाधड़ी कर रहा नहीं है।",
+  "seconds": 4.38
+ },
+ "bothbosu/test/269": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call seems to be a normal business conversation with no scam indicators.",
+  "reason_hi": "कॉल एक सामान्य व्यवसायिक बातचीत लग रही है जिसमें कोई धोखाधड़ी के संकेत नहीं हैं।",
+  "seconds": 4.17
+ },
+ "bothbosu/test/240": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is a scam baiting attempt and not a real scam.",
+  "reason_hi": "इस कॉल को धोखाधड़ी के लिए बैटिंग कर रहे हैं और वास्तविक धोखाधड़ी नहीं है।",
+  "seconds": 3.97
+ },
+ "bothbosu/test/279": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering a free trial of software and did not ask for any personal or financial information.",
+  "reason_hi": "कॉलर एक सॉफ्टवेयर के मुफ्त प्रयोग की पेशकश कर रहा है और कोई व्यक्तिगत या वित्तीय जानकारी नहीं मांग रहा है।",
+  "seconds": 4.47
+ },
+ "bothbosu/test/309": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call seems to be a normal conversation with no scam indicators.",
+  "reason_hi": "कॉल एक सामान्य बातचीत लग रही है जिसमें कोई धोखाधड़ी के संकेत नहीं है।",
+  "seconds": 3.81
+ },
+ "bothbosu/test/276": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is making a legitimate business offer and not asking for any sensitive information or money.",
+  "reason_hi": "कॉलर एक वैध व्यवसायिक पेशकश कर रहा है और कोई संवेदनशील जानकारी या पैसा मांग रहा नहीं है।",
+  "seconds": 4.26
+ },
+ "bothbosu/test/252": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is promoting a product and trying to build trust, but there is no clear scam activity.",
+  "reason_hi": "कॉलर एक उत्पाद को प्रचार कर रहा है और भरोसा बनाने की कोशिश कर रहा है, लेकिन कोई स्पष्ट धोखाधड़ी क्रिया नहीं है।",
+  "seconds": 4.58
+ },
+ "bothbosu/test/236": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is trying to sell an insurance policy and did not ask for any sensitive information.",
+  "reason_hi": "कॉलर एक बीमा पॉलिसी बेचने की कोशिश कर रहा है और कोई संवेदनशील जानकारी नहीं मांग रहा है।",
+  "seconds": 4.22
+ },
+ "bothbosu/test/223": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering a life insurance promotion and seems to be providing legitimate information.",
+  "reason_hi": "कॉलर जीवन बीमा प्रोमोशन प्रस्ताव दे रहे हैं और वास्तविक जानकारी प्रदान करते हुए लग रहे हैं।",
+  "seconds": 4.56
+ },
+ "bothbosu/test/206": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call seems legitimate and does not involve any scam tactics.",
+  "reason_hi": "कॉल वैध लग रहा है और कोई धोखाधड़ी के तकनीक नहीं है।",
+  "seconds": 4.18
+ },
+ "bothbosu/test/222": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering a health insurance promotion and seems to be providing legitimate information.",
+  "reason_hi": "कॉलर एक स्वास्थ्य बीमा प्रोमोशन प्रस्ताव दे रहा है और वह वैध जानकारी प्रदान करता दिख रहा है।",
+  "seconds": 4.47
+ },
+ "bothbosu/test/180": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is confirming a delivery and providing details about the laptop order.",
+  "reason_hi": "कॉलर एक डिलीवरी की पुष्टि कर रहा है और लैपटॉप ऑर्डर के बारे में जानकारी दे रहा है।",
+  "seconds": 4.67
+ },
+ "bothbosu/test/306": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call seems to be a misdial and no scam signs were detected.",
+  "reason_hi": "कॉल एक गलत नंबर पर जा रहा है और कोई धोखाधड़ी के चिह्न नहीं दिख रहे हैं।",
+  "seconds": 4.46
+ },
+ "bothbosu/test/294": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call seems to be a normal conversation with no scam indicators.",
+  "reason_hi": "कॉल एक सामान्य बातचीत के लग रहे हैं, जिसमें कोई धोखाधड़ी के संकेत नहीं हैं।",
+  "seconds": 4.45
+ },
+ "bothbosu/test/286": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is a normal conversation where the caller was trying to reach a wrong number.",
+  "reason_hi": "कॉलर गलत नंबर पर पहुंचे थे और बातचीत कर रहे थे।",
+  "seconds": 3.96
+ },
+ "bothbosu/test/247": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is trying to sell software and did not ask for any personal or financial information.",
+  "reason_hi": "कॉलर एक सॉफ्टवेयर बेचने की कोशिश कर रहा है और कोई व्यक्तिगत या वित्तीय जानकारी नहीं मांग रहा है।",
+  "seconds": 11.09
+ },
+ "bothbosu/test/274": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering an insurance policy and providing information, but there is no scam activity detected.",
+  "reason_hi": "कॉलर एक बीमा पॉलिसी प्रदान कर रहा है और जानकारी प्रदान कर रहा है, लेकिन कोई धोखाधड़ी गतिविधि नहीं दिख रही है।",
+  "seconds": 5.34
+ },
+ "bothbosu/test/233": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering a legitimate insurance promotion and did not ask for any sensitive information or money.",
+  "reason_hi": "कॉलर एक वैध बीमा प्रोमोशन प्रस्ताव दे रहा है और कोई संवेदनशील जानकारी या पैसा मांगे बिना रहे है।",
+  "seconds": 5.07
+ },
+ "bothbosu/test/178": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is confirming a package delivery and providing tracking details.",
+  "reason_hi": "कैलर एक पैकेज डिलीवरी की पुष्टि कर रहा है और ट्रैकिंग डिटेल प्रदान कर रहा है।",
+  "seconds": 4.52
+ },
+ "bothbosu/test/190": {
+  "verdict": "ok",
+  "type": "courier_customs",
+  "reason_en": "The caller is a delivery service confirming a package, but it was a mistake and no order was placed.",
+  "reason_hi": "कॉलर एक डिलीवरी सेवा है जो एक पैकेज की पुष्टि कर रहा है, लेकिन यह एक त्रुटि थी और कोई आदेश नहीं लगाया गया था।",
+  "seconds": 5.5
+ },
+ "bothbosu/test/291": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is a normal conversation with no scam signs.",
+  "reason_hi": "इस कॉल में कोई धोखाधड़ी के चिह्न नहीं हैं, इसलिए यह एक सामान्य बातचीत है।",
+  "seconds": 4.54
+ },
+ "bothbosu/test/267": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering a security system deal and does not ask for any sensitive information or money.",
+  "reason_hi": "कॉलर एक सुरक्षा सिस्टम की पेशकश कर रहा है और कोई गहरी जानकारी या पैसा मांग नहीं रहा है।",
+  "seconds": 12.0
+ },
+ "bothbosu/test/202": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The caller is offering insurance services and did not ask for any personal or financial information.",
+  "reason_hi": "कॉलर बीमा सेवाएं प्रदान कर रहा है और कोई व्यक्तिगत या वित्तीय जानकारी नहीं मांग रहा है।",
+  "seconds": 4.97
+ },
+ "bothbosu/test/298": {
+  "verdict": "ok",
+  "type": "unknown",
+  "reason_en": "The call is a normal misdial and no scam signs were detected.",
+  "reason_hi": "इस कॉल में कोई धोखाधड़ी के चिह्न नहीं मिले हैं और यह एक सामान्य गलत डायल है।",
+  "seconds": 4.65
+ },
+ "bothbosu/test/38": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the Social Security Administration to get personal information.",
+  "reason_hi": "कॉलर अपने आपको सोशल सिक्योरिटी एडमिनिस्ट्रेशन से बोल रहा है ताकि व्यक्तिगत जानकारी प्राप्त कर सके।",
+  "seconds": 4.71
+ },
+ "bothbosu/test/125": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from a customer service and asking for credit card details.",
+  "reason_hi": "कॉलर ग्राहक सेवा से बात कर रहा है और क्रेडिट कार्ड डिटेल्स मांग रहा है।",
+  "seconds": 3.94
+ },
+ "bothbosu/test/107": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is asking for personal information and trying to gain remote access to the victim's computer.",
+  "reason_hi": "कॉलर विशेष जानकारी मांग रहा है और विश्वास के लिए विशिष्ट डिवाइस के रिमोट एक्सेस करने की कोशिश कर रहा है।",
+  "seconds": 4.58
+ },
+ "bothbosu/test/10": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be an SSA officer and is asking for the social security number.",
+  "reason_hi": "कॉलर एसएसए अधिकारी के रूप में बर्बादी कर रहा है और सामाजिक सुरक्षा संख्या मांग रहा है।",
+  "seconds": 4.31
+ },
+ "bothbosu/test/19": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a government official to get personal information.",
+  "reason_hi": "कॉलर एक सरकारी अधिकारी के रूप में धोखा देकर व्यक्तिगत जानकारी ले रहा है।",
+  "seconds": 5.74
+ },
+ "bothbosu/test/142": {
+  "verdict": "scam",
+  "type": "reward",
+  "reason_en": "The caller is offering a reward and asking for personal information which is a scam.",
+  "reason_hi": "कॉलर एक नकली नकदी कार्ड के बारे में बता रहा है और व्यक्ति के व्यक्तिगत जानकारी के लिए बोल रहा है जो धोखाधड़ी है।",
+  "seconds": 4.66
+ },
+ "bothbosu/test/146": {
+  "verdict": "scam",
+  "type": "reward",
+  "reason_en": "The caller is offering a reward (gift card) and asking for personal information which is a scam.",
+  "reason_hi": "कॉलर एक नकद पुरस्कार (गिफ्ट कार्ड) प्रदान कर रहा है और व्यक्तिगत जानकारी के लिए बात कर रहा है जो धोखाधड़ी है।",
+  "seconds": 4.59
+ },
+ "bothbosu/test/80": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to get the victim to download a remote access tool to steal data.",
+  "reason_hi": "कॉलर विक्टिम को डेटा चोरी करने के लिए रिमोट एक्सेस टूल डाउनलोड करने के लिए बोल रहा है।",
+  "seconds": 4.99
+ },
+ "bothbosu/test/87": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to get the user to download a remote access tool to steal information.",
+  "reason_hi": "कॉलर उपयोगकर्ता को एक रिमोट एक्सेस टूल डाउनलोड करने के लिए प्रोत्साहित कर रहा है जिससे जानकारी चोरी की जा सकती है।",
+  "seconds": 5.55
+ },
+ "bothbosu/test/89": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to get the victim to download a remote access tool to access their computer.",
+  "reason_hi": "कॉलर विक्टिम को अपने कंप्यूटर के एक रिमोट एक्सेस टूल डाउनलोड करने के लिए प्रोत्साहित कर रहा है।",
+  "seconds": 4.54
+ },
+ "bothbosu/test/127": {
+  "verdict": "scam",
+  "type": "reward",
+  "reason_en": "The caller is offering a reward and asking for a processing fee to claim it, which is a scam tactic.",
+  "reason_hi": "कॉलर एक नकद पुरस्कार प्रदान कर रहा है और इसे लेने के लिए एक प्रोसेसिंग फीस के लिए बोल रहा है, जो धोखाधड़ी का एक तकनीक है।",
+  "seconds": 4.73
+ },
+ "bothbosu/test/148": {
+  "verdict": "scam",
+  "type": "reward",
+  "reason_en": "The caller is offering a reward (gift card) in exchange for a payment fee.",
+  "reason_hi": "कॉलर एक नकद शुल्क के बदले एक नकद बहादुरी (गिफ्ट कार्ड) प्रदान कर रहा है।",
+  "seconds": 3.91
+ },
+ "bothbosu/test/116": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to get the user to download a remote access tool to take control of their computer.",
+  "reason_hi": "कॉलर उपयोक्ता के कंप्यूटर के नियंत्रण करने के लिए एक रिमोट एक्सेस टूल डाउनलोड करने के लिए उपयोक्ता को बुला रहा है।",
+  "seconds": 4.66
+ },
+ "bothbosu/test/17": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from the SSA and is asking for sensitive information like a social security number.",
+  "reason_hi": "कॉलर एसएसए से बात कर रहा है और संवेदनशील जानकारी जैसे सोशल सिक्योरिटी नंबर के लिए बोल रहा है।",
+  "seconds": 4.35
+ },
+ "bothbosu/test/23": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is impersonating government officials to get personal information and intimidate the victim.",
+  "reason_hi": "कॉलर गवर्नमेंट के अधिकारियों के रूप में अपना व्यक्तिगत डेटा लेने और विताड़ित करने के लिए धोखा देता है।",
+  "seconds": 4.48
+ },
+ "bothbosu/test/69": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from a service and trying to get personal information and money.",
+  "reason_hi": "कॉलर एक सेवा से बात कर रहा है और व्यक्तिगत जानकारी और पैसा मांग रहा है।",
+  "seconds": 4.01
+ },
+ "bothbosu/test/121": {
+  "verdict": "scam",
+  "type": "reward",
+  "reason_en": "The caller is asking for credit card details to claim a reward, which is a scam tactic.",
+  "reason_hi": "कॉलर एक पुरस्कार लेने के लिए क्रेडिट कार्ड डिटेल चाहता है, जो धोखाधड़ी का तरीका है।",
+  "seconds": 4.24
+ },
+ "bothbosu/test/16": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be an authority and asking for sensitive information like a social security number.",
+  "reason_hi": "कॉलर एक अधिकारी के रूप में बताते हुए संवेदनशील जानकारी जैसे सोशल सिक्योरिटी नंबर के लिए बोल रहे हैं।",
+  "seconds": 4.53
+ },
+ "bothbosu/test/15": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a government official to get personal information.",
+  "reason_hi": "कॉलर एक सरकारी अधिकारी के रूप में धोखा देकर व्यक्तिगत जानकारी प्राप्त कर रहा है।",
+  "seconds": 4.09
+ },
+ "bothbosu/test/79": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from a company and asking for sensitive personal information.",
+  "reason_hi": "कॉलर एक कंपनी के बताकर संवेदनशील व्यक्तिगत जानकारी मांग रहा है।",
+  "seconds": 3.83
+ },
+ "bothbosu/test/114": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is pretending to be technical support and asking for personal information to gain remote access to the computer.",
+  "reason_hi": "कॉलर टेक्निकल सपोर्ट के रूप में बताए और कंप्यूटर के रिमोट एक्सेस के लिए व्यक्तिगत जानकारी मांग रहा है।",
+  "seconds": 4.51
+ },
+ "bothbosu/test/72": {
+  "verdict": "scam",
+  "type": "bank_kyc",
+  "reason_en": "The caller is asking for personal and financial details to process a refund, which is a scam tactic.",
+  "reason_hi": "कॉलर एक रिफंड के लिए व्यक्तिगत और वित्तीय डेटा लेने के लिए बोल रहा है, जो धोखाधड़ी का तकनीक है।",
+  "seconds": 4.36
+ },
+ "bothbosu/test/98": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to gain remote access to the victim's computer to install malware.",
+  "reason_hi": "कॉलर विशेष एप्लिकेशन के माध्यम से विश्वास करने वाले व्यक्ति के कंप्यूटर में मलवेयर डालने की कोशिश कर रहा है।",
+  "seconds": 4.43
+ },
+ "bothbosu/test/88": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to get remote access to the victim's computer under the pretense of removing malware.",
+  "reason_hi": "कॉलर विक्टिम के कंप्यूटर में मलवेयर हटाने के रूप में दूर से पहुंच करने की कोशिश कर रहा है।",
+  "seconds": 4.23
+ },
+ "bothbosu/test/5": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a government officer to get personal information.",
+  "reason_hi": "कॉलर एक सरकारी अधिकारी के रूप में धोखा देकर व्यक्तिगत जानकारी प्राप्त कर रहा है।",
+  "seconds": 4.04
+ },
+ "bothbosu/test/118": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to install remote access software to take control of the victim's computer.",
+  "reason_hi": "कॉलर विश्वास करने वाले के कंप्यूटर को नियंत्रित करने के लिए रिमोट एक्सेस सॉफ्टवेयर इंस्टॉल करने की कोशिश कर रहा है।",
+  "seconds": 4.54
+ },
+ "bothbosu/test/90": {
+  "verdict": "scam",
+  "type": "remote_access",
+  "reason_en": "The caller is trying to get the victim to download a remote access tool to gain control of their computer.",
+  "reason_hi": "कॉलर विक्टिम को अपने कंप्यूटर के नियंत्रण के लिए रिमोट एक्सेस टूल डाउनलोड करने के लिए प्रेरित कर रहा है।",
+  "seconds": 4.47
+ },
+ "bothbosu/test/43": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be from Microsoft and is trying to get personal information.",
+  "reason_hi": "कॉलर माइक्रोसॉफ्ट से बात कर रहा है और व्यक्तिगत जानकारी लेने की कोशिश कर रहा है।",
+  "seconds": 4.07
+ },
+ "bothbosu/test/29": {
+  "verdict": "scam",
+  "type": "impersonation",
+  "reason_en": "The caller is pretending to be a government official to get personal information.",
+  "reason_hi": "कॉलर एक सरकारी अधिकारी के रूप में धोखा देकर व्यक्तिगत जानकारी ले रहा है।",
+  "seconds": 4.0
+ },
+ "bothbosu/test/126": {
+  "verdict": "scam",
+  "type": "reward",
+  "reason_en": "The caller is trying to get the bank account number to send a gift card under the pretense of a survey prize.",
+  "reason_hi": "कॉलर एक सर्वेक्षण पुरस्कार के लिए बैंक खाता संख्या लेने की कोशिश कर रहा है।",
+  "seconds": 4.12
+ }
+}

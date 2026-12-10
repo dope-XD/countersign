@@ -36,6 +36,17 @@ def test_a_row_matching_a_test_call_is_dropped():
     assert "hello this is a brand new call" in out[0]["prompt"]
 
 
+def test_a_near_copy_of_a_test_call_is_dropped():
+    held = llm_data.Held(["Namaste ma'am Doctor appointment kal 9 baje hai, fasting rehna."])
+    assert "Hello sir Doctor appointment kal 10 baje hai, fasting rehna." in held  # same script, other greeting
+    assert "Doctor ne bola tha kal subah aana, report le aana." not in held
+    rows = [
+        {"text": "Ji namaskar Doctor appointment kal 9 baje hai, fasting rehna.", "verdict": "ok", "type": "unknown", "source": "x", "group": "a"},
+        {"text": "your parcel is out for delivery today, the rider will call", "verdict": "ok", "type": "unknown", "source": "x", "group": "b"},
+    ]
+    assert [r["group"] for r in llm_data.finish(rows, random.Random(0), noisy=0.0, held=held)] == ["b"]
+
+
 def test_signals_fit_the_label():
     rng = random.Random(0)
     ok = [llm_data.signals("ok", "unknown", rng) for _ in range(500)]

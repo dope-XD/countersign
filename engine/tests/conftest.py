@@ -1,6 +1,7 @@
 import os
 import tempfile
 
+import onnxruntime  # noqa: F401 (before pandas/pyarrow: the other order crashes on Windows)
 import pytest
 
 # Isolate the database, keys and evidence from the real runtime folder, and keep tests
@@ -11,6 +12,7 @@ os.environ.setdefault("COUNTERSIGN_S2", "0")
 os.environ.setdefault("COUNTERSIGN_STAFF_PIN", "4321")
 os.environ.setdefault("COUNTERSIGN_EVAL", "1")
 os.environ.setdefault("COUNTERSIGN_ASR", "off")
+os.environ.setdefault("COUNTERSIGN_JUDGE", "off")  # no judge worker calls; tests give the listen session a fake judge
 
 
 @pytest.fixture(autouse=True)

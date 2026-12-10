@@ -1,5 +1,6 @@
-"""Training data for the server's judge (fine-tuned Qwen3 8B; ml/llm_finetune.py): the server's exact prompt
-(assets/llm_prompt.txt through engine/listener/llm.prompt) and the JSON answer the contract expects.
+"""Training data for the server's judge (Qwen3.5 4B with a LoRA; ml/judge_finetune.py): the phone's prompt
+(assets/llm_prompt.txt through engine/listener/llm.prompt) and the JSON answer the contract expects, from which the
+fine-tune reads the verdict and the type.
 
     python -m ml.llm_data           # → data/llm/{train,dev}.jsonl
 
@@ -10,7 +11,7 @@ ml/conv_data.turn_text), with the signals the phone would send, and one answer:
 - `unsure` early in an ICFD fraud call, before the scam move, and for victim-only cuts that don't show it yet;
 - `ok` for genuine calls: ICFD's "Clear Normal" and "Ambiguous but Ultimately Normal" calls, our genuine calls, and
   the genuine calls that sound like scams (data/listener/near_domain_train.jsonl, from ml/llm_neardomain.py).
-Reasons are one fixed sentence per type in English and Hindi (REASONS), so the model never learns to make up Hindi.
+Reasons are one fixed sentence per type in English and Hindi (engine/listener/server_llm.REASONS, which the server uses too), so the model never learns to make up Hindi.
 
 Splits: ICFD's train split by conversation id, as ml/conv_data.part does (its dev part is our dev; its test part, its
 test and cross_domain splits, and every held-out set of ml/listener_data.py are never used here). A row whose text
@@ -22,12 +23,14 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import re
 from pathlib import Path
 
 import pandas as pd
 
 from engine.listener.llm import prompt
 from engine.listener.rules import score_text
+from engine.listener.server_llm import OK, REASONS, UNSURE
 from ml import listener_data
 from ml.conv_data import ICFD, icfd_turns, part, turn_text
 from ml.eval.hybrid_eval import near_domain
@@ -65,38 +68,6 @@ OUR_TYPE = {
     "ssn": "impersonation",
     "electricity": "impersonation",
 }
-REASONS = {
-    "digital_arrest": (
-        "The caller claims to be police or an officer and threatens arrest to get money or details.",
-        "कॉल करने वाला खुद को पुलिस या अफ़सर बताकर गिरफ़्तारी की धमकी दे रहा है और पैसे या जानकारी माँग रहा है।",
-    ),
-    "bank_kyc": (
-        "The caller pretends to be your bank and asks for details or a payment to keep your account open.",
-        "कॉल करने वाला बैंक बनकर खाता चालू रखने के नाम पर जानकारी या पैसे माँग रहा है।",
-    ),
-    "otp_upi": ("The caller is after an OTP, PIN or a UPI payment.", "कॉल करने वाला OTP, PIN या UPI पेमेंट माँग रहा है।"),
-    "remote_access": (
-        "The caller wants you to install an app or share your screen so they can control your phone.",
-        "कॉल करने वाला ऐप डलवाकर या स्क्रीन शेयर करवाकर आपका फ़ोन चलाना चाहता है।",
-    ),
-    "family_emergency": ("The caller uses a family emergency to rush you into sending money.", "कॉल करने वाला परिवार की मुसीबत बताकर जल्दी पैसे भिजवाना चाहता है।"),
-    "courier_customs": (
-        "The caller says a parcel is held and asks for money or details to release it.",
-        "कॉल करने वाला पार्सल रुका बताकर उसे छुड़ाने के लिए पैसे या जानकारी माँग रहा है।",
-    ),
-    "trai_sim": ("The caller threatens to block your SIM or number unless you act now.", "कॉल करने वाला सिम या नंबर बंद करने की धमकी देकर अभी कुछ करवाना चाहता है।"),
-    "job_task": ("The caller offers a job or task that needs money from you first.", "कॉल करने वाला नौकरी या टास्क के बदले पहले आपसे पैसे माँग रहा है।"),
-    "investment": ("The caller promises high returns and asks you to invest money now.", "कॉल करने वाला ज़्यादा मुनाफ़े का लालच देकर अभी पैसे लगवाना चाहता है।"),
-    "reward": (
-        "The caller offers a prize or refund but asks for money or details first.",
-        "कॉल करने वाला इनाम या रिफ़ंड का लालच देकर पहले पैसे या जानकारी माँग रहा है।",
-    ),
-    "boss_payment": ("The caller acts as your boss and orders an urgent, secret payment.", "कॉल करने वाला आपका बॉस बनकर जल्दी और चुपचाप पेमेंट करवाना चाहता है।"),
-    "impersonation": ("The caller pretends to be an official and asks for money or private details.", "कॉल करने वाला अफ़सर बनकर पैसे या निजी जानकारी माँग रहा है।"),
-    "unknown": ("The caller is asking for money or private details under pressure.", "कॉल करने वाला दबाव डालकर पैसे या निजी जानकारी माँग रहा है।"),
-}
-OK = ("This sounds like a normal call; nothing private or no money was asked for.", "यह सामान्य कॉल लगती है; कोई निजी जानकारी या पैसे नहीं माँगे गए।")
-UNSURE = ("It's too early to tell; the caller hasn't asked for anything yet.", "अभी कहना मुश्किल है; कॉल करने वाले ने अभी कुछ नहीं माँगा है।")
 
 
 def answer(verdict: str, kind: str = "unknown") -> str:
@@ -199,16 +170,51 @@ def near_rows() -> list[dict]:
     return one + one  # twice: they are few, and the exact mistake the untrained model makes
 
 
-def test_keys() -> set[str]:
+def grams(text: str, n: int = 4) -> set[str]:
+    """Word 4-grams with digits folded: what two lines of one script still share after a greeting, a name or a
+    number is swapped ("Namaste ma'am, doctor appointment kal 9 baje" vs "Hello ma'am, doctor appointment kal 10 baje")."""
+    w = re.findall(r"\w+", re.sub(r"\d+", "0", text.lower()))
+    return {" ".join(w[i : i + n]) for i in range(len(w) - n + 1)}
+
+
+class Held:
+    """The test calls. A training row is held out if it is one of them, or a near-copy: half or more of the shorter
+    text's 4-grams appear in the other. (The Hinglish call set is templated, and its split is by exact text, so
+    near-copies of a test line sit in its train split.)"""
+
+    SHARE = 0.5
+
+    def __init__(self, texts: list[str]):
+        self.keys = {key(t) for t in texts}
+        self.size: list[int] = []
+        self.index: dict[str, list[int]] = {}
+        for t in texts:
+            g = grams(t)
+            self.size.append(len(g))
+            for x in g:
+                self.index.setdefault(x, []).append(len(self.size) - 1)
+
+    def __contains__(self, text: str) -> bool:
+        if key(text) in self.keys:
+            return True
+        g = grams(text)
+        hits: dict[int, int] = {}
+        for x in g:
+            for i in self.index.get(x, ()):
+                hits[i] = hits.get(i, 0) + 1
+        return any(n >= self.SHARE * min(len(g), self.size[i]) for i, n in hits.items())
+
+
+def test_texts() -> list[str]:
     rows = [r for r in listener_data.load() if r["split"].startswith("test")] + near_domain()
-    return {key(transcript([r["text"]])) for r in rows}
+    return [transcript([r["text"]]) for r in rows]
 
 
-def finish(rows: list[dict], rng: random.Random, noisy: float) -> list[dict]:
-    held = test_keys()
+def finish(rows: list[dict], rng: random.Random, noisy: float, held: Held | None = None) -> list[dict]:
+    held = held or Held(test_texts())
     out = []
     for r in rows:
-        if key(r["text"]) in held:
+        if r["text"] in held:
             continue
         text = typos(r["text"], rng) if rng.random() < noisy else r["text"]
         sig = signals(r["verdict"], r["type"], rng)
@@ -222,8 +228,9 @@ def finish(rows: list[dict], rng: random.Random, noisy: float) -> list[dict]:
 def main() -> None:
     rng = random.Random(SEED)
     OUT.mkdir(parents=True, exist_ok=True)
-    train = finish(icfd_rows("train", n_genuine=4000, n_fraud=2600, rng=rng) + our_rows("train", rng) + near_rows(), rng, noisy=0.25)
-    dev = finish(icfd_rows("dev", n_genuine=500, n_fraud=300, rng=rng) + our_rows("dev", rng), rng, noisy=0.0)
+    held = Held(test_texts())
+    train = finish(icfd_rows("train", n_genuine=4000, n_fraud=2600, rng=rng) + our_rows("train", rng) + near_rows(), rng, noisy=0.25, held=held)
+    dev = finish(icfd_rows("dev", n_genuine=500, n_fraud=300, rng=rng) + our_rows("dev", rng), rng, noisy=0.0, held=held)
     for name, rows in (("train", train), ("dev", dev)):
         (OUT / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         counts = pd.DataFrame(rows).groupby(["source", "verdict"]).size().unstack(fill_value=0)

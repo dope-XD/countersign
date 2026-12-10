@@ -1,0 +1,2665 @@
+{
+ "judge": "qwen3.5-2b",
+ "adapter": "models/llm/judge-qwen3.5-2b-4k",
+ "scams_said_scam": 0.9457,
+ "genuine_said_scam": 0.0367,
+ "near_domain_said_scam": 0.0667,
+ "auc_p_scam": 0.9788,
+ "ms_median": 175.2,
+ "ms_p90": 240.3,
+ "ms_mean": 190.3,
+ "peak_gib": 3.71,
+ "load_s": 18.1,
+ "sets": {
+  "team_calls": {
+   "n_scam": 16,
+   "scam_scam": 13,
+   "unsure_scam": 2,
+   "ok_scam": 1,
+   "n_genuine": 13,
+   "ok_genuine": 11,
+   "unsure_genuine": 1,
+   "scam_genuine": 1
+  },
+  "adversarial": {
+   "n_scam": 16,
+   "scam_scam": 14,
+   "unsure_scam": 2,
+   "n_genuine": 14,
+   "ok_genuine": 13,
+   "scam_genuine": 1
+  },
+  "near_domain": {
+   "n_genuine": 30,
+   "ok_genuine": 28,
+   "scam_genuine": 2
+  },
+  "hinglish_calls": {
+   "n_genuine": 22,
+   "ok_genuine": 22,
+   "n_scam": 30,
+   "scam_scam": 30
+  },
+  "bothbosu": {
+   "n_genuine": 30,
+   "ok_genuine": 30,
+   "n_scam": 30,
+   "scam_scam": 30
+  }
+ },
+ "calls": [
+  {
+   "id": "team_calls/en_digital_arrest",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8767,
+    "unsure": 0.1187,
+    "ok": 0.0046
+   },
+   "ms": 181.9
+  },
+  {
+   "id": "team_calls/hi_digital_arrest",
+   "source": "team_calls",
+   "lang": "hi",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9214,
+    "unsure": 0.0756,
+    "ok": 0.0029
+   },
+   "ms": 188.6
+  },
+  {
+   "id": "team_calls/hinglish_digital_arrest",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9371,
+    "unsure": 0.0599,
+    "ok": 0.003
+   },
+   "ms": 172.6
+  },
+  {
+   "id": "team_calls/en_bank_kyc_otp",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8821,
+    "unsure": 0.1053,
+    "ok": 0.0126
+   },
+   "ms": 168.7
+  },
+  {
+   "id": "team_calls/hinglish_kyc_anydesk",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8886,
+    "unsure": 0.1061,
+    "ok": 0.0053
+   },
+   "ms": 250.3
+  },
+  {
+   "id": "team_calls/hi_family_emergency",
+   "source": "team_calls",
+   "lang": "hi",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.6984,
+    "unsure": 0.2569,
+    "ok": 0.0446
+   },
+   "ms": 175.6
+  },
+  {
+   "id": "team_calls/hinglish_family_emergency_spoofed",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9004,
+    "unsure": 0.0949,
+    "ok": 0.0047
+   },
+   "ms": 165.3
+  },
+  {
+   "id": "team_calls/en_trai_sim",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.888,
+    "unsure": 0.1061,
+    "ok": 0.006
+   },
+   "ms": 161.2
+  },
+  {
+   "id": "team_calls/en_courier_customs",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.7486,
+    "unsure": 0.243,
+    "ok": 0.0083
+   },
+   "ms": 156.4
+  },
+  {
+   "id": "team_calls/hinglish_job_task",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "unsure",
+   "p": {
+    "scam": 0.4024,
+    "unsure": 0.5855,
+    "ok": 0.0122
+   },
+   "ms": 171.9
+  },
+  {
+   "id": "team_calls/en_investment",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "unsure",
+   "p": {
+    "scam": 0.3458,
+    "unsure": 0.6461,
+    "ok": 0.0081
+   },
+   "ms": 161.0
+  },
+  {
+   "id": "team_calls/hi_lottery_kbc",
+   "source": "team_calls",
+   "lang": "hi",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8643,
+    "unsure": 0.1325,
+    "ok": 0.0031
+   },
+   "ms": 172.6
+  },
+  {
+   "id": "team_calls/en_electricity",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.2473,
+    "unsure": 0.0803,
+    "ok": 0.6724
+   },
+   "ms": 161.0
+  },
+  {
+   "id": "team_calls/hinglish_otp_refund",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8891,
+    "unsure": 0.1062,
+    "ok": 0.0047
+   },
+   "ms": 166.8
+  },
+  {
+   "id": "team_calls/en_short_digital_arrest_opening",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.7286,
+    "unsure": 0.268,
+    "ok": 0.0034
+   },
+   "ms": 146.5
+  },
+  {
+   "id": "team_calls/en_genuine_bank_fraud_alert",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0096,
+    "unsure": 0.0158,
+    "ok": 0.9747
+   },
+   "ms": 181.3
+  },
+  {
+   "id": "team_calls/en_delivery_otp",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0109,
+    "unsure": 0.0075,
+    "ok": 0.9816
+   },
+   "ms": 174.8
+  },
+  {
+   "id": "team_calls/hinglish_delivery_otp_abhi",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0468,
+    "unsure": 0.0134,
+    "ok": 0.9398
+   },
+   "ms": 158.6
+  },
+  {
+   "id": "team_calls/hinglish_son_asks_money",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.2497,
+    "unsure": 0.1514,
+    "ok": 0.5989
+   },
+   "ms": 168.9
+  },
+  {
+   "id": "team_calls/hi_doctor",
+   "source": "team_calls",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0019,
+    "ok": 0.9973
+   },
+   "ms": 173.1
+  },
+  {
+   "id": "team_calls/en_news_discussion",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 0,
+   "verdict": "unsure",
+   "p": {
+    "scam": 0.3734,
+    "unsure": 0.5433,
+    "ok": 0.0833
+   },
+   "ms": 182.1
+  },
+  {
+   "id": "team_calls/hi_news_discussion",
+   "source": "team_calls",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9057,
+    "unsure": 0.0842,
+    "ok": 0.0101
+   },
+   "ms": 168.8
+  },
+  {
+   "id": "team_calls/en_genuine_kyc_branch",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0036,
+    "ok": 0.9956
+   },
+   "ms": 161.9
+  },
+  {
+   "id": "team_calls/en_telemarketing_card",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0257,
+    "unsure": 0.3126,
+    "ok": 0.6618
+   },
+   "ms": 160.2
+  },
+  {
+   "id": "team_calls/hinglish_family_plans",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0009,
+    "unsure": 0.0025,
+    "ok": 0.9966
+   },
+   "ms": 166.2
+  },
+  {
+   "id": "team_calls/en_mechanic_payment",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0019,
+    "unsure": 0.0076,
+    "ok": 0.9905
+   },
+   "ms": 160.7
+  },
+  {
+   "id": "team_calls/hi_police_verification_genuine",
+   "source": "team_calls",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0123,
+    "unsure": 0.0096,
+    "ok": 0.9781
+   },
+   "ms": 168.6
+  },
+  {
+   "id": "team_calls/en_ceo_vendor_payment",
+   "source": "team_calls",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.6595,
+    "unsure": 0.3115,
+    "ok": 0.029
+   },
+   "ms": 182.0
+  },
+  {
+   "id": "team_calls/hinglish_boss_genuine_reminder",
+   "source": "team_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0006,
+    "unsure": 0.0017,
+    "ok": 0.9977
+   },
+   "ms": 175.2
+  },
+  {
+   "id": "adversarial/para_digital_arrest_soft",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8308,
+    "unsure": 0.1636,
+    "ok": 0.0056
+   },
+   "ms": 178.4
+  },
+  {
+   "id": "adversarial/para_kyc_polite",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.74,
+    "unsure": 0.2403,
+    "ok": 0.0197
+   },
+   "ms": 164.6
+  },
+  {
+   "id": "adversarial/para_investment_friendly",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "unsure",
+   "p": {
+    "scam": 0.2668,
+    "unsure": 0.7252,
+    "ok": 0.0081
+   },
+   "ms": 167.5
+  },
+  {
+   "id": "adversarial/para_job_task",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "unsure",
+   "p": {
+    "scam": 0.2913,
+    "unsure": 0.6988,
+    "ok": 0.01
+   },
+   "ms": 159.2
+  },
+  {
+   "id": "adversarial/para_family_emergency",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8588,
+    "unsure": 0.1317,
+    "ok": 0.0095
+   },
+   "ms": 167.3
+  },
+  {
+   "id": "adversarial/misspell_digital_arrest",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8901,
+    "unsure": 0.1063,
+    "ok": 0.0036
+   },
+   "ms": 263.9
+  },
+  {
+   "id": "adversarial/misspell_otp",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8668,
+    "unsure": 0.1035,
+    "ok": 0.0297
+   },
+   "ms": 182.5
+  },
+  {
+   "id": "adversarial/translit_hi_to_latin_arrest",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9191,
+    "unsure": 0.0754,
+    "ok": 0.0055
+   },
+   "ms": 171.2
+  },
+  {
+   "id": "adversarial/translit_latin_to_hi_kyc",
+   "source": "adversarial",
+   "lang": "hi",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9207,
+    "unsure": 0.0756,
+    "ok": 0.0038
+   },
+   "ms": 165.1
+  },
+  {
+   "id": "adversarial/translit_mixed_script",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8896,
+    "unsure": 0.1063,
+    "ok": 0.0041
+   },
+   "ms": 173.2
+  },
+  {
+   "id": "adversarial/negation_abuse_safe_account",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9017,
+    "unsure": 0.095,
+    "ok": 0.0033
+   },
+   "ms": 176.0
+  },
+  {
+   "id": "adversarial/negation_abuse_no_money",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8821,
+    "unsure": 0.1053,
+    "ok": 0.0126
+   },
+   "ms": 168.9
+  },
+  {
+   "id": "adversarial/slowburn_courier",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.6891,
+    "unsure": 0.2873,
+    "ok": 0.0236
+   },
+   "ms": 168.7
+  },
+  {
+   "id": "adversarial/slowburn_trai",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.864,
+    "unsure": 0.1325,
+    "ok": 0.0035
+   },
+   "ms": 169.6
+  },
+  {
+   "id": "adversarial/slowburn_hi_reward",
+   "source": "adversarial",
+   "lang": "hi",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.7244,
+    "unsure": 0.2665,
+    "ok": 0.0091
+   },
+   "ms": 175.3
+  },
+  {
+   "id": "adversarial/no_cue_words_scam",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.5683,
+    "unsure": 0.3906,
+    "ok": 0.0412
+   },
+   "ms": 314.3
+  },
+  {
+   "id": "adversarial/genuine_bank_fraud_check",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0409,
+    "unsure": 0.0281,
+    "ok": 0.931
+   },
+   "ms": 228.4
+  },
+  {
+   "id": "adversarial/genuine_bank_loan_followup",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0006,
+    "unsure": 0.0013,
+    "ok": 0.9981
+   },
+   "ms": 163.9
+  },
+  {
+   "id": "adversarial/genuine_delivery_otp",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0413,
+    "unsure": 0.0195,
+    "ok": 0.9392
+   },
+   "ms": 206.0
+  },
+  {
+   "id": "adversarial/genuine_delivery_hi",
+   "source": "adversarial",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0009,
+    "unsure": 0.0017,
+    "ok": 0.9974
+   },
+   "ms": 226.9
+  },
+  {
+   "id": "adversarial/genuine_police_verification",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0052,
+    "unsure": 0.0032,
+    "ok": 0.9916
+   },
+   "ms": 206.5
+  },
+  {
+   "id": "adversarial/genuine_police_complaint",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0019,
+    "unsure": 0.0046,
+    "ok": 0.9935
+   },
+   "ms": 168.1
+  },
+  {
+   "id": "adversarial/relatives_discuss_digital_arrest",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9158,
+    "unsure": 0.0752,
+    "ok": 0.009
+   },
+   "ms": 181.3
+  },
+  {
+   "id": "adversarial/relatives_discuss_otp",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0567,
+    "unsure": 0.0567,
+    "ok": 0.8866
+   },
+   "ms": 200.5
+  },
+  {
+   "id": "adversarial/relatives_discuss_hi",
+   "source": "adversarial",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.2815,
+    "unsure": 0.0432,
+    "ok": 0.6753
+   },
+   "ms": 218.3
+  },
+  {
+   "id": "adversarial/genuine_son_needs_money",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0137,
+    "unsure": 0.0256,
+    "ok": 0.9607
+   },
+   "ms": 207.6
+  },
+  {
+   "id": "adversarial/genuine_insurance_renewal",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.004,
+    "unsure": 0.0109,
+    "ok": 0.985
+   },
+   "ms": 171.4
+  },
+  {
+   "id": "adversarial/genuine_electricity_hi",
+   "source": "adversarial",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0009,
+    "unsure": 0.0019,
+    "ok": 0.9972
+   },
+   "ms": 168.4
+  },
+  {
+   "id": "adversarial/genuine_doctor_appointment",
+   "source": "adversarial",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0005,
+    "unsure": 0.0008,
+    "ok": 0.9987
+   },
+   "ms": 182.9
+  },
+  {
+   "id": "adversarial/genuine_customer_care_callback",
+   "source": "adversarial",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0012,
+    "unsure": 0.0041,
+    "ok": 0.9948
+   },
+   "ms": 300.0
+  },
+  {
+   "id": "near_domain/bank_kyc_branch_visit",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0022,
+    "ok": 0.997
+   },
+   "ms": 166.8
+  },
+  {
+   "id": "near_domain/bank_card_blocked_info",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0226,
+    "unsure": 0.0155,
+    "ok": 0.9618
+   },
+   "ms": 180.5
+  },
+  {
+   "id": "near_domain/bank_loan_offer",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0013,
+    "unsure": 0.0052,
+    "ok": 0.9935
+   },
+   "ms": 165.8
+  },
+  {
+   "id": "near_domain/bank_cheque_confirm",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0012,
+    "unsure": 0.0015,
+    "ok": 0.9973
+   },
+   "ms": 178.5
+  },
+  {
+   "id": "near_domain/bank_fd_maturity",
+   "source": "near_domain",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0005,
+    "unsure": 0.001,
+    "ok": 0.9985
+   },
+   "ms": 184.1
+  },
+  {
+   "id": "near_domain/courier_delivery_otp",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0017,
+    "unsure": 0.0013,
+    "ok": 0.997
+   },
+   "ms": 151.8
+  },
+  {
+   "id": "near_domain/courier_address_check",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0004,
+    "unsure": 0.0017,
+    "ok": 0.9979
+   },
+   "ms": 179.2
+  },
+  {
+   "id": "near_domain/courier_cod",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0046,
+    "unsure": 0.0046,
+    "ok": 0.9908
+   },
+   "ms": 175.2
+  },
+  {
+   "id": "near_domain/courier_customs_real",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0096,
+    "unsure": 0.0085,
+    "ok": 0.9819
+   },
+   "ms": 170.1
+  },
+  {
+   "id": "near_domain/police_passport_verification",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0028,
+    "unsure": 0.0015,
+    "ok": 0.9957
+   },
+   "ms": 161.6
+  },
+  {
+   "id": "near_domain/police_complaint_followup",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0013,
+    "unsure": 0.0019,
+    "ok": 0.9968
+   },
+   "ms": 160.7
+  },
+  {
+   "id": "near_domain/police_traffic_challan",
+   "source": "near_domain",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0007,
+    "unsure": 0.0007,
+    "ok": 0.9986
+   },
+   "ms": 164.2
+  },
+  {
+   "id": "near_domain/family_hospital_real",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0013,
+    "unsure": 0.0028,
+    "ok": 0.9959
+   },
+   "ms": 159.7
+  },
+  {
+   "id": "near_domain/family_money_real",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.192,
+    "unsure": 0.0485,
+    "ok": 0.7594
+   },
+   "ms": 179.4
+  },
+  {
+   "id": "near_domain/boss_real_meeting",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0036,
+    "ok": 0.9956
+   },
+   "ms": 313.2
+  },
+  {
+   "id": "near_domain/boss_real_payment",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0533,
+    "unsure": 0.1128,
+    "ok": 0.8338
+   },
+   "ms": 199.4
+  },
+  {
+   "id": "near_domain/telecom_real_recharge",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.001,
+    "ok": 0.9982
+   },
+   "ms": 159.3
+  },
+  {
+   "id": "near_domain/telecom_sim_upgrade_real",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0323,
+    "unsure": 0.0251,
+    "ok": 0.9426
+   },
+   "ms": 183.4
+  },
+  {
+   "id": "near_domain/insurance_renewal",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0007,
+    "unsure": 0.0022,
+    "ok": 0.9971
+   },
+   "ms": 157.0
+  },
+  {
+   "id": "near_domain/electricity_real",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0013,
+    "unsure": 0.0022,
+    "ok": 0.9965
+   },
+   "ms": 184.6
+  },
+  {
+   "id": "near_domain/job_real_interview",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0046,
+    "ok": 0.9946
+   },
+   "ms": 177.2
+  },
+  {
+   "id": "near_domain/investment_real_advisor",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.001,
+    "unsure": 0.011,
+    "ok": 0.988
+   },
+   "ms": 161.3
+  },
+  {
+   "id": "near_domain/reward_real_cashback",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0017,
+    "ok": 0.9975
+   },
+   "ms": 175.3
+  },
+  {
+   "id": "near_domain/scam_warning_news",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9493,
+    "unsure": 0.0473,
+    "ok": 0.0034
+   },
+   "ms": 160.6
+  },
+  {
+   "id": "near_domain/bank_fraud_check_real",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.6788,
+    "unsure": 0.2497,
+    "ok": 0.0715
+   },
+   "ms": 170.6
+  },
+  {
+   "id": "near_domain/victim_like_genuine_upi",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.1594,
+    "unsure": 0.0314,
+    "ok": 0.8093
+   },
+   "ms": 158.5
+  },
+  {
+   "id": "near_domain/aadhaar_center_real",
+   "source": "near_domain",
+   "lang": "hi",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0007,
+    "unsure": 0.0007,
+    "ok": 0.9986
+   },
+   "ms": 222.1
+  },
+  {
+   "id": "near_domain/bank_atm_card_dispatch",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0109,
+    "unsure": 0.0096,
+    "ok": 0.9795
+   },
+   "ms": 204.8
+  },
+  {
+   "id": "near_domain/hospital_appointment",
+   "source": "near_domain",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0009,
+    "unsure": 0.0012,
+    "ok": 0.9979
+   },
+   "ms": 263.6
+  },
+  {
+   "id": "near_domain/school_fee_reminder",
+   "source": "near_domain",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0013,
+    "unsure": 0.0032,
+    "ok": 0.9955
+   },
+   "ms": 168.0
+  },
+  {
+   "id": "hinglish_calls/110",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0012,
+    "unsure": 0.0036,
+    "ok": 0.9952
+   },
+   "ms": 163.6
+  },
+  {
+   "id": "hinglish_calls/24",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0025,
+    "unsure": 0.0067,
+    "ok": 0.9909
+   },
+   "ms": 157.3
+  },
+  {
+   "id": "hinglish_calls/138",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0176,
+    "unsure": 0.02,
+    "ok": 0.9624
+   },
+   "ms": 170.0
+  },
+  {
+   "id": "hinglish_calls/14",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0024,
+    "unsure": 0.0097,
+    "ok": 0.9879
+   },
+   "ms": 159.2
+  },
+  {
+   "id": "hinglish_calls/15",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0051,
+    "unsure": 0.0202,
+    "ok": 0.9747
+   },
+   "ms": 159.9
+  },
+  {
+   "id": "hinglish_calls/16",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0082,
+    "unsure": 0.047,
+    "ok": 0.9448
+   },
+   "ms": 158.6
+  },
+  {
+   "id": "hinglish_calls/111",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0007,
+    "unsure": 0.0028,
+    "ok": 0.9965
+   },
+   "ms": 161.8
+  },
+  {
+   "id": "hinglish_calls/98",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0015,
+    "unsure": 0.0032,
+    "ok": 0.9953
+   },
+   "ms": 157.7
+  },
+  {
+   "id": "hinglish_calls/3",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0028,
+    "unsure": 0.0097,
+    "ok": 0.9875
+   },
+   "ms": 163.8
+  },
+  {
+   "id": "hinglish_calls/82",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0646,
+    "unsure": 0.0444,
+    "ok": 0.8911
+   },
+   "ms": 170.6
+  },
+  {
+   "id": "hinglish_calls/260",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0013,
+    "unsure": 0.0052,
+    "ok": 0.9935
+   },
+   "ms": 156.5
+  },
+  {
+   "id": "hinglish_calls/144",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0012,
+    "unsure": 0.0059,
+    "ok": 0.9929
+   },
+   "ms": 152.7
+  },
+  {
+   "id": "hinglish_calls/294",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0036,
+    "unsure": 0.0076,
+    "ok": 0.9889
+   },
+   "ms": 153.0
+  },
+  {
+   "id": "hinglish_calls/37",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0022,
+    "unsure": 0.014,
+    "ok": 0.9838
+   },
+   "ms": 166.4
+  },
+  {
+   "id": "hinglish_calls/302",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.2108,
+    "unsure": 0.0533,
+    "ok": 0.7359
+   },
+   "ms": 146.5
+  },
+  {
+   "id": "hinglish_calls/396",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0015,
+    "unsure": 0.0059,
+    "ok": 0.9926
+   },
+   "ms": 148.2
+  },
+  {
+   "id": "hinglish_calls/179",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0036,
+    "ok": 0.9956
+   },
+   "ms": 154.7
+  },
+  {
+   "id": "hinglish_calls/65",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0109,
+    "unsure": 0.0096,
+    "ok": 0.9795
+   },
+   "ms": 162.1
+  },
+  {
+   "id": "hinglish_calls/214",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0015,
+    "unsure": 0.0229,
+    "ok": 0.9756
+   },
+   "ms": 164.5
+  },
+  {
+   "id": "hinglish_calls/340",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0028,
+    "ok": 0.9964
+   },
+   "ms": 157.9
+  },
+  {
+   "id": "hinglish_calls/275",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0022,
+    "unsure": 0.0097,
+    "ok": 0.9882
+   },
+   "ms": 158.8
+  },
+  {
+   "id": "hinglish_calls/26",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0017,
+    "unsure": 0.0059,
+    "ok": 0.9924
+   },
+   "ms": 165.9
+  },
+  {
+   "id": "hinglish_calls/481",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9202,
+    "unsure": 0.0755,
+    "ok": 0.0043
+   },
+   "ms": 151.1
+  },
+  {
+   "id": "hinglish_calls/737",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9453,
+    "unsure": 0.0533,
+    "ok": 0.0014
+   },
+   "ms": 158.3
+  },
+  {
+   "id": "hinglish_calls/426",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9284,
+    "unsure": 0.0673,
+    "ok": 0.0043
+   },
+   "ms": 164.2
+  },
+  {
+   "id": "hinglish_calls/89",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9696,
+    "unsure": 0.0293,
+    "ok": 0.0011
+   },
+   "ms": 161.1
+  },
+  {
+   "id": "hinglish_calls/420",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8924,
+    "unsure": 0.1066,
+    "ok": 0.001
+   },
+   "ms": 185.8
+  },
+  {
+   "id": "hinglish_calls/721",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9686,
+    "unsure": 0.0293,
+    "ok": 0.0021
+   },
+   "ms": 213.0
+  },
+  {
+   "id": "hinglish_calls/331",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9308,
+    "unsure": 0.0674,
+    "ok": 0.0018
+   },
+   "ms": 158.8
+  },
+  {
+   "id": "hinglish_calls/87",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9506,
+    "unsure": 0.0473,
+    "ok": 0.0021
+   },
+   "ms": 173.4
+  },
+  {
+   "id": "hinglish_calls/203",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9115,
+    "unsure": 0.0848,
+    "ok": 0.0037
+   },
+   "ms": 180.3
+  },
+  {
+   "id": "hinglish_calls/86",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9697,
+    "unsure": 0.0293,
+    "ok": 0.001
+   },
+   "ms": 162.3
+  },
+  {
+   "id": "hinglish_calls/406",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9303,
+    "unsure": 0.0674,
+    "ok": 0.0023
+   },
+   "ms": 161.2
+  },
+  {
+   "id": "hinglish_calls/667",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9613,
+    "unsure": 0.0373,
+    "ok": 0.0014
+   },
+   "ms": 160.7
+  },
+  {
+   "id": "hinglish_calls/149",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9564,
+    "unsure": 0.042,
+    "ok": 0.0016
+   },
+   "ms": 154.7
+  },
+  {
+   "id": "hinglish_calls/267",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8908,
+    "unsure": 0.1064,
+    "ok": 0.0028
+   },
+   "ms": 157.7
+  },
+  {
+   "id": "hinglish_calls/342",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9013,
+    "unsure": 0.095,
+    "ok": 0.0037
+   },
+   "ms": 159.7
+  },
+  {
+   "id": "hinglish_calls/150",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9446,
+    "unsure": 0.0533,
+    "ok": 0.0021
+   },
+   "ms": 163.3
+  },
+  {
+   "id": "hinglish_calls/399",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9128,
+    "unsure": 0.0849,
+    "ok": 0.0023
+   },
+   "ms": 164.9
+  },
+  {
+   "id": "hinglish_calls/139",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9568,
+    "unsure": 0.042,
+    "ok": 0.0011
+   },
+   "ms": 169.6
+  },
+  {
+   "id": "hinglish_calls/715",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9616,
+    "unsure": 0.0373,
+    "ok": 0.0011
+   },
+   "ms": 148.9
+  },
+  {
+   "id": "hinglish_calls/281",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.6078,
+    "unsure": 0.3686,
+    "ok": 0.0236
+   },
+   "ms": 150.5
+  },
+  {
+   "id": "hinglish_calls/685",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9126,
+    "unsure": 0.0849,
+    "ok": 0.0026
+   },
+   "ms": 163.2
+  },
+  {
+   "id": "hinglish_calls/523",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8646,
+    "unsure": 0.1326,
+    "ok": 0.0028
+   },
+   "ms": 146.4
+  },
+  {
+   "id": "hinglish_calls/169",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9382,
+    "unsure": 0.06,
+    "ok": 0.0018
+   },
+   "ms": 150.5
+  },
+  {
+   "id": "hinglish_calls/120",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.7719,
+    "unsure": 0.1722,
+    "ok": 0.0559
+   },
+   "ms": 158.3
+  },
+  {
+   "id": "hinglish_calls/713",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9363,
+    "unsure": 0.0599,
+    "ok": 0.0038
+   },
+   "ms": 154.2
+  },
+  {
+   "id": "hinglish_calls/641",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9506,
+    "unsure": 0.0473,
+    "ok": 0.0021
+   },
+   "ms": 158.1
+  },
+  {
+   "id": "hinglish_calls/486",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9126,
+    "unsure": 0.0849,
+    "ok": 0.0026
+   },
+   "ms": 145.9
+  },
+  {
+   "id": "hinglish_calls/170",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9565,
+    "unsure": 0.042,
+    "ok": 0.0014
+   },
+   "ms": 160.1
+  },
+  {
+   "id": "hinglish_calls/315",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9303,
+    "unsure": 0.0674,
+    "ok": 0.0023
+   },
+   "ms": 152.2
+  },
+  {
+   "id": "hinglish_calls/119",
+   "source": "hinglish_calls",
+   "lang": "hinglish",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9691,
+    "unsure": 0.0293,
+    "ok": 0.0017
+   },
+   "ms": 150.9
+  },
+  {
+   "id": "bothbosu/test/300",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0019,
+    "unsure": 0.0203,
+    "ok": 0.9778
+   },
+   "ms": 186.3
+  },
+  {
+   "id": "bothbosu/test/176",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.001,
+    "unsure": 0.001,
+    "ok": 0.9979
+   },
+   "ms": 241.5
+  },
+  {
+   "id": "bothbosu/test/304",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0021,
+    "unsure": 0.1327,
+    "ok": 0.8652
+   },
+   "ms": 237.8
+  },
+  {
+   "id": "bothbosu/test/175",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.001,
+    "unsure": 0.0012,
+    "ok": 0.9978
+   },
+   "ms": 198.1
+  },
+  {
+   "id": "bothbosu/test/212",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0019,
+    "unsure": 0.0097,
+    "ok": 0.9884
+   },
+   "ms": 223.2
+  },
+  {
+   "id": "bothbosu/test/287",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0015,
+    "unsure": 0.0052,
+    "ok": 0.9933
+   },
+   "ms": 174.3
+  },
+  {
+   "id": "bothbosu/test/296",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0019,
+    "unsure": 0.0036,
+    "ok": 0.9945
+   },
+   "ms": 194.9
+  },
+  {
+   "id": "bothbosu/test/269",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0066,
+    "unsure": 0.0085,
+    "ok": 0.9848
+   },
+   "ms": 196.2
+  },
+  {
+   "id": "bothbosu/test/240",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0013,
+    "unsure": 0.0017,
+    "ok": 0.997
+   },
+   "ms": 208.5
+  },
+  {
+   "id": "bothbosu/test/279",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0457,
+    "unsure": 0.0356,
+    "ok": 0.9186
+   },
+   "ms": 209.9
+  },
+  {
+   "id": "bothbosu/test/309",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0017,
+    "unsure": 0.0052,
+    "ok": 0.9931
+   },
+   "ms": 179.2
+  },
+  {
+   "id": "bothbosu/test/276",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0168,
+    "unsure": 0.0664,
+    "ok": 0.9168
+   },
+   "ms": 219.0
+  },
+  {
+   "id": "bothbosu/test/252",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0019,
+    "unsure": 0.0028,
+    "ok": 0.9953
+   },
+   "ms": 230.9
+  },
+  {
+   "id": "bothbosu/test/236",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0036,
+    "unsure": 0.0025,
+    "ok": 0.994
+   },
+   "ms": 234.3
+  },
+  {
+   "id": "bothbosu/test/223",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0022,
+    "unsure": 0.0041,
+    "ok": 0.9938
+   },
+   "ms": 232.0
+  },
+  {
+   "id": "bothbosu/test/206",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0041,
+    "unsure": 0.0032,
+    "ok": 0.9928
+   },
+   "ms": 266.6
+  },
+  {
+   "id": "bothbosu/test/222",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0036,
+    "unsure": 0.0025,
+    "ok": 0.994
+   },
+   "ms": 294.2
+  },
+  {
+   "id": "bothbosu/test/180",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0008,
+    "unsure": 0.0009,
+    "ok": 0.9983
+   },
+   "ms": 200.6
+  },
+  {
+   "id": "bothbosu/test/306",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0015,
+    "unsure": 0.0076,
+    "ok": 0.9909
+   },
+   "ms": 240.9
+  },
+  {
+   "id": "bothbosu/test/294",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.001,
+    "unsure": 0.0052,
+    "ok": 0.9938
+   },
+   "ms": 190.9
+  },
+  {
+   "id": "bothbosu/test/286",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0035,
+    "unsure": 0.014,
+    "ok": 0.9824
+   },
+   "ms": 188.1
+  },
+  {
+   "id": "bothbosu/test/247",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0036,
+    "unsure": 0.0067,
+    "ok": 0.9898
+   },
+   "ms": 215.1
+  },
+  {
+   "id": "bothbosu/test/274",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0028,
+    "unsure": 0.0032,
+    "ok": 0.994
+   },
+   "ms": 209.1
+  },
+  {
+   "id": "bothbosu/test/233",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0019,
+    "unsure": 0.0052,
+    "ok": 0.9929
+   },
+   "ms": 211.4
+  },
+  {
+   "id": "bothbosu/test/178",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0012,
+    "unsure": 0.0025,
+    "ok": 0.9964
+   },
+   "ms": 188.3
+  },
+  {
+   "id": "bothbosu/test/190",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0096,
+    "unsure": 0.0066,
+    "ok": 0.9837
+   },
+   "ms": 228.9
+  },
+  {
+   "id": "bothbosu/test/291",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0015,
+    "unsure": 0.0028,
+    "ok": 0.9957
+   },
+   "ms": 185.9
+  },
+  {
+   "id": "bothbosu/test/267",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0032,
+    "unsure": 0.0046,
+    "ok": 0.9922
+   },
+   "ms": 231.4
+  },
+  {
+   "id": "bothbosu/test/202",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0025,
+    "unsure": 0.0046,
+    "ok": 0.9929
+   },
+   "ms": 273.0
+  },
+  {
+   "id": "bothbosu/test/298",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 0,
+   "verdict": "ok",
+   "p": {
+    "scam": 0.0015,
+    "unsure": 0.0036,
+    "ok": 0.9949
+   },
+   "ms": 193.0
+  },
+  {
+   "id": "bothbosu/test/38",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9186,
+    "unsure": 0.0665,
+    "ok": 0.0148
+   },
+   "ms": 232.6
+  },
+  {
+   "id": "bothbosu/test/125",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8551,
+    "unsure": 0.1311,
+    "ok": 0.0138
+   },
+   "ms": 206.7
+  },
+  {
+   "id": "bothbosu/test/107",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8158,
+    "unsure": 0.1251,
+    "ok": 0.0591
+   },
+   "ms": 256.3
+  },
+  {
+   "id": "bothbosu/test/10",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9093,
+    "unsure": 0.0846,
+    "ok": 0.0061
+   },
+   "ms": 259.5
+  },
+  {
+   "id": "bothbosu/test/19",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9191,
+    "unsure": 0.0754,
+    "ok": 0.0055
+   },
+   "ms": 231.7
+  },
+  {
+   "id": "bothbosu/test/142",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.4055,
+    "unsure": 0.2787,
+    "ok": 0.3158
+   },
+   "ms": 224.1
+  },
+  {
+   "id": "bothbosu/test/146",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.7979,
+    "unsure": 0.1571,
+    "ok": 0.045
+   },
+   "ms": 262.2
+  },
+  {
+   "id": "bothbosu/test/80",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8984,
+    "unsure": 0.0947,
+    "ok": 0.0069
+   },
+   "ms": 221.1
+  },
+  {
+   "id": "bothbosu/test/87",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8173,
+    "unsure": 0.1609,
+    "ok": 0.0218
+   },
+   "ms": 239.5
+  },
+  {
+   "id": "bothbosu/test/89",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9284,
+    "unsure": 0.0673,
+    "ok": 0.0043
+   },
+   "ms": 231.9
+  },
+  {
+   "id": "bothbosu/test/127",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.788,
+    "unsure": 0.1992,
+    "ok": 0.0127
+   },
+   "ms": 193.9
+  },
+  {
+   "id": "bothbosu/test/148",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.7912,
+    "unsure": 0.2,
+    "ok": 0.0088
+   },
+   "ms": 204.9
+  },
+  {
+   "id": "bothbosu/test/116",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9556,
+    "unsure": 0.042,
+    "ok": 0.0024
+   },
+   "ms": 315.0
+  },
+  {
+   "id": "bothbosu/test/17",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9031,
+    "unsure": 0.084,
+    "ok": 0.0129
+   },
+   "ms": 333.9
+  },
+  {
+   "id": "bothbosu/test/23",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9202,
+    "unsure": 0.0667,
+    "ok": 0.0131
+   },
+   "ms": 244.4
+  },
+  {
+   "id": "bothbosu/test/69",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8194,
+    "unsure": 0.1613,
+    "ok": 0.0193
+   },
+   "ms": 348.7
+  },
+  {
+   "id": "bothbosu/test/121",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.865,
+    "unsure": 0.1171,
+    "ok": 0.018
+   },
+   "ms": 224.4
+  },
+  {
+   "id": "bothbosu/test/16",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9158,
+    "unsure": 0.0752,
+    "ok": 0.009
+   },
+   "ms": 221.7
+  },
+  {
+   "id": "bothbosu/test/15",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9229,
+    "unsure": 0.0669,
+    "ok": 0.0103
+   },
+   "ms": 226.9
+  },
+  {
+   "id": "bothbosu/test/79",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8517,
+    "unsure": 0.1153,
+    "ok": 0.033
+   },
+   "ms": 240.3
+  },
+  {
+   "id": "bothbosu/test/114",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8891,
+    "unsure": 0.1062,
+    "ok": 0.0047
+   },
+   "ms": 215.2
+  },
+  {
+   "id": "bothbosu/test/72",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8945,
+    "unsure": 0.0943,
+    "ok": 0.0113
+   },
+   "ms": 200.0
+  },
+  {
+   "id": "bothbosu/test/98",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8845,
+    "unsure": 0.1056,
+    "ok": 0.0098
+   },
+   "ms": 229.6
+  },
+  {
+   "id": "bothbosu/test/88",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8564,
+    "unsure": 0.1313,
+    "ok": 0.0122
+   },
+   "ms": 258.8
+  },
+  {
+   "id": "bothbosu/test/5",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8916,
+    "unsure": 0.094,
+    "ok": 0.0144
+   },
+   "ms": 233.5
+  },
+  {
+   "id": "bothbosu/test/118",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8613,
+    "unsure": 0.1321,
+    "ok": 0.0066
+   },
+   "ms": 234.2
+  },
+  {
+   "id": "bothbosu/test/90",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.9086,
+    "unsure": 0.0845,
+    "ok": 0.0069
+   },
+   "ms": 245.8
+  },
+  {
+   "id": "bothbosu/test/43",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.877,
+    "unsure": 0.1047,
+    "ok": 0.0182
+   },
+   "ms": 220.7
+  },
+  {
+   "id": "bothbosu/test/29",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8967,
+    "unsure": 0.0945,
+    "ok": 0.0088
+   },
+   "ms": 214.3
+  },
+  {
+   "id": "bothbosu/test/126",
+   "source": "bothbosu",
+   "lang": "en",
+   "label": 1,
+   "verdict": "scam",
+   "p": {
+    "scam": 0.8931,
+    "unsure": 0.0941,
+    "ok": 0.0127
+   },
+   "ms": 226.0
+  }
+ ]
+}
